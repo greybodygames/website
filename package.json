@@ -7,15 +7,17 @@
     "node": ">=26.3.0"
   },
   "scripts": {
-    "build": "node scripts/site.js build",
-    "dev": "node scripts/site.js dev",
-    "start": "node scripts/site.js start",
-    "types:check": "node scripts/site.js types:check",
+    "build": "next build",
+    "dev": "next dev",
+    "start:greybodygames": "serve out/greybodygames",
+    "start:blog": "serve out/greybodygames-blog --config ../../serve.json",
+    "start:andromeda": "serve out/andromeda",
+    "start:docs": "serve out/andromeda-docs --config ../../serve.json",
+    "types:check": "next typegen && tsc6 --noEmit",
     "lint": "eslint",
     "lint:fix": "eslint . --cache --fix",
     "format": "prettier . --write",
-    "format:check": "prettier . --check",
-    "docs:generate": "node scripts/generate-docs.js"
+    "format:check": "prettier . --check"
   },
   "allowScripts": {
     "esbuild": true

@@ -227,9 +227,6 @@ dist
 # AI Agent generated notes
 AgentNotes/
 
-# Documentation application artifacts
-/public
-/content/docs/
-/.site-stage.lock
+# Fumadocs and Next.js generated files
 .source/
 next-env.d.ts
