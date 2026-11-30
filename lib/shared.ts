@@ -1,29 +1,33 @@
 import { createGetUrl } from 'fumadocs-core/source';
+import { getSiteProfile } from './profiles';
 
-export const blogRoute = process.env.SITE_BASE_PATH === '/blog' ? '/' : '/blog';
-export const docsBasePath = process.env.SITE_BASE_PATH === '/docs' ? '/docs' : '';
-export const docsRoute = docsBasePath ? '/' : '/docs';
-export const docsTitle = 'Andromeda Docs';
+export const { name: appName, gitConfig, search } = getSiteProfile();
+export const blogRoute = '';
+export const docsRoute = '';
+export const { basePath: blogBasePath } = getSiteProfile('greybodygames-blog');
+export const { basePath: docsBasePath, name: docsTitle } = getSiteProfile('andromeda-docs');
 
-// fill this with your actual GitHub info, for example:
-export const gitConfig = {
-  user: 'fuma-nama',
-  repo: 'fumadocs',
-  branch: 'main',
+const markdownUrls = {
+  docs: createGetUrl('/llms.mdx/docs'),
+  blog: createGetUrl('/llms.mdx/blog'),
 };
 
-const getContentUrl = createGetUrl('/llms.mdx/docs');
-
-export function getPageMarkdownUrl(page: { slugs: string[]; locale?: string }) {
+export function getPageMarkdownUrl(
+  page: { slugs: string[]; locale?: string },
+  section: keyof typeof markdownUrls = 'docs',
+) {
   const segments = [...page.slugs, 'content.md'];
 
-  return { segments, url: getContentUrl(segments, page.locale) };
+  return { segments, url: markdownUrls[section](segments, page.locale) };
 }
 
-const getImageUrl = createGetUrl(`${docsBasePath}/og/docs`);
+const imageUrls = {
+  docs: createGetUrl(`${docsBasePath}/og/docs`),
+  blog: createGetUrl(`${blogBasePath}/og/blog`),
+};
 
-export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
+export function getPageImageUrl(page: { slugs: string[]; locale?: string }, section: keyof typeof imageUrls = 'docs') {
   const segments = [...page.slugs, 'image.png'];
 
-  return { segments, url: getImageUrl(segments, page.locale) };
+  return { segments, url: imageUrls[section](segments, page.locale) };
 }

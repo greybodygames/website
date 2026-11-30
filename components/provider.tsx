@@ -1,7 +1,13 @@
 'use client';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode } from 'react';
 
-export function Provider({ children }: { children: ReactNode }) {
-  return <RootProvider search={{ enabled: false }}>{children}</RootProvider>;
+const SearchDialog = lazy(() => import('./search'));
+
+export function Provider({ children, searchApi }: { children: ReactNode; searchApi?: string }) {
+  return (
+    <RootProvider search={{ enabled: searchApi !== undefined, SearchDialog, options: { api: searchApi } }}>
+      {children}
+    </RootProvider>
+  );
 }

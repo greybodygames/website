@@ -230,3 +230,4 @@ AgentNotes/
 # Fumadocs and Next.js generated files
 .source/
 next-env.d.ts
+.next-local/

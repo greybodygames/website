@@ -1,8 +1,13 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { appName, gitConfig, search } from './shared';
 
-export function baseOptions(title: string, url: string): BaseLayoutProps {
+export function baseOptions(): BaseLayoutProps {
   return {
-    nav: { title, url },
-    searchToggle: { enabled: false },
+    nav: {
+      // JSX supported
+      title: appName,
+    },
+    githubUrl: gitConfig && `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
+    searchToggle: { enabled: search },
   };
 }

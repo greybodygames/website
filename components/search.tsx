@@ -12,15 +12,12 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import { useStaticSearch } from 'fumadocs-core/search/client';
 import { useI18n } from 'fumadocs-ui/contexts/i18n';
-import { SearchProvider } from 'fumadocs-ui/contexts/search';
-import type { ReactNode } from 'react';
-import { docsBasePath } from '@/lib/shared';
 
-export default function DefaultSearchDialog(props: SharedProps) {
+export default function DefaultSearchDialog({ api, ...props }: SharedProps & { api?: string }) {
   const { locale } = useI18n();
   const search = useStaticSearch({
     locale,
-    from: `${docsBasePath}/api/search`,
+    from: api,
   });
 
   return (
@@ -36,8 +33,4 @@ export default function DefaultSearchDialog(props: SharedProps) {
       </SearchDialogContent>
     </SearchDialog>
   );
-}
-
-export function DocsSearchProvider({ children }: { children: ReactNode }) {
-  return <SearchProvider SearchDialog={DefaultSearchDialog}>{children}</SearchProvider>;
 }

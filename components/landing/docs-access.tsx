@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 const docsPath = '/docs';
+const docsUrl = isDevelopment ? 'https://andromeda.greybodygames.com/docs' : docsPath;
 const signInSequence = [1, 2, 3, 5, 7]; // N, first D, R, M, second D
 const signInWindowMs = 3_000;
 
@@ -80,11 +81,7 @@ export function AndromedaIdentity() {
   return (
     <>
       <div className="studio-nav">
-        <Link
-          className="studio-link group"
-          href={isDevelopment ? '/' : 'https://greybodygames.com/'}
-          aria-label="GreyBody Games website"
-        >
+        <Link className="studio-link group" href="https://greybodygames.com/" aria-label="GreyBody Games website">
           <span className="studio-wordmark" aria-hidden="true">
             <span className="studio-wordmark-line">
               <span>GREYB</span>
@@ -100,7 +97,7 @@ export function AndromedaIdentity() {
           </span>
         </Link>
 
-        <a className="docs-link group" href={docsPath} data-docs-link hidden={access !== 'granted'}>
+        <a className="docs-link group" href={docsUrl} data-docs-link hidden={access !== 'granted'}>
           <span className="interactive-title">Documentation</span>
           <span className="social-arrow" aria-hidden="true">
             ↗

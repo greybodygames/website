@@ -3,7 +3,7 @@ import Link from 'next/link';
 const socialLinks = [
   { title: 'GitHub', href: 'https://github.com/greybodygames' },
   { title: 'X / Twitter', href: 'https://x.com/greybodygames', className: 'grow-[1.2] max-[980px]:grow' },
-  { title: 'Blog', href: process.env.NODE_ENV === 'development' ? '/blog' : 'https://sayakm.me/' },
+  { title: 'Blog', href: 'https://sayakm.me/' },
   { title: 'Contact', href: 'mailto:contact@greybodygames.com' },
 ];
 
