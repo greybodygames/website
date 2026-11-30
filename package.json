@@ -1,36 +1,70 @@
 {
   "name": "website",
-  "version": "0.0.59",
+  "type": "module",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=26.3.0"
+  },
   "scripts": {
-    "build": "next build",
-    "dev": "next dev",
-    "start": "serve out",
-    "types:check": "next typegen && tsc --noEmit",
-    "lint": "eslint"
+    "build": "node scripts/site.js build",
+    "dev": "node scripts/site.js dev",
+    "start": "node scripts/site.js start",
+    "types:check": "node scripts/site.js types:check",
+    "lint": "eslint",
+    "lint:fix": "eslint . --cache --fix",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "docs:generate": "node scripts/generate-docs.js"
+  },
+  "allowScripts": {
+    "esbuild": true
   },
   "dependencies": {
+    "@sayakm/fumadocs-shared": "github:SayakMukhopadhyay/fumadocs-shared#1c9f0ff3bec88acb94e6bd65071820d0ea04dbb9",
     "cn": "^0.5.2",
+    "d3": "^7.9.0",
     "fumadocs-core": "16.18.4",
     "fumadocs-mdx": "15.5.3",
     "fumadocs-ui": "npm:@fumadocs/base-ui@16.18.4",
+    "katex": "^0.19.0",
     "lucide-react": "^1.70.0",
+    "motion": "12.40.0",
     "next": "16.4.5",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/d3": "^7.4.3",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "postcss": "^8.5.32",
-    "serve": "^14.2.7",
-    "tailwindcss": "^4.3.5",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.4.5"
+    "eslint-config-next": "16.4.5",
+    "eslint-config-prettier": "10.1.8",
+    "postcss": "^8.5.32",
+    "prettier": "3.9.6",
+    "serve": "^14.2.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "overrides": {
+    "@sayakm/fumadocs-shared": {
+      "mermaid": {
+        "katex": "0.19.0"
+      }
+    },
+    "rehype-katex": {
+      "katex": "0.19.0"
+    },
+    "remark-math": {
+      "katex": "0.19.0"
+    }
   }
 }
