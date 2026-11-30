@@ -21,7 +21,7 @@ npm run dev
 SITE_TARGET=greybodygames npm run dev
 ```
 
-Run a separate terminal for each target. Next chooses an available port and prints the URL. Add the path from the table. Each dev process writes to `.next-local/<target>/` and `.source/<target>/`.
+Run a separate terminal for each target. Next chooses an available port. Open the `Local` URL on `localhost` and add the path from the table. Each dev process writes to `.next-local/<target>/` and `.source/<target>/`.
 
 The blog and docs read starter MDX from `content/blog` and `content/docs`. The pages and layouts live in the corresponding route groups in `app/`. Next selects route files by their target suffix, and `app/layout.tsx` provides the shared root layout.
 

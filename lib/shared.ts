@@ -5,7 +5,9 @@ export const { name: appName, gitConfig, search } = getSiteProfile();
 export const blogRoute = '';
 export const docsRoute = '';
 export const { basePath: blogBasePath } = getSiteProfile('greybodygames-blog');
-export const { basePath: docsBasePath, name: docsTitle } = getSiteProfile('andromeda-docs');
+const { basePath: docsBasePath, name: docsTitle, url: docsOrigin } = getSiteProfile('andromeda-docs');
+export { docsBasePath, docsTitle };
+export const docsUrl = new URL(docsBasePath, docsOrigin).href;
 
 const markdownUrls = {
   docs: createGetUrl('/llms.mdx/docs'),

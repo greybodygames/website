@@ -11,9 +11,9 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageImageUrl, getPageMarkdownUrl, gitConfig } from '@/lib/shared';
+import { getPageImageUrl, getPageMarkdownUrl } from '@/lib/shared';
 
-type DocsPageProps = { params: Promise<{ slug?: string[] }> };
+type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
 export default async function Page(props: DocsPageProps) {
   const params = await props.params;
@@ -22,19 +22,17 @@ export default async function Page(props: DocsPageProps) {
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
-  const githubUrl =
-    gitConfig &&
-    `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`;
+  const fullPage = page.data.full;
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={page.data.toc} full={fullPage} className={fullPage ? 'andromeda-full-docs-page' : undefined}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
+        <ViewOptionsPopover markdownUrl={markdownUrl} />
       </div>
-      <DocsBody>
+      <DocsBody className={fullPage ? 'andromeda-full-docs-body' : undefined}>
         <MDX
           components={getMDXComponents({
             // this allows you to link to other pages with relative file paths
@@ -47,7 +45,7 @@ export default async function Page(props: DocsPageProps) {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  return source.generateParams().filter(({ slug }) => slug.length > 0);
 }
 
 export async function generateMetadata(props: DocsPageProps): Promise<Metadata> {
