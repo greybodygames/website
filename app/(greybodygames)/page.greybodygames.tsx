@@ -3,10 +3,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingShell } from '@/components/landing/landing-shell';
+import { getSiteProfile } from '@/lib/profiles';
 
 export const viewport: Viewport = { themeColor: '#050505' };
 
 export default function GreyBodyGamesPage() {
+  const andromedaUrl = new URL('/', getSiteProfile('andromeda').url).href;
+
   return (
     <LandingShell variant="greybodygames">
       <section className="identity-stage" aria-labelledby="site-title">
@@ -44,7 +47,7 @@ export default function GreyBodyGamesPage() {
             </p>
             <Link
               className="group flex flex-col items-start gap-[0.42rem] hover:text-white focus-visible:text-white focus-visible:outline-none"
-              href="https://andromeda.greybodygames.com/"
+              href={andromedaUrl}
             >
               <span className="annotation-title interactive-title">Andromeda</span>
               <span className="annotation-copy block text-justify">Space Salvage Management Sim</span>

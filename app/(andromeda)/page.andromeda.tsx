@@ -3,15 +3,20 @@ import Link from 'next/link';
 import { AndromedaIdentity } from '@/components/landing/docs-access';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingShell } from '@/components/landing/landing-shell';
+import { getSiteProfile } from '@/lib/profiles';
 
 export const viewport: Viewport = { themeColor: '#050505' };
 
 export default function AndromedaPage() {
-  const andromedaUrl = process.env.NODE_ENV === 'development' ? '/' : 'https://andromeda.greybodygames.com/';
+  const dev = process.env.NODE_ENV === 'development';
+  const andromedaUrl = dev ? '/' : new URL('/', getSiteProfile().url).href;
+  const greyBodyGamesUrl = new URL('/', getSiteProfile('greybodygames').url).href;
+  const { url: docsOrigin, basePath: docsPath } = getSiteProfile('andromeda-docs');
+  const docsUrl = dev ? new URL(docsPath, docsOrigin).href : docsPath;
 
   return (
     <LandingShell variant="andromeda">
-      <AndromedaIdentity />
+      <AndromedaIdentity greyBodyGamesUrl={greyBodyGamesUrl} docsUrl={docsUrl} docsPath={docsPath} />
 
       <div className="poster-content">
         <aside className="annotation self-end max-[980px]:self-start" aria-labelledby="work-label">

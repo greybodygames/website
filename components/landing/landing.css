@@ -473,12 +473,12 @@ html:has(.landing-poster) body {
 }
 
 @layer components {
-  .landing-andromeda .studio-nav {
+  .landing-andromeda .greybodygames-nav {
     @apply pointer-events-none absolute top-[clamp(1.4rem,4vw,4rem)] left-[clamp(1.4rem,4vw,4rem)] z-[6] grid w-fit max-w-full grid-cols-[1fr] items-stretch gap-2 max-[980px]:relative max-[980px]:top-auto max-[980px]:left-auto max-[980px]:mb-4 max-[620px]:w-full;
     grid-auto-rows: 1fr;
   }
 
-  .landing-andromeda .studio-link {
+  .landing-andromeda .greybodygames-link {
     @apply pointer-events-auto flex w-fit max-w-full items-center justify-between gap-6 border border-white/[0.18] p-[0.82rem_1rem_0.72rem] text-[#eeeeee] uppercase transition-colors duration-[160ms] hover:border-white/[0.34] hover:text-white focus-visible:border-white/[0.46] focus-visible:text-white focus-visible:outline-none max-[620px]:w-full;
   }
 
@@ -503,7 +503,7 @@ html:has(.landing-poster) body {
     }
   }
 
-  .landing-andromeda .studio-wordmark {
+  .landing-andromeda .greybodygames-wordmark {
     display: grid;
     min-width: 0;
     gap: 0.26rem;
@@ -511,7 +511,7 @@ html:has(.landing-poster) body {
     line-height: 1;
   }
 
-  .landing-andromeda .studio-wordmark-line {
+  .landing-andromeda .greybodygames-wordmark-line {
     display: grid;
     grid-template-columns: auto 1.02em auto;
     align-items: center;
@@ -522,13 +522,13 @@ html:has(.landing-poster) body {
     text-transform: uppercase;
   }
 
-  .landing-andromeda .studio-logo-letter {
+  .landing-andromeda .greybodygames-logo-letter {
     display: grid;
     aspect-ratio: 1;
     place-items: center;
   }
 
-  .landing-andromeda .studio-logo-letter img {
+  .landing-andromeda .greybodygames-logo-letter img {
     width: 0.98em;
     height: auto;
     border-radius: 50%;
@@ -536,7 +536,7 @@ html:has(.landing-poster) body {
     filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.18));
   }
 
-  .landing-andromeda .studio-games {
+  .landing-andromeda .greybodygames-wordmark-games {
     display: block;
     font-family: var(--landing-font);
     font-size: 0.62rem;
@@ -547,7 +547,7 @@ html:has(.landing-poster) body {
     text-transform: uppercase;
   }
 
-  .landing-andromeda .studio-link .social-arrow,
+  .landing-andromeda .greybodygames-link .social-arrow,
   .landing-andromeda .docs-link .social-arrow {
     margin-bottom: 0;
     scale: 1;

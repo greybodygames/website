@@ -5,14 +5,20 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
-const docsPath = '/docs';
-const docsUrl = isDevelopment ? 'https://andromeda.greybodygames.com/docs' : docsPath;
 const signInSequence = [1, 2, 3, 5, 7]; // N, first D, R, M, second D
 const signInWindowMs = 3_000;
 
 type DocsAccess = 'pending' | 'granted' | 'sign-in';
 
-export function AndromedaIdentity() {
+export function AndromedaIdentity({
+  greyBodyGamesUrl,
+  docsUrl,
+  docsPath,
+}: {
+  greyBodyGamesUrl: string;
+  docsUrl: string;
+  docsPath: string;
+}) {
   const [access, setAccess] = useState<DocsAccess>(isDevelopment ? 'granted' : 'pending');
   const sequence = useRef({ position: 0, startedAt: 0 });
 
@@ -57,7 +63,7 @@ export function AndromedaIdentity() {
       window.removeEventListener('pageshow', checkDocsAccess);
       window.removeEventListener('focus', checkDocsAccess);
     };
-  }, []);
+  }, [docsPath]);
 
   function handleTitleLetter(index: number, now: number) {
     if (access !== 'sign-in') return;
@@ -80,17 +86,17 @@ export function AndromedaIdentity() {
 
   return (
     <>
-      <div className="studio-nav">
-        <Link className="studio-link group" href="https://greybodygames.com/" aria-label="GreyBody Games website">
-          <span className="studio-wordmark" aria-hidden="true">
-            <span className="studio-wordmark-line">
+      <div className="greybodygames-nav">
+        <Link className="greybodygames-link group" href={greyBodyGamesUrl} aria-label="GreyBody Games website">
+          <span className="greybodygames-wordmark" aria-hidden="true">
+            <span className="greybodygames-wordmark-line">
               <span>GREYB</span>
-              <span className="studio-logo-letter">
+              <span className="greybodygames-logo-letter">
                 <Image src="/greybody_games_logo.svg" width={64} height={64} alt="" loading="eager" />
               </span>
               <span>DY</span>
             </span>
-            <span className="studio-games">Games</span>
+            <span className="greybodygames-wordmark-games">Games</span>
           </span>
           <span className="social-arrow" aria-hidden="true">
             ↗
