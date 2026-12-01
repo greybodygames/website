@@ -1,5 +1,5 @@
 import { springValue } from 'motion';
-import { createSeededRandom, prepareCanvas } from './canvas';
+import { createSeededRandom, prepareCanvas } from '@/components/landing/canvas';
 
 type Tilt = { beta: number; gamma: number };
 type OrientationWithPermission = typeof DeviceOrientationEvent & {

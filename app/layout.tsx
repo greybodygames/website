@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Provider } from '@/components/provider';
 import { getSiteProfile } from '@/lib/profiles';
-import './global.css';
+import '@/app/global.css';
 
 const { name, description, url, basePath, search } = getSiteProfile();
 

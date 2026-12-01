@@ -1,7 +1,7 @@
 import { llms, loader } from 'fumadocs-core/source';
 import { pageSchema } from 'fumadocs-core/source/schema';
 import { defineCollections } from 'fumadocs-mdx/macro';
-import { appName, blogBasePath, blogRoute, getPageMarkdownUrl } from './shared';
+import { appName, blogBasePath, blogRoute, getPageMarkdownUrl } from '@/lib/shared';
 
 const posts = defineCollections({
   type: 'doc',

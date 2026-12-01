@@ -1,5 +1,5 @@
 import { createGetUrl } from 'fumadocs-core/source';
-import { getSiteProfile } from './profiles';
+import { getSiteProfile } from '@/lib/profiles';
 
 export const { name: appName, gitConfig, search } = getSiteProfile();
 export const blogRoute = '';

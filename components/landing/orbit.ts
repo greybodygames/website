@@ -1,4 +1,4 @@
-import { prepareCanvas, toRadians } from './canvas';
+import { prepareCanvas, toRadians } from '@/components/landing/canvas';
 
 const rings = [
   { inset: 0, alpha: 0.16, width: 1 },

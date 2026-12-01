@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { mountOrbit } from './orbit';
-import { mountStarfield } from './starfield';
-import { mountTechnicalConnectors } from './technical-connectors';
-import './landing.css';
+import { mountOrbit } from '@/components/landing/orbit';
+import { mountStarfield } from '@/components/landing/starfield';
+import { mountTechnicalConnectors } from '@/components/landing/technical-connectors';
+import '@/components/landing/landing.css';
 
 export function LandingShell({ variant, children }: { variant: 'greybodygames' | 'andromeda'; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);

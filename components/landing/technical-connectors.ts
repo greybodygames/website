@@ -1,4 +1,4 @@
-import { createSeededRandom, prepareCanvas, toRadians } from './canvas';
+import { createSeededRandom, prepareCanvas, toRadians } from '@/components/landing/canvas';
 
 type Point = { x: number; y: number };
 type Circle = Point & { radius: number };

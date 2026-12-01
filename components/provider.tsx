@@ -2,7 +2,7 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { lazy, type ReactNode } from 'react';
 
-const SearchDialog = lazy(() => import('./search'));
+const SearchDialog = lazy(() => import('@/components/search'));
 
 export function Provider({ children, searchApi }: { children: ReactNode; searchApi?: string }) {
   return (
