@@ -1,0 +1,278 @@
+/* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
+
+.andromeda-api-graph-page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.andromeda-api-graph-page__summary {
+  flex: 0 0 auto;
+  margin: 0 0 1rem;
+}
+
+.andromeda-api-graph {
+  flex: 1 1 auto;
+}
+
+.andromeda-api-graph__search-label,
+.andromeda-api-graph__association-toggle {
+  font-weight: 600;
+}
+
+.andromeda-api-graph__association-toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.andromeda-api-graph__search-field {
+  position: relative;
+  display: flex;
+  flex: 1 1 17rem;
+  min-width: min(14rem, 100%);
+  max-width: 28rem;
+}
+
+.andromeda-api-graph__search {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0 2rem 0 0.65rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.375rem;
+  color: var(--color-fd-foreground);
+  background-color: var(--color-fd-background);
+  font: inherit;
+}
+
+.andromeda-api-graph__search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  place-items: center;
+  color: var(--color-fd-muted-foreground);
+  background: transparent;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.andromeda-api-graph__selector {
+  position: relative;
+  margin-left: auto;
+}
+
+.andromeda-api-graph__selector-button {
+  position: relative;
+  min-width: 8rem;
+  padding-right: 1.75rem;
+}
+
+.andromeda-api-graph__selector-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentcolor;
+  border-width: 0 0.12em 0.12em 0;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.andromeda-api-graph__selector-button[aria-expanded='true']::after {
+  transform: translateY(-35%) rotate(225deg);
+}
+
+.andromeda-api-graph__selector-panel {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  z-index: 5;
+  width: min(24rem, 78vw);
+  max-height: min(24rem, 60vh);
+  padding: 0.35rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.375rem;
+  overflow: auto;
+  background: var(--color-fd-popover);
+  box-shadow: var(--shadow-lg);
+}
+
+.andromeda-api-graph__selector-class-header {
+  display: flex;
+  align-items: center;
+}
+
+.andromeda-api-graph__selector-row {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  width: 100%;
+  min-height: 1.25rem;
+  padding: 0.1rem 0.2rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.andromeda-api-graph__selector-row:hover,
+.andromeda-api-graph__selector-row:focus-within,
+.andromeda-api-graph__selector-class-toggle:hover,
+.andromeda-api-graph__selector-class-toggle:focus-visible {
+  background: var(--color-fd-accent);
+}
+
+.andromeda-api-graph__selector-class-label {
+  flex: 1 1 auto;
+  font-weight: 700;
+}
+
+.andromeda-api-graph__selector-class-toggle {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+.andromeda-api-graph__selector-class-toggle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid currentcolor;
+  border-width: 0 0.11em 0.11em 0;
+  transform: translate(-60%, -50%) rotate(-45deg);
+}
+
+.andromeda-api-graph__selector-class-toggle[aria-expanded='true']::before {
+  transform: translate(-50%, -60%) rotate(45deg);
+}
+
+.andromeda-api-graph__selector-functions {
+  margin-left: 0.95rem;
+}
+
+.andromeda-api-graph__status {
+  padding-inline: 0.4rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.andromeda-api-graph__edge {
+  fill: none;
+  stroke-width: 1.35;
+  opacity: 0.72;
+}
+
+.andromeda-api-graph__edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
+}
+
+.andromeda-api-graph__edge.edge-kind-UnrealExecuteCall,
+.andromeda-api-graph__edge.edge-kind-UnrealExecuteImplementation {
+  stroke-dasharray: 7 5;
+}
+
+.andromeda-api-graph__edge.edge-kind-CppSourceCall {
+  stroke-dasharray: 9 3;
+}
+
+.andromeda-api-graph__edge.edge-kind-CppCallbackBinding {
+  stroke-dasharray: 4 3 1 3;
+}
+
+.andromeda-api-graph__edge.edge-kind-CppVirtualDispatch {
+  stroke-dasharray: 12 4;
+}
+
+.andromeda-api-graph__edge.edge-kind-UnrealDelegateBinding {
+  stroke-dasharray: 2 5;
+}
+
+.andromeda-api-graph__edge.is-muted,
+.andromeda-api-graph__node.is-muted {
+  opacity: 0.15;
+}
+
+.andromeda-api-graph__edge.is-active {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+
+.andromeda-api-graph__class-group {
+  pointer-events: auto;
+}
+
+.andromeda-api-graph__class-group rect {
+  fill-opacity: 0.11;
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+}
+
+.andromeda-api-graph__class-group text {
+  fill: var(--color-fd-foreground);
+  font:
+    700 12px 'Segoe UI',
+    sans-serif;
+}
+
+.andromeda-api-graph__class-group.is-active rect {
+  fill-opacity: 0.18;
+  stroke-opacity: 0.9;
+  stroke-width: 2;
+}
+
+.andromeda-api-graph__class-group.is-muted {
+  opacity: 0.18;
+}
+
+.andromeda-api-graph__node {
+  cursor: pointer;
+}
+
+.andromeda-api-graph__node rect {
+  stroke: #1f2937;
+  stroke-width: 1.1;
+}
+
+.andromeda-api-graph__node text {
+  fill: #10242d;
+  font:
+    700 10px 'Segoe UI',
+    sans-serif;
+  pointer-events: none;
+}
+
+.andromeda-api-graph__node.is-active rect,
+.andromeda-api-graph__node.is-selected rect {
+  stroke: var(--color-fd-primary);
+  stroke-width: 2.4;
+}
+
+.andromeda-api-graph__error {
+  color: var(--color-fd-error);
+}
+
+.andromeda-api-graph__loading {
+  padding: 1rem;
+}

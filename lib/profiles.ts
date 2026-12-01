@@ -56,3 +56,7 @@ export function siteId(): keyof typeof profiles {
 export function getSiteProfile(target = siteId()): SiteProfile {
   return profiles[target];
 }
+
+export function andromedaDocsDirectory(mode: 'dev' | 'build') {
+  return mode === 'dev' ? 'content/andromeda-docs' : '.source/build-andromeda-docs';
+}

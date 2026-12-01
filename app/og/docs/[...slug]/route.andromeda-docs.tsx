@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { docs } from '@/lib/docs';
 import { notFound } from 'next/navigation';
 import { generateOGImage } from 'fumadocs-ui/og';
 import { docsTitle, getPageImageUrl } from '@/lib/shared';
@@ -7,7 +7,7 @@ export const revalidate = false;
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
-  const page = source.getPage(slug.slice(0, -1));
+  const page = docs.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
   return generateOGImage({
@@ -18,7 +18,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
+  return docs.getPages().map((page) => ({
     slug: getPageImageUrl(page).segments,
   }));
 }

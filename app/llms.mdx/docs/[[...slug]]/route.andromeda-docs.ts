@@ -1,4 +1,4 @@
-import { docsLlms, source } from '@/lib/source';
+import { docs, docsLlms } from '@/lib/docs';
 import { getPageMarkdownUrl } from '@/lib/shared';
 import { notFound } from 'next/navigation';
 
@@ -7,7 +7,7 @@ export const revalidate = false;
 export async function GET(_req: Request, { params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug } = await params;
   // remove the appended "content.md"
-  const page = source.getPage(slug?.slice(0, -1));
+  const page = docs.getPage(slug?.slice(0, -1));
   if (!page) notFound();
 
   return new Response(await docsLlms.page(page), {
@@ -16,7 +16,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
 }
 
 export function generateStaticParams() {
-  return source.getPages().map((page) => ({
+  return docs.getPages().map((page) => ({
     slug: getPageMarkdownUrl(page).segments,
   }));
 }

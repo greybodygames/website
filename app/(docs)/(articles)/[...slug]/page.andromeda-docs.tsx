@@ -1,4 +1,4 @@
-import { source } from '@/lib/source';
+import { docs } from '@/lib/docs';
 import {
   DocsBody,
   DocsDescription,
@@ -8,7 +8,7 @@ import {
   ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
-import { getMDXComponents } from '@/components/mdx';
+import { getDocsMDXComponents } from '@/components/andromeda-docs/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getPageImageUrl, getPageMarkdownUrl } from '@/lib/shared';
@@ -17,7 +17,7 @@ type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
 export default async function Page(props: DocsPageProps) {
   const params = await props.params;
-  const page = source.getPage(params.slug);
+  const page = docs.getPage(params.slug);
   if (!page) notFound();
 
   const MDX = page.data.body;
@@ -34,9 +34,9 @@ export default async function Page(props: DocsPageProps) {
       </div>
       <DocsBody className={fullPage ? 'andromeda-full-docs-body' : undefined}>
         <MDX
-          components={getMDXComponents({
+          components={getDocsMDXComponents({
             // this allows you to link to other pages with relative file paths
-            a: createRelativeLink(source, page),
+            a: createRelativeLink(docs, page),
           })}
         />
       </DocsBody>
@@ -45,12 +45,12 @@ export default async function Page(props: DocsPageProps) {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams().filter(({ slug }) => slug.length > 0);
+  return docs.generateParams().filter(({ slug }) => slug.length > 0);
 }
 
 export async function generateMetadata(props: DocsPageProps): Promise<Metadata> {
   const params = await props.params;
-  const page = source.getPage(params.slug);
+  const page = docs.getPage(params.slug);
   if (!page) notFound();
 
   const { title, description } = page.data;

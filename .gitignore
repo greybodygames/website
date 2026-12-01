@@ -228,6 +228,9 @@ dist
 AgentNotes/
 
 # Fumadocs and Next.js generated files
+/docs.local.json
+/content/andromeda-docs
+/content/.andromeda-docs-*
 .source/
 next-env.d.ts
 .next-local/

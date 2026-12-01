@@ -5,10 +5,10 @@ import { HomeVisual } from '@/components/andromeda-docs/home-visual';
 import { docsBasePath } from '@/lib/shared';
 
 const entryPoints = [
-  { index: '01', label: 'Introduction', href: '/introduction' },
-  { index: '02', label: 'Example page', href: '/example-page' },
-  { index: '03', label: 'Code example', href: '/example-page#code-example' },
-] as const;
+  { index: '01', label: 'Design overview', href: '/project/design-overview' },
+  { index: '02', label: 'Vertical slice', href: '/project/vertical-slice' },
+  { index: '03', label: 'Engineering overview', href: '/project/engineering-overview' },
+];
 
 export default function HomePage() {
   return (
