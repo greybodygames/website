@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved.
 
 import Link from 'next/link';
-import { HomeVisual } from '@/components/andromeda-docs/home-visual';
+import { HomeVisual } from '@/components/home-visual';
 import { docsBasePath } from '@/lib/docs.shared';
 
 const entryPoints = [
@@ -14,7 +14,11 @@ export default function HomePage() {
   return (
     <div className="andromeda-docs-home">
       <section className="andromeda-docs-home__hero" aria-labelledby="docs-home-title">
-        <HomeVisual basePath={docsBasePath} />
+        <HomeVisual
+          basePath={docsBasePath}
+          className="andromeda-docs-home__visual"
+          planetClassName="andromeda-docs-home__planetary-system"
+        />
         <div className="andromeda-docs-home__hero-content">
           <p className="andromeda-docs-home__eyebrow">
             <span className="andromeda-docs-home__marker" aria-hidden="true" />

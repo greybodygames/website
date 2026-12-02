@@ -1,38 +1,16 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { blogAssetUrl } from '@/lib/blog.shared';
+import { HomeVisual } from '@/components/home-visual';
+import { blogBasePath } from '@/lib/blog.shared';
 import { BlogCover } from './blog-cover';
 import { BrowseTags, PostDate, type BlogListPost } from './browse-posts';
-
-function OrbitalBackdrop() {
-  return (
-    <div className="blog-lead-art" aria-hidden="true">
-      <div className="blog-orbit-system">
-        <span className="blog-orbit-ring" />
-        <span className="blog-orbit-ring" />
-        <span className="blog-orbit-ring" />
-        <span className="blog-orbit-ring" />
-        <span className="blog-orbit-ring" />
-        <Image
-          className="blog-orbit-crescent"
-          src={blogAssetUrl('/greybody_games_logo.png')}
-          alt=""
-          width={172}
-          height={172}
-          loading="eager"
-        />
-      </div>
-    </div>
-  );
-}
 
 export function LeadPost({ post }: { post: BlogListPost }) {
   const { url, title, description, date, tags, cover } = post;
 
   return (
     <section aria-labelledby="blog-lead-title" className="blog-lead">
-      <OrbitalBackdrop />
+      <HomeVisual basePath={blogBasePath} className="blog-lead-art" planetClassName="blog-orbit-system" />
       <div className="blog-container blog-lead-content">
         <div className="blog-lead-copy">
           <p className="blog-browse-label">Latest post</p>

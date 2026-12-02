@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { mountOrbit } from '@/components/landing/orbit';
 import { mountStarfield } from '@/components/landing/starfield';
 import { mountTechnicalConnectors } from '@/components/landing/technical-connectors';
+import { mountOrbit } from '@/lib/orbit';
 import '@/styles/landing.css';
 
 export function LandingShell({ variant, children }: { variant: 'greybodygames' | 'andromeda'; children: ReactNode }) {
@@ -21,7 +21,7 @@ export function LandingShell({ variant, children }: { variant: 'greybodygames' |
     const wordmark = poster.querySelector('[data-wordmark-o]')?.closest<HTMLElement>('[data-wordmark-plane]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const stopOrbit = orbit && mountOrbit(orbit, reducedMotion);
+    const stopOrbit = orbit && mountOrbit(orbit);
     const stopStarfield = starfield && mountStarfield(starfield, wordmark, reducedMotion);
     const stopConnectors = connectors && mountTechnicalConnectors(poster, connectors, variant, reducedMotion);
 

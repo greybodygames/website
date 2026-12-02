@@ -1,4 +1,4 @@
-import { prepareCanvas, toRadians } from '@/components/landing/canvas';
+import { prepareCanvas, toRadians } from './canvas';
 
 const rings = [
   { inset: 0, alpha: 0.16, width: 1 },
@@ -26,11 +26,8 @@ const points = [
 const radiusFromInset = (size: number, inset: number) => {
   return (size * (1 - inset / 50)) / 2;
 };
-const white = (alpha: number) => {
-  return 'rgba(255, 255, 255, ' + alpha + ')';
-};
 
-function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
+function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number, color: string) {
   const rect = canvas.getBoundingClientRect();
   const size = Math.min(rect.width, rect.height);
   const context = prepareCanvas(canvas, size, size);
@@ -41,11 +38,13 @@ function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
   context.translate(size / 2, size / 2);
   context.lineCap = 'round';
   context.lineJoin = 'round';
+  context.strokeStyle = color;
+  context.fillStyle = color;
 
   for (const ring of rings) {
     context.beginPath();
     context.setLineDash(ring.dash ?? []);
-    context.strokeStyle = white(ring.alpha);
+    context.globalAlpha = ring.alpha;
     context.lineWidth = ring.width;
     context.arc(0, 0, radiusFromInset(size, ring.inset), 0, Math.PI * 2);
     context.stroke();
@@ -55,7 +54,7 @@ function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
     const start = arc.start + elapsedSeconds * arc.degreesPerSecond;
     context.beginPath();
     context.setLineDash(arc.dash ?? []);
-    context.strokeStyle = white(arc.alpha);
+    context.globalAlpha = arc.alpha;
     context.lineWidth = arc.width;
     context.arc(0, 0, radiusFromInset(size, arc.inset), toRadians(start), toRadians(start + arc.length));
     context.stroke();
@@ -66,7 +65,7 @@ function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
     const radius = radiusFromInset(size, point.inset);
     const angle = toRadians(point.angle + elapsedSeconds * point.degreesPerSecond - 90);
     context.beginPath();
-    context.fillStyle = white(point.alpha);
+    context.globalAlpha = point.alpha;
     context.arc(Math.cos(angle) * radius, Math.sin(angle) * radius, point.size / 2, 0, Math.PI * 2);
     context.fill();
   }
@@ -74,42 +73,51 @@ function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
   context.restore();
 }
 
-export function mountOrbit(canvas: HTMLCanvasElement, reducedMotion: MediaQueryList) {
+export function mountOrbit(canvas: HTMLCanvasElement) {
   const events = new AbortController();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;
   let startedAt = 0;
+  let elapsedSeconds = 0;
+  let color = getComputedStyle(canvas).color;
 
-  const draw = (timestamp = performance.now()) => {
-    return drawOrbit(canvas, reducedMotion.matches ? 0 : (timestamp - startedAt) / 1000);
-  };
+  function draw() {
+    drawOrbit(canvas, elapsedSeconds, color);
+  }
 
   function tick(timestamp: number) {
-    draw(timestamp);
+    elapsedSeconds = (timestamp - startedAt) / 1000;
+    draw();
     frame = window.requestAnimationFrame(tick);
   }
 
   function start() {
     window.cancelAnimationFrame(frame);
     startedAt = performance.now();
-    draw(startedAt);
-    if (!reducedMotion.matches) {
+    elapsedSeconds = 0;
+    draw();
+    if (!reducedMotion.matches && !document.hidden) {
       frame = window.requestAnimationFrame(tick);
     }
   }
 
-  const resize = () => {
-    return draw();
-  };
-  const observer = new ResizeObserver(resize);
-  observer.observe(canvas);
-  window.addEventListener('resize', resize, { signal: events.signal });
+  const resizeObserver = new ResizeObserver(draw);
+  resizeObserver.observe(canvas);
+  const themeObserver = new MutationObserver(() => {
+    color = getComputedStyle(canvas).color;
+    draw();
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', draw, { signal: events.signal });
   window.addEventListener('load', start, { signal: events.signal });
+  document.addEventListener('visibilitychange', start, { signal: events.signal });
   reducedMotion.addEventListener('change', start, { signal: events.signal });
   start();
 
   return () => {
     events.abort();
-    observer.disconnect();
+    resizeObserver.disconnect();
+    themeObserver.disconnect();
     window.cancelAnimationFrame(frame);
   };
 }

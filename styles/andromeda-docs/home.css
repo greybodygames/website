@@ -14,49 +14,20 @@
   background: var(--color-fd-background);
 }
 
-.andromeda-docs-home__visual,
-.andromeda-docs-home__starfield {
+.andromeda-docs-home__visual {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
 
-.andromeda-docs-home__visual {
-  z-index: -1;
-  color: var(--color-fd-foreground);
-}
-
-.andromeda-docs-home__starfield {
-  display: block;
-  opacity: 0.65;
-}
-
 .andromeda-docs-home__planetary-system {
-  position: absolute;
   top: 42%;
   right: 7%;
   width: min(44vw, 36rem);
-  aspect-ratio: 1;
   transform: translateY(-50%);
-}
-
-.andromeda-docs-home__orbits {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.andromeda-docs-home__brand-planet {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 25%;
-  height: auto;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  filter: drop-shadow(0 0 16px rgb(255 255 255 / 0.16));
 }
 
 .andromeda-docs-home__hero-content {
