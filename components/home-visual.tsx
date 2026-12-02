@@ -25,9 +25,7 @@ const wrap = (position: number, size: number) => {
   return ((position % size) + size) % size;
 };
 
-type HomeVisualProps = { basePath: string; className: string; planetClassName: string };
-
-export function HomeVisual({ basePath, className, planetClassName }: HomeVisualProps) {
+export function Starfield() {
   const fieldRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -86,11 +84,20 @@ export function HomeVisual({ basePath, className, planetClassName }: HomeVisualP
   }, []);
 
   return (
+    <canvas
+      ref={fieldRef}
+      className="pointer-events-none absolute inset-0 block size-full text-fd-foreground opacity-65"
+      aria-hidden="true"
+    />
+  );
+}
+
+type HomeVisualProps = { basePath: string; className: string; planetClassName: string };
+
+export function HomeVisual({ basePath, className, planetClassName }: HomeVisualProps) {
+  return (
     <div className={className} aria-hidden="true">
-      <canvas
-        ref={fieldRef}
-        className="pointer-events-none absolute inset-0 block size-full text-fd-foreground opacity-65"
-      />
+      <Starfield />
       <PlanetarySystem basePath={basePath} className={planetClassName} />
     </div>
   );

@@ -1,0 +1,163 @@
+/* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
+
+.site-navigation {
+  width: 100%;
+}
+
+.site-navigation__heading {
+  margin: 0 0 1rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.site-navigation__links {
+  display: flex;
+  border-top: 1px solid var(--color-fd-border);
+}
+
+.site-navigation__link {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 6.5rem;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(0.9rem, 2vw, 1.8rem);
+  padding: 1.05rem clamp(1rem, 3vw, 3rem);
+  color: color-mix(in srgb, var(--color-fd-foreground) 91%, var(--color-fd-background));
+  font-size: clamp(1.7rem, 3.2vw, 3.55rem);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-navigation__link:first-child {
+  padding-left: 0;
+}
+
+.site-navigation__link + .site-navigation__link {
+  border-left: 1px solid var(--color-fd-border);
+}
+
+.site-navigation__link:last-child {
+  flex-grow: 1.25;
+}
+
+.site-navigation__link:not(:has(.site-navigation__link-index)) {
+  align-items: center;
+}
+
+.site-navigation__link:hover,
+.site-navigation__link:focus-visible {
+  color: var(--color-fd-primary);
+}
+
+.site-navigation__link:focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 3px;
+}
+
+.site-navigation__link-index {
+  position: absolute;
+  top: 1.05rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.site-navigation__link-title {
+  display: inline-block;
+  min-width: 0;
+  transform: skewX(-10deg);
+  transform-origin: bottom left;
+  font-size: clamp(1.7rem, 2.3vw, 3.55rem);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 180ms ease;
+}
+
+.site-navigation__link-arrow {
+  flex: none;
+  margin-bottom: 0.1rem;
+  scale: 0.62;
+  color: color-mix(in srgb, var(--color-fd-foreground) 74%, var(--color-fd-background));
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.site-navigation__link:hover .site-navigation__link-title,
+.site-navigation__link:focus-visible .site-navigation__link-title {
+  transform: skewX(0);
+}
+
+.site-navigation__link:hover [data-direction='diagonal'],
+.site-navigation__link:focus-visible [data-direction='diagonal'] {
+  transform: rotate(45deg);
+}
+
+.site-navigation__link:hover [data-direction='up'],
+.site-navigation__link:focus-visible [data-direction='up'] {
+  transform: translateY(-0.15em);
+}
+
+@media (min-width: 981px) and (max-width: 1200px) {
+  .site-navigation__link {
+    gap: 0.9rem;
+    padding-right: clamp(1rem, 2.5vw, 2.5rem);
+    padding-left: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .site-navigation__link:first-child {
+    padding-left: 0;
+  }
+
+  .site-navigation__link-title {
+    font-size: clamp(1.5rem, 2.3vw, 1.7rem);
+  }
+}
+
+@media (max-width: 980px) {
+  .site-navigation__links {
+    display: block;
+    border-top: 0;
+  }
+
+  .site-navigation__link,
+  .site-navigation__link:first-child {
+    min-height: 5.4rem;
+    padding: 1.45rem 0 0.2rem;
+    border-top: 1px solid var(--color-fd-border);
+    font-size: clamp(1.7rem, 8vw, 3.2rem);
+  }
+
+  .site-navigation__link + .site-navigation__link {
+    border-left: 0;
+  }
+
+  .site-navigation__link:not(:has(.site-navigation__link-index)) {
+    min-height: 4rem;
+    padding-block: 0.75rem;
+  }
+
+  .site-navigation__link-index {
+    top: 1.45rem;
+  }
+
+  .site-navigation__link-title {
+    font-size: clamp(1.5rem, 5vw, 3.2rem);
+  }
+
+  .site-navigation__link-arrow {
+    margin-bottom: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-navigation__link,
+  .site-navigation__link-title,
+  .site-navigation__link-arrow {
+    transition: none;
+  }
+}

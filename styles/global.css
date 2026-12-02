@@ -2,6 +2,7 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 @import './hero-background.css';
+@import './home-typography.css';
 
 @font-face {
   font-family: 'Chakra Petch';

@@ -39,36 +39,6 @@
   padding-bottom: 0;
 }
 
-.andromeda-docs-home__eyebrow,
-.andromeda-docs-home__index,
-.andromeda-docs-home__navigation h2 {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.andromeda-docs-home__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.andromeda-docs-home__eyebrow > span:last-child {
-  min-width: 0;
-}
-
-.andromeda-docs-home__marker {
-  display: inline-block;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: none;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-fd-foreground) 0 2px, transparent 2.5px);
-}
-
 .andromeda-docs-home__title-group {
   width: min(100%, 64rem);
   min-width: 0;
@@ -105,105 +75,12 @@
 .andromeda-docs-home__intro {
   max-width: 35rem;
   margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-left: 1.15rem;
-  border-left: 1px solid var(--color-fd-foreground);
-  color: var(--color-fd-muted-foreground);
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
   line-height: 1.65;
 }
 
 .andromeda-docs-home__navigation {
-  width: 100%;
   margin-top: clamp(1.8rem, 4vh, 3rem);
-}
-
-.andromeda-docs-home__navigation h2 {
-  margin: 0 0 1rem;
-  color: var(--color-fd-muted-foreground);
-}
-
-.andromeda-docs-home__links {
-  display: flex;
-  border-top: 1px solid var(--color-fd-border);
-}
-
-.andromeda-docs-home__link {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  min-height: 6.5rem;
-  flex: 1 1 0;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(0.9rem, 2vw, 1.8rem);
-  padding: 1.05rem clamp(1rem, 3vw, 3rem);
-  color: color-mix(in srgb, var(--color-fd-foreground) 91%, var(--color-fd-background));
-  font-size: clamp(1.7rem, 3.2vw, 3.55rem);
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.andromeda-docs-home__link:first-child {
-  padding-left: 0;
-}
-
-.andromeda-docs-home__link + .andromeda-docs-home__link {
-  border-left: 1px solid var(--color-fd-border);
-}
-
-.andromeda-docs-home__link:last-child {
-  flex-grow: 1.25;
-}
-
-.andromeda-docs-home__link:hover,
-.andromeda-docs-home__link:focus-visible {
-  color: var(--color-fd-primary);
-}
-
-.andromeda-docs-home__link:focus-visible {
-  outline: 2px solid var(--color-fd-ring);
-  outline-offset: 3px;
-}
-
-.andromeda-docs-home__link-index {
-  position: absolute;
-  top: 1.05rem;
-  color: var(--color-fd-muted-foreground);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1;
-}
-
-.andromeda-docs-home__link-title {
-  display: inline-block;
-  min-width: 0;
-  transform: skewX(-10deg);
-  transform-origin: bottom left;
-  font-size: clamp(1.7rem, 2.3vw, 3.55rem);
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: transform 180ms ease;
-}
-
-.andromeda-docs-home__link-arrow {
-  flex: none;
-  margin-bottom: 0.1rem;
-  scale: 0.62;
-  color: color-mix(in srgb, var(--color-fd-foreground) 74%, var(--color-fd-background));
-  line-height: 1;
-  transition: transform 180ms ease;
-}
-
-.andromeda-docs-home__link:hover .andromeda-docs-home__link-title,
-.andromeda-docs-home__link:focus-visible .andromeda-docs-home__link-title {
-  transform: skewX(0);
-}
-
-.andromeda-docs-home__link:hover .andromeda-docs-home__link-arrow,
-.andromeda-docs-home__link:focus-visible .andromeda-docs-home__link-arrow {
-  transform: rotate(45deg);
 }
 
 @media (min-width: 981px) {
@@ -212,58 +89,11 @@
   }
 }
 
-@media (min-width: 981px) and (max-width: 1200px) {
-  .andromeda-docs-home__link {
-    gap: 0.9rem;
-    padding-right: clamp(1rem, 2.5vw, 2.5rem);
-    padding-left: clamp(1rem, 2.5vw, 2.5rem);
-  }
-
-  .andromeda-docs-home__link:first-child {
-    padding-left: 0;
-  }
-
-  .andromeda-docs-home__link-title {
-    font-size: clamp(1.5rem, 2.3vw, 1.7rem);
-  }
-}
-
 @media (max-width: 980px) {
   html:has(.andromeda-docs-home) {
     scrollbar-gutter: auto;
   }
 
-  .andromeda-docs-home__links {
-    display: block;
-    border-top: 0;
-  }
-
-  .andromeda-docs-home__link,
-  .andromeda-docs-home__link:first-child {
-    min-height: 5.4rem;
-    padding: 1.45rem 0 0.2rem;
-    border-top: 1px solid var(--color-fd-border);
-    font-size: clamp(1.7rem, 8vw, 3.2rem);
-  }
-
-  .andromeda-docs-home__link + .andromeda-docs-home__link {
-    border-left: 0;
-  }
-
-  .andromeda-docs-home__link-index {
-    top: 1.45rem;
-  }
-
-  .andromeda-docs-home__link-title {
-    font-size: clamp(1.5rem, 5vw, 3.2rem);
-  }
-
-  .andromeda-docs-home__link-arrow {
-    margin-bottom: 0.2rem;
-  }
-}
-
-@media (max-width: 980px) {
   .andromeda-docs-home__hero {
     min-height: calc(100svh - 3.5rem);
   }
@@ -324,13 +154,5 @@
 
   .andromeda-docs-home__navigation {
     margin-top: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .andromeda-docs-home__link,
-  .andromeda-docs-home__link-title,
-  .andromeda-docs-home__link-arrow {
-    transition: none;
   }
 }

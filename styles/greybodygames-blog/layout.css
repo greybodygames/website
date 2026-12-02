@@ -64,45 +64,11 @@
   text-underline-offset: 0.35em;
 }
 
-.blog-layout :where(a, button, summary):focus-visible,
-.blog-footer a:focus-visible {
+.blog-layout :where(a, button, summary):focus-visible {
   outline: 2px solid var(--color-fd-ring);
   outline-offset: 3px;
 }
 
 .blog-footer {
   margin-top: clamp(2rem, 4vw, 3.625rem);
-  border-top: 1px solid var(--color-fd-border);
-  color: var(--color-fd-muted-foreground);
-}
-
-.blog-footer .blog-container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 1.5rem;
-  padding-block: 0.75rem;
-}
-
-.blog-footer a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.blog-footer a:hover {
-  color: var(--color-fd-foreground);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.blog-back-to-top {
-  margin-inline-start: auto;
-}
-
-@media (max-width: 30rem) {
-  .blog-back-to-top {
-    margin-inline-start: 0;
-  }
 }

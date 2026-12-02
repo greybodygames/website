@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved.
 
-import Link from 'next/link';
 import { HomeVisual } from '@/components/home-visual';
+import { SiteNavigation } from '@/components/site-navigation';
 import { docsBasePath } from '@/lib/docs.shared';
 
 const entryPoints = [
@@ -20,35 +20,25 @@ export default function HomePage() {
           planetClassName="andromeda-docs-home__planetary-system"
         />
         <div className="andromeda-docs-home__hero-content">
-          <p className="andromeda-docs-home__eyebrow">
-            <span className="andromeda-docs-home__marker" aria-hidden="true" />
+          <p className="home-eyebrow home-masthead">
+            <span className="home-masthead-marker" aria-hidden="true" />
             <span>GreyBody Games / Project documentation</span>
           </p>
           <div className="andromeda-docs-home__title-group">
-            <p className="andromeda-docs-home__index">Orbital salvage station work-sim</p>
+            <p className="home-eyebrow andromeda-docs-home__index">Orbital salvage station work-sim</p>
             <h1 id="docs-home-title">Andromeda</h1>
             <p className="andromeda-docs-home__subtitle">Documentation</p>
-            <p className="andromeda-docs-home__intro">
+            <p className="home-intro andromeda-docs-home__intro">
               Design notes, gameplay systems, engineering guides, and API reference for the Andromeda Unreal Engine
               prototype.
             </p>
           </div>
-          <nav className="andromeda-docs-home__navigation" aria-label="Explore the project">
-            <h2>Explore the project</h2>
-            <div className="andromeda-docs-home__links">
-              {entryPoints.map((entry) => {
-                return (
-                  <Link className="andromeda-docs-home__link" href={entry.href} key={entry.index}>
-                    <span className="andromeda-docs-home__link-index">{entry.index}</span>
-                    <span className="andromeda-docs-home__link-title">{entry.label}</span>
-                    <span className="andromeda-docs-home__link-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </nav>
+          <SiteNavigation
+            className="andromeda-docs-home__navigation"
+            label="Explore the project"
+            links={entryPoints}
+            showHeading
+          />
         </div>
       </section>
     </div>

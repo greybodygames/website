@@ -1,6 +1,6 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { SiteNavigation } from '@/components/site-navigation';
 import { baseOptions } from '@/lib/layout.shared';
 import { getSiteProfile } from '@/lib/profiles';
 import '@/styles/greybodygames-blog/layout.css';
@@ -28,13 +28,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       </HomeLayout>
       <footer className="blog-footer">
         <div className="blog-container">
-          <a href={studio.url}>GreyBody Games</a>
-          <a href={andromeda.url}>
-            Andromeda <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-          <a href="#nd-home-layout" className="blog-back-to-top">
-            Back to top <ArrowUp size={14} aria-hidden="true" />
-          </a>
+          <SiteNavigation
+            label="Blog footer"
+            links={[
+              { href: studio.url, label: 'GreyBody Games' },
+              { href: andromeda.url, label: 'Andromeda' },
+              { href: '#nd-home-layout', label: 'Back to top', arrow: '↑' },
+            ]}
+          />
         </div>
       </footer>
     </>
