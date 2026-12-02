@@ -22,6 +22,7 @@ import { andromedaDocsDirectory, getSiteProfile, siteId } from './lib/profiles.t
 const websiteRoot = fileURLToPath(new URL('./', import.meta.url));
 const docsTarget = 'andromeda-docs';
 const copyMarker = '.greybody-docs-copy';
+let devDocsCopied = false;
 
 function readSourceDirectory(websiteDir, mode) {
   const localConfig = join(websiteDir, 'docs.local.json');
@@ -167,7 +168,13 @@ export default function config(phase) {
   };
 
   if (docs) {
-    copyAndromedaDocs(websiteRoot, dev ? 'dev' : 'build');
+    // Turbopack evaluates the config again to validate it after startup.
+    if (!dev || !devDocsCopied) {
+      copyAndromedaDocs(websiteRoot, dev ? 'dev' : 'build');
+      if (dev) {
+        devDocsCopied = true;
+      }
+    }
     common.turbopack = { root: websiteRoot };
 
     if (dev) {
@@ -184,7 +191,18 @@ export default function config(phase) {
   const configPath = docs ? `source.andromeda-docs${dev ? '.dev' : ''}.config.ts` : undefined;
   const withMDX = createMDX({ outDir, configPath });
   if (dev) {
-    return withMDX({ ...common, distDir: `.next-local/${target}` });
+    return withMDX({
+      ...common,
+      distDir: `.next-local/${target}`,
+      async redirects() {
+        const port = process.env.PORT;
+        if (!basePath || !port) {
+          return [];
+        }
+
+        return [{ source: '/', destination: `http://localhost:${port}${basePath}`, basePath: false, permanent: false }];
+      },
+    });
   }
   if (process.env.npm_lifecycle_event === 'types:check') {
     return withMDX(common);
