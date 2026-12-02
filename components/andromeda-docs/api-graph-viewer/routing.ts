@@ -126,7 +126,11 @@ function compactRoutePoints(points: ApiGraphPoint[]) {
 
 function routePointsToPath(points: ApiGraphPoint[]) {
   const [firstPoint, ...remainingPoints] = points;
-  return `M${firstPoint.x},${firstPoint.y} ${remainingPoints.map((point) => `L${point.x},${point.y}`).join(' ')}`;
+  return `M${firstPoint.x},${firstPoint.y} ${remainingPoints
+    .map((point) => {
+      return `L${point.x},${point.y}`;
+    })
+    .join(' ')}`;
 }
 
 function sideVector(side: PortSide) {

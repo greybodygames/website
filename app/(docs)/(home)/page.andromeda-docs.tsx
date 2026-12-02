@@ -32,15 +32,17 @@ export default function HomePage() {
           <nav className="andromeda-docs-home__navigation" aria-label="Explore the project">
             <h2>Explore the project</h2>
             <div className="andromeda-docs-home__links">
-              {entryPoints.map((entry) => (
-                <Link className="andromeda-docs-home__link" href={entry.href} key={entry.index}>
-                  <span className="andromeda-docs-home__link-index">{entry.index}</span>
-                  <span className="andromeda-docs-home__link-title">{entry.label}</span>
-                  <span className="andromeda-docs-home__link-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </Link>
-              ))}
+              {entryPoints.map((entry) => {
+                return (
+                  <Link className="andromeda-docs-home__link" href={entry.href} key={entry.index}>
+                    <span className="andromeda-docs-home__link-index">{entry.index}</span>
+                    <span className="andromeda-docs-home__link-title">{entry.label}</span>
+                    <span className="andromeda-docs-home__link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </nav>
         </div>

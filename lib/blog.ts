@@ -17,12 +17,16 @@ export const blog = loader({
 });
 
 export const blogLlms = llms(blog, {
-  renderName: (node) => (node.type === 'page' ? String(node.name) : appName),
+  renderName: (node) => {
+    return node.type === 'page' ? String(node.name) : appName;
+  },
   renderUrl: (node) => {
     const post = blog.getNodePage(node);
     return `${blogBasePath}${post ? getPageMarkdownUrl(post, 'blog').url : node.url}`;
   },
-  renderPage: async (post) => `# ${post.data.title} (${blogBasePath}${post.url})
+  renderPage: async (post) => {
+    return `# ${post.data.title} (${blogBasePath}${post.url})
 
-${await post.data.getText('processed')}`,
+${await post.data.getText('processed')}`;
+  },
 });

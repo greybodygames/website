@@ -159,7 +159,9 @@ export function mountTechnicalConnectors(
     }
   }
 
-  const observer = new ResizeObserver(() => draw());
+  const observer = new ResizeObserver(() => {
+    return draw();
+  });
   observer.observe(canvas);
   window.addEventListener('resize', drawAligned, { signal: events.signal });
   window.addEventListener('load', drawAligned, { signal: events.signal });

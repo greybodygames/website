@@ -8,7 +8,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
   const { slug } = await params;
   // remove the appended "content.md"
   const page = docs.getPage(slug?.slice(0, -1));
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   return new Response(await docsLlms.page(page), {
     headers: { 'Content-Type': 'text/markdown' },
@@ -16,7 +18,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
 }
 
 export function generateStaticParams() {
-  return docs.getPages().map((page) => ({
-    slug: getPageMarkdownUrl(page).segments,
-  }));
+  return docs.getPages().map((page) => {
+    return {
+      slug: getPageMarkdownUrl(page).segments,
+    };
+  });
 }

@@ -49,7 +49,9 @@ const profiles = {
 
 export function siteId(): keyof typeof profiles {
   const target = process.env.SITE_TARGET;
-  if (target && Object.hasOwn(profiles, target)) return target as keyof typeof profiles;
+  if (target && Object.hasOwn(profiles, target)) {
+    return target as keyof typeof profiles;
+  }
   throw new Error('Set SITE_TARGET to one of: ' + Object.keys(profiles).join(', '));
 }
 

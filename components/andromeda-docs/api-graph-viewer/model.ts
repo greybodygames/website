@@ -12,23 +12,45 @@ import type {
 export function buildModel(graph: ApiGraphData): ApiGraphModel {
   validateGraphLayout(graph);
 
-  const nodes = graph.nodes.map((node) => ({ ...node }));
-  const nodeById = new Map(nodes.map((node) => [node.id, node]));
-  const classGroups: ApiGraphClassGroup[] = graph.classGroups.map((group) => ({
-    ...group,
-    nodeIds: new Set(group.nodeIds),
-    nodes: [],
-  }));
-  const classGroupById = new Map(classGroups.map((group) => [group.id, group]));
+  const nodes = graph.nodes.map((node) => {
+    return { ...node };
+  });
+  const nodeById = new Map(
+    nodes.map((node) => {
+      return [node.id, node];
+    }),
+  );
+  const classGroups: ApiGraphClassGroup[] = graph.classGroups.map((group) => {
+    return {
+      ...group,
+      nodeIds: new Set(group.nodeIds),
+      nodes: [],
+    };
+  });
+  const classGroupById = new Map(
+    classGroups.map((group) => {
+      return [group.id, group];
+    }),
+  );
   for (const group of classGroups) {
-    group.nodes = Array.from(group.nodeIds, (nodeId) => nodeById.get(nodeId)).filter((node): node is ApiGraphNode =>
-      Boolean(node),
-    );
+    group.nodes = Array.from(group.nodeIds, (nodeId) => {
+      return nodeById.get(nodeId);
+    }).filter((node): node is ApiGraphNode => {
+      return Boolean(node);
+    });
   }
   const edges = graph.edges
-    .filter((edge) => nodeById.has(edge.source) && nodeById.has(edge.target))
-    .map((edge) => ({ ...edge }));
-  const allNodeIds = new Set(nodes.map((node) => node.id));
+    .filter((edge) => {
+      return nodeById.has(edge.source) && nodeById.has(edge.target);
+    })
+    .map((edge) => {
+      return { ...edge };
+    });
+  const allNodeIds = new Set(
+    nodes.map((node) => {
+      return node.id;
+    }),
+  );
   const portById = new Map<string, ApiGraphPort>();
   for (const edge of edges) {
     portById.set(edge.sourcePortId, edge.sourcePort);

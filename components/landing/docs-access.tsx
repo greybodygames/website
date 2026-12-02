@@ -23,7 +23,9 @@ export function AndromedaIdentity({
   const sequence = useRef({ position: 0, startedAt: 0 });
 
   useEffect(() => {
-    if (isDevelopment) return;
+    if (isDevelopment) {
+      return;
+    }
 
     let activeRequest: AbortController | undefined;
 
@@ -42,14 +44,20 @@ export function AndromedaIdentity({
           signal: request.signal,
         });
 
-        if (response.status === 204) nextAccess = 'granted';
-        if (response.status === 401) nextAccess = 'sign-in';
+        if (response.status === 204) {
+          nextAccess = 'granted';
+        }
+        if (response.status === 401) {
+          nextAccess = 'sign-in';
+        }
       } catch {
         // An inconclusive check keeps the link and sign-in sequence disabled.
       }
 
       if (!request.signal.aborted) {
-        if (nextAccess !== 'sign-in') sequence.current.position = 0;
+        if (nextAccess !== 'sign-in') {
+          sequence.current.position = 0;
+        }
         setAccess(nextAccess);
       }
     }
@@ -66,15 +74,21 @@ export function AndromedaIdentity({
   }, [docsPath]);
 
   function handleTitleLetter(index: number, now: number) {
-    if (access !== 'sign-in') return;
+    if (access !== 'sign-in') {
+      return;
+    }
 
     const state = sequence.current;
     if (now - state.startedAt >= signInWindowMs || index !== signInSequence[state.position]) {
       state.position = 0;
     }
-    if (index !== signInSequence[state.position]) return;
+    if (index !== signInSequence[state.position]) {
+      return;
+    }
 
-    if (state.position === 0) state.startedAt = now;
+    if (state.position === 0) {
+      state.startedAt = now;
+    }
     state.position++;
     if (state.position === signInSequence.length) {
       state.position = 0;
@@ -123,15 +137,19 @@ export function AndromedaIdentity({
               data-title-sequence
               data-sign-in-active={access === 'sign-in' ? '' : undefined}
             >
-              {Array.from('ANDROMEDA', (letter, index) => (
-                <span
-                  key={`${letter}-${index}`}
-                  data-title-letter
-                  onClick={(event) => handleTitleLetter(index, event.timeStamp)}
-                >
-                  {letter}
-                </span>
-              ))}
+              {Array.from('ANDROMEDA', (letter, index) => {
+                return (
+                  <span
+                    key={`${letter}-${index}`}
+                    data-title-letter
+                    onClick={(event) => {
+                      return handleTitleLetter(index, event.timeStamp);
+                    }}
+                  >
+                    {letter}
+                  </span>
+                );
+              })}
             </span>
             <span className="identity-subtitle">Working Title</span>
           </span>

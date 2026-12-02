@@ -23,8 +23,12 @@ const points = [
   { inset: 29, angle: 78, size: 7, alpha: 0.76, degreesPerSecond: 10.75 },
 ];
 
-const radiusFromInset = (size: number, inset: number) => (size * (1 - inset / 50)) / 2;
-const white = (alpha: number) => 'rgba(255, 255, 255, ' + alpha + ')';
+const radiusFromInset = (size: number, inset: number) => {
+  return (size * (1 - inset / 50)) / 2;
+};
+const white = (alpha: number) => {
+  return 'rgba(255, 255, 255, ' + alpha + ')';
+};
 
 function drawOrbit(canvas: HTMLCanvasElement, elapsedSeconds: number) {
   const rect = canvas.getBoundingClientRect();
@@ -75,8 +79,9 @@ export function mountOrbit(canvas: HTMLCanvasElement, reducedMotion: MediaQueryL
   let frame = 0;
   let startedAt = 0;
 
-  const draw = (timestamp = performance.now()) =>
-    drawOrbit(canvas, reducedMotion.matches ? 0 : (timestamp - startedAt) / 1000);
+  const draw = (timestamp = performance.now()) => {
+    return drawOrbit(canvas, reducedMotion.matches ? 0 : (timestamp - startedAt) / 1000);
+  };
 
   function tick(timestamp: number) {
     draw(timestamp);
@@ -92,7 +97,9 @@ export function mountOrbit(canvas: HTMLCanvasElement, reducedMotion: MediaQueryL
     }
   }
 
-  const resize = () => draw();
+  const resize = () => {
+    return draw();
+  };
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   window.addEventListener('resize', resize, { signal: events.signal });

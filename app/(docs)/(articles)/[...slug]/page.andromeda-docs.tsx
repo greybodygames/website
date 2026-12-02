@@ -18,7 +18,9 @@ type DocsPageProps = { params: Promise<{ slug: string[] }> };
 export default async function Page(props: DocsPageProps) {
   const params = await props.params;
   const page = docs.getPage(params.slug);
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   const MDX = page.data.body;
   const markdownUrl = getPageMarkdownUrl(page).url;
@@ -45,13 +47,17 @@ export default async function Page(props: DocsPageProps) {
 }
 
 export async function generateStaticParams() {
-  return docs.generateParams().filter(({ slug }) => slug.length > 0);
+  return docs.generateParams().filter(({ slug }) => {
+    return slug.length > 0;
+  });
 }
 
 export async function generateMetadata(props: DocsPageProps): Promise<Metadata> {
   const params = await props.params;
   const page = docs.getPage(params.slug);
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   const { title, description } = page.data;
   return {

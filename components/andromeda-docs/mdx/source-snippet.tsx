@@ -13,7 +13,9 @@ interface SourceSnippetProps {
 
 function withCodeBlockTitle(children: ReactNode, title: ReactNode): ReactNode {
   return Children.map(children, (child) => {
-    if (!isValidElement<CodeBlockProps>(child)) return child;
+    if (!isValidElement<CodeBlockProps>(child)) {
+      return child;
+    }
     // MDX wraps block content in Fragments; preserve the fence's generated icon and highlighting props.
     if (child.type === Fragment) {
       return cloneElement(child, { children: withCodeBlockTitle(child.props.children, title) });

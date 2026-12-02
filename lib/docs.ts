@@ -10,8 +10,12 @@ export const docs = loader({
 });
 
 export const docsLlms = llms(docs, {
-  renderUrl: (node) => `${docsBasePath}${node.url}`,
-  renderPage: async (page) => `# ${page.data.title} (${docsBasePath}${page.url})
+  renderUrl: (node) => {
+    return `${docsBasePath}${node.url}`;
+  },
+  renderPage: async (page) => {
+    return `# ${page.data.title} (${docsBasePath}${page.url})
 
-${await page.data.getText('processed')}`,
+${await page.data.getText('processed')}`;
+  },
 });

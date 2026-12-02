@@ -53,8 +53,12 @@ export function buildUi(root: HTMLElement, model: ApiGraphModel): ApiGraphUi {
     root,
     canvas,
     surface: svgNode,
-    getContentBounds: () => graphBounds(model.classGroups.length > 0 ? model.classGroups : model.nodes),
-    applyTransform: (transform) => viewport.attr('transform', transform.toString()),
+    getContentBounds: () => {
+      return graphBounds(model.classGroups.length > 0 ? model.classGroups : model.nodes);
+    },
+    applyTransform: (transform) => {
+      return viewport.attr('transform', transform.toString());
+    },
     onZoom: (scale) => {
       model.zoomScale = scale;
       updateEdgeStrokeWidths(root, model);
@@ -101,8 +105,20 @@ export function buildUi(root: HTMLElement, model: ApiGraphModel): ApiGraphUi {
     },
     { signal: abortController.signal },
   );
-  search.addEventListener('input', () => updateSearchClearButton(ui), { signal: abortController.signal });
-  clearSearchButton.addEventListener('click', () => clearSearch(ui, model), { signal: abortController.signal });
+  search.addEventListener(
+    'input',
+    () => {
+      return updateSearchClearButton(ui);
+    },
+    { signal: abortController.signal },
+  );
+  clearSearchButton.addEventListener(
+    'click',
+    () => {
+      return clearSearch(ui, model);
+    },
+    { signal: abortController.signal },
+  );
   searchButton.addEventListener(
     'click',
     (event) => {
@@ -120,7 +136,13 @@ export function buildUi(root: HTMLElement, model: ApiGraphModel): ApiGraphUi {
     },
     { signal: abortController.signal },
   );
-  selectorSummary.addEventListener('click', () => toggleSelector(ui), { signal: abortController.signal });
+  selectorSummary.addEventListener(
+    'click',
+    () => {
+      return toggleSelector(ui);
+    },
+    { signal: abortController.signal },
+  );
   document.addEventListener(
     'click',
     (event) => {
@@ -193,9 +215,9 @@ function buildSelector(ui: ApiGraphUi, model: ApiGraphModel) {
     const functionList = document.createElement('div');
     functionList.className = 'andromeda-api-graph__selector-functions';
     functionList.hidden = true;
-    for (const node of Array.from(classGroup.nodes).sort((left, right) =>
-      left.functionName.localeCompare(right.functionName),
-    )) {
+    for (const node of Array.from(classGroup.nodes).sort((left, right) => {
+      return left.functionName.localeCompare(right.functionName);
+    })) {
       const nodeRow = selectorRow(node.functionName, `andromeda-api-graph-selector-node-${node.id}`);
       nodeRow.input.dataset.andromedaApiGraphSelectorNode = node.id;
       functionList.append(nodeRow.label);
@@ -371,16 +393,26 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
   renderClassGroups(ui, model);
   const edgeSelection = ui.edgesLayer
     .selectAll<SVGGElement, ApiGraphEdge>('g')
-    .data(model.edges, (edge) => edge.id)
+    .data(model.edges, (edge) => {
+      return edge.id;
+    })
     .join((enter) => {
       const group = enter.append('g').attr('class', 'andromeda-api-graph__edge-group');
       group.append('path').attr('class', 'andromeda-api-graph__edge-hit');
       group
         .append('path')
-        .attr('class', (edge) => `andromeda-api-graph__edge edge-kind-${edge.kind}`)
-        .attr('marker-end', (edge) => `url(#${edgeMarkerId(edge, model)})`)
-        .style('stroke', (edge) => edgeSourceColor(edge, model))
-        .style('stroke-width', () => edgeStrokeWidth(model, false));
+        .attr('class', (edge) => {
+          return `andromeda-api-graph__edge edge-kind-${edge.kind}`;
+        })
+        .attr('marker-end', (edge) => {
+          return `url(#${edgeMarkerId(edge, model)})`;
+        })
+        .style('stroke', (edge) => {
+          return edgeSourceColor(edge, model);
+        })
+        .style('stroke-width', () => {
+          return edgeStrokeWidth(model, false);
+        });
       return group;
     })
     .on('mouseenter', (_event: MouseEvent, edge) => {
@@ -391,10 +423,14 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
       model.hoveredEdgeId = null;
       updateVisibilityAndHighlight(ui.root, model);
     });
-  edgeSelection.append('title').text((edge) => `${edgeKindLabel(edge.kind)}\n${edge.source} -> ${edge.target}`);
+  edgeSelection.append('title').text((edge) => {
+    return `${edgeKindLabel(edge.kind)}\n${edge.source} -> ${edge.target}`;
+  });
   ui.nodesLayer
     .selectAll<SVGGElement, ApiGraphNode>('g')
-    .data(model.nodes, (node) => node.id)
+    .data(model.nodes, (node) => {
+      return node.id;
+    })
     .join((enter) => {
       const group = enter
         .append('g')
@@ -422,17 +458,31 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
         .append('rect')
         .attr('rx', 6)
         .attr('ry', 6)
-        .attr('width', (node) => node.width)
-        .attr('height', (node) => node.height)
-        .attr('fill', (node) => node.color);
+        .attr('width', (node) => {
+          return node.width;
+        })
+        .attr('height', (node) => {
+          return node.height;
+        })
+        .attr('fill', (node) => {
+          return node.color;
+        });
       group
         .append('text')
-        .attr('x', (node) => node.width / 2)
-        .attr('y', (node) => node.height / 2)
+        .attr('x', (node) => {
+          return node.width / 2;
+        })
+        .attr('y', (node) => {
+          return node.height / 2;
+        })
         .attr('text-anchor', 'middle')
         .attr('dominant-baseline', 'middle')
-        .text((node) => node.functionName);
-      group.append('title').text((node) => `${node.ownerName}::${node.functionName}\n${node.source}`);
+        .text((node) => {
+          return node.functionName;
+        });
+      group.append('title').text((node) => {
+        return `${node.ownerName}::${node.functionName}\n${node.source}`;
+      });
       return group;
     })
     .attr('transform', nodeTransform)
@@ -488,20 +538,28 @@ function renderEdgeMarkers(defs: Selection<SVGDefsElement, unknown, null, undefi
 function renderClassGroups(ui: ApiGraphUi, model: ApiGraphModel) {
   const groupSelection = ui.groupsLayer
     .selectAll<SVGGElement, ApiGraphClassGroup>('g')
-    .data(model.classGroups, (group) => group.id)
+    .data(model.classGroups, (group) => {
+      return group.id;
+    })
     .join((enter) => {
       const group = enter.append('g').attr('class', 'andromeda-api-graph__class-group');
       group
         .append('rect')
         .attr('rx', 10)
         .attr('ry', 10)
-        .attr('fill', (classGroup) => classGroup.color)
-        .attr('stroke', (classGroup) => classGroup.color);
+        .attr('fill', (classGroup) => {
+          return classGroup.color;
+        })
+        .attr('stroke', (classGroup) => {
+          return classGroup.color;
+        });
       group
         .append('text')
         .attr('x', 14)
         .attr('y', 22)
-        .text((classGroup) => classGroup.label);
+        .text((classGroup) => {
+          return classGroup.label;
+        });
       return group;
     })
     .on('mouseenter', (_event: MouseEvent, group) => {
@@ -524,20 +582,44 @@ function updateClassGroupContainers(
   groupSelection
     .attr('transform', classGroupTransform)
     .select('rect')
-    .attr('width', (group) => group.width)
-    .attr('height', (group) => group.height);
+    .attr('width', (group) => {
+      return group.width;
+    })
+    .attr('height', (group) => {
+      return group.height;
+    });
 }
 
 function updateClassGroupBounds(model: ApiGraphModel) {
   for (const group of model.classGroups) {
-    const nodes = group.nodes ?? Array.from(group.nodeIds, (nodeId) => model.nodeById.get(nodeId)).filter(Boolean);
+    const nodes =
+      group.nodes ??
+      Array.from(group.nodeIds, (nodeId) => {
+        return model.nodeById.get(nodeId);
+      }).filter(Boolean);
     if (nodes.length === 0) {
       continue;
     }
-    const minX = Math.min(...nodes.map((node) => node.x));
-    const minY = Math.min(...nodes.map((node) => node.y));
-    const maxX = Math.max(...nodes.map((node) => node.x + node.width));
-    const maxY = Math.max(...nodes.map((node) => node.y + node.height));
+    const minX = Math.min(
+      ...nodes.map((node) => {
+        return node.x;
+      }),
+    );
+    const minY = Math.min(
+      ...nodes.map((node) => {
+        return node.y;
+      }),
+    );
+    const maxX = Math.max(
+      ...nodes.map((node) => {
+        return node.x + node.width;
+      }),
+    );
+    const maxY = Math.max(
+      ...nodes.map((node) => {
+        return node.y + node.height;
+      }),
+    );
     group.x = minX - 18;
     group.y = minY - 42;
     group.width = maxX - minX + 36;
@@ -548,12 +630,18 @@ function updateClassGroupBounds(model: ApiGraphModel) {
 function updateEdgePaths(ui: ApiGraphUi, model: ApiGraphModel) {
   ui.edgesLayer
     .selectAll<SVGPathElement, ApiGraphEdge>('.andromeda-api-graph__edge, .andromeda-api-graph__edge-hit')
-    .attr('d', (edge) => edgePath(edge, model));
+    .attr('d', (edge) => {
+      return edgePath(edge, model);
+    });
 }
 
 function updateVisibilityAndHighlight(root: HTMLElement, model: ApiGraphModel) {
   const activeNodeId = model.hoveredNodeId || model.selectedNodeId || model.searchNodeId;
-  const activeEdge = model.hoveredEdgeId ? model.edges.find((edge) => edge.id === model.hoveredEdgeId) : null;
+  const activeEdge = model.hoveredEdgeId
+    ? model.edges.find((edge) => {
+        return edge.id === model.hoveredEdgeId;
+      })
+    : null;
   const activeClassGroupId = model.hoveredClassGroupId || model.searchClassGroupId;
   const activeClassGroup =
     !activeNodeId && !activeEdge && activeClassGroupId ? model.classGroupById.get(activeClassGroupId) : null;
@@ -590,25 +678,37 @@ function updateVisibilityAndHighlight(root: HTMLElement, model: ApiGraphModel) {
   const hasFocus = Boolean(activeNodeIds.size > 0 || activeEdge || selectorIsFiltering);
   d3.select(root)
     .selectAll<SVGPathElement, ApiGraphEdge>('.andromeda-api-graph__edge')
-    .classed('is-active', (edge) => incidentEdgeIds.has(edge.id) || edge.id === activeEdge?.id)
-    .classed('is-muted', (edge) => hasFocus && !incidentEdgeIds.has(edge.id) && edge.id !== activeEdge?.id);
+    .classed('is-active', (edge) => {
+      return incidentEdgeIds.has(edge.id) || edge.id === activeEdge?.id;
+    })
+    .classed('is-muted', (edge) => {
+      return hasFocus && !incidentEdgeIds.has(edge.id) && edge.id !== activeEdge?.id;
+    });
   updateEdgeStrokeWidths(root, model);
   d3.select(root)
     .selectAll<SVGGElement, ApiGraphNode>('.andromeda-api-graph__node')
-    .classed('is-selected', (node) => node.id === model.selectedNodeId)
-    .classed('is-active', (node) => activeNodeIds.has(node.id) || neighborNodeIds.has(node.id))
-    .classed('is-muted', (node) => hasFocus && !activeNodeIds.has(node.id) && !neighborNodeIds.has(node.id));
+    .classed('is-selected', (node) => {
+      return node.id === model.selectedNodeId;
+    })
+    .classed('is-active', (node) => {
+      return activeNodeIds.has(node.id) || neighborNodeIds.has(node.id);
+    })
+    .classed('is-muted', (node) => {
+      return hasFocus && !activeNodeIds.has(node.id) && !neighborNodeIds.has(node.id);
+    });
   d3.select(root)
     .selectAll<SVGGElement, ApiGraphClassGroup>('.andromeda-api-graph__class-group')
-    .classed('is-active', (group) => group.id === activeClassGroup?.id || intersects(group.nodeIds, activeNodeIds))
-    .classed(
-      'is-muted',
-      (group) =>
+    .classed('is-active', (group) => {
+      return group.id === activeClassGroup?.id || intersects(group.nodeIds, activeNodeIds);
+    })
+    .classed('is-muted', (group) => {
+      return (
         hasFocus &&
         group.id !== activeClassGroup?.id &&
         !intersects(group.nodeIds, activeNodeIds) &&
-        !intersects(group.nodeIds, neighborNodeIds),
-    );
+        !intersects(group.nodeIds, neighborNodeIds)
+      );
+    });
 }
 
 function intersects(left: Set<string>, right: Set<string>) {
@@ -691,7 +791,9 @@ function applySearch(ui: ApiGraphUi, model: ApiGraphModel, shouldCenter: boolean
     }
     return;
   }
-  const match = model.nodes.find((node) => node.functionName.toLowerCase().includes(query));
+  const match = model.nodes.find((node) => {
+    return node.functionName.toLowerCase().includes(query);
+  });
   if (!match) {
     return;
   }
@@ -706,8 +808,12 @@ function applySearch(ui: ApiGraphUi, model: ApiGraphModel, shouldCenter: boolean
 
 function findClassGroup(model: ApiGraphModel, query: string) {
   return (
-    model.classGroups.find((group) => group.label.toLowerCase() === query) ??
-    model.classGroups.find((group) => group.label.toLowerCase().includes(query))
+    model.classGroups.find((group) => {
+      return group.label.toLowerCase() === query;
+    }) ??
+    model.classGroups.find((group) => {
+      return group.label.toLowerCase().includes(query);
+    })
   );
 }
 
@@ -723,10 +829,26 @@ function graphBounds(nodes: ApiGraphBoundsItem[]) {
   if (nodes.length === 0) {
     return null;
   }
-  const minX = Math.min(...nodes.map((node) => node.x));
-  const minY = Math.min(...nodes.map((node) => node.y));
-  const maxX = Math.max(...nodes.map((node) => node.x + node.width));
-  const maxY = Math.max(...nodes.map((node) => node.y + node.height));
+  const minX = Math.min(
+    ...nodes.map((node) => {
+      return node.x;
+    }),
+  );
+  const minY = Math.min(
+    ...nodes.map((node) => {
+      return node.y;
+    }),
+  );
+  const maxX = Math.max(
+    ...nodes.map((node) => {
+      return node.x + node.width;
+    }),
+  );
+  const maxY = Math.max(
+    ...nodes.map((node) => {
+      return node.y + node.height;
+    }),
+  );
   return {
     x: minX,
     y: minY,

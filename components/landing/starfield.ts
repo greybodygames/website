@@ -22,8 +22,12 @@ function createStarfield() {
 }
 
 const stars = createStarfield();
-const wrap = (value: number, size: number) => ((value % size) + size) % size;
-const clampOffset = (value: number) => Math.min(Math.max(value, -0.5), 0.5);
+const wrap = (value: number, size: number) => {
+  return ((value % size) + size) % size;
+};
+const clampOffset = (value: number) => {
+  return Math.min(Math.max(value, -0.5), 0.5);
+};
 
 function createWordmarkParallax(plane: HTMLElement) {
   const rotationX = springValue(0 as number, { stiffness: 90, damping: 18, mass: 0.9 });
@@ -35,13 +39,19 @@ function createWordmarkParallax(plane: HTMLElement) {
   const compactViewport = window.matchMedia('(max-width: 980px)');
 
   function render() {
-    const translation = [translateX, translateY, translateZ].map((value) => value.get().toFixed(2) + 'px').join(', ');
+    const translation = [translateX, translateY, translateZ]
+      .map((value) => {
+        return value.get().toFixed(2) + 'px';
+      })
+      .join(', ');
     const x = rotationX.get().toFixed(2);
     const y = rotationY.get().toFixed(2);
     plane.style.transform = 'translate3d(' + translation + ') rotateX(' + x + 'deg) rotateY(' + y + 'deg)';
   }
 
-  const unsubscribe = values.map((value) => value.on('change', render));
+  const unsubscribe = values.map((value) => {
+    return value.on('change', render);
+  });
   render();
 
   return {
@@ -55,11 +65,17 @@ function createWordmarkParallax(plane: HTMLElement) {
       translateZ.set((Math.abs(x) + Math.abs(y)) * 42);
     },
     reset() {
-      values.forEach((value) => value.jump(0));
+      values.forEach((value) => {
+        return value.jump(0);
+      });
     },
     dispose() {
-      unsubscribe.forEach((stop) => stop());
-      values.forEach((value) => value.destroy());
+      unsubscribe.forEach((stop) => {
+        return stop();
+      });
+      values.forEach((value) => {
+        return value.destroy();
+      });
       plane.style.removeProperty('transform');
     },
   };
@@ -181,7 +197,13 @@ export function mountStarfield(
   }
 
   window.addEventListener('pointermove', onPointerMove, options);
-  window.addEventListener('pointerleave', () => updateParallax(0, 0), options);
+  window.addEventListener(
+    'pointerleave',
+    () => {
+      return updateParallax(0, 0);
+    },
+    options,
+  );
   if (orientation) {
     window.addEventListener('deviceorientation', onOrientation, options);
     window.addEventListener('orientationchange', resetOrientationBaseline, options);

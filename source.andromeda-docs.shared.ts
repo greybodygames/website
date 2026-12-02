@@ -13,12 +13,16 @@ interface MdxNode {
 function remarkUnwrapMdxParagraphs() {
   function unwrap(node: MdxNode) {
     const children = node.children;
-    if (!children) return;
+    if (!children) {
+      return;
+    }
 
     // MDX can auto-wrap multiline text inside an explicit paragraph.
     if (node.type === 'mdxJsxFlowElement' && node.name === 'p' && children.length === 1) {
       const [child] = children;
-      if (child.type === 'paragraph') node.children = child.children;
+      if (child.type === 'paragraph') {
+        node.children = child.children;
+      }
     }
 
     node.children?.forEach(unwrap);
@@ -42,6 +46,8 @@ export function createAndromedaDocsCollection(dir: string) {
 export const andromedaDocsConfig = defineConfig({
   mdxOptions: {
     remarkPlugins: [remarkMath, remarkMdxMermaid, remarkUnwrapMdxParagraphs],
-    rehypePlugins: (plugins) => [rehypeKatex, ...plugins],
+    rehypePlugins: (plugins) => {
+      return [rehypeKatex, ...plugins];
+    },
   },
 });

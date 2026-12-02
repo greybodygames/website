@@ -12,7 +12,11 @@ export function restoreViewerState(model: ApiGraphModel) {
 
   model.showAssociations = state.showAssociations ?? model.showAssociations;
   if (Array.isArray(state.selectedNodeIds)) {
-    model.selectorSelectedNodeIds = new Set(state.selectedNodeIds.filter((nodeId) => model.allNodeIds.has(nodeId)));
+    model.selectorSelectedNodeIds = new Set(
+      state.selectedNodeIds.filter((nodeId) => {
+        return model.allNodeIds.has(nodeId);
+      }),
+    );
   }
 
   return typeof state.search === 'string' ? state.search : '';

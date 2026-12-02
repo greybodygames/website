@@ -36,7 +36,9 @@ function readSourceDirectory(websiteDir, mode) {
   try {
     mappings = JSON.parse(readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''));
   } catch (error) {
-    if (error instanceof SyntaxError) throw new Error(`${configPath} must contain valid JSON.`, { cause: error });
+    if (error instanceof SyntaxError) {
+      throw new Error(`${configPath} must contain valid JSON.`, { cause: error });
+    }
     throw error;
   }
 
@@ -96,7 +98,9 @@ function copyAndromedaDocs(websiteDir, mode) {
   }
   if (
     contains(destination, source) ||
-    [content, assets].some((path) => path && (contains(path, parentDir) || contains(destination, path)))
+    [content, assets].some((path) => {
+      return path && (contains(path, parentDir) || contains(destination, path));
+    })
   ) {
     throw new Error(`Choose a docs source outside the generated copy at ${destination}.`);
   }
@@ -108,9 +112,13 @@ function copyAndromedaDocs(websiteDir, mode) {
     const reservedPublic = join(content, 'public');
     cpSync(content, staging, {
       recursive: true,
-      filter: (path) => relative(reservedPublic, path) !== '' && isCopyable(path),
+      filter: (path) => {
+        return relative(reservedPublic, path) !== '' && isCopyable(path);
+      },
     });
-    if (assets) cpSync(assets, join(staging, 'public'), { recursive: true, filter: isCopyable });
+    if (assets) {
+      cpSync(assets, join(staging, 'public'), { recursive: true, filter: isCopyable });
+    }
     writeFileSync(join(staging, copyMarker), '', { flag: 'wx' });
 
     const existing = lstatSync(destination, { throwIfNoEntry: false });
@@ -121,17 +129,25 @@ function copyAndromedaDocs(websiteDir, mode) {
       throw new Error(`Move ${destination} so Next.js can install its generated docs copy.`);
     }
 
-    if (existing) renameSync(destination, backup);
+    if (existing) {
+      renameSync(destination, backup);
+    }
     try {
       renameSync(staging, destination);
     } catch (error) {
-      if (existing) renameSync(backup, destination);
+      if (existing) {
+        renameSync(backup, destination);
+      }
       throw error;
     }
 
-    if (existing) removeGeneratedDirectory(backup, parentDir);
+    if (existing) {
+      removeGeneratedDirectory(backup, parentDir);
+    }
   } finally {
-    if (lstatSync(staging, { throwIfNoEntry: false })) removeGeneratedDirectory(staging, parentDir);
+    if (lstatSync(staging, { throwIfNoEntry: false })) {
+      removeGeneratedDirectory(staging, parentDir);
+    }
   }
 }
 
@@ -167,8 +183,12 @@ export default function config(phase) {
 
   const configPath = docs ? `source.andromeda-docs${dev ? '.dev' : ''}.config.ts` : undefined;
   const withMDX = createMDX({ outDir, configPath });
-  if (dev) return withMDX({ ...common, distDir: `.next-local/${target}` });
-  if (process.env.npm_lifecycle_event === 'types:check') return withMDX(common);
+  if (dev) {
+    return withMDX({ ...common, distDir: `.next-local/${target}` });
+  }
+  if (process.env.npm_lifecycle_event === 'types:check') {
+    return withMDX(common);
+  }
 
   return withMDX({
     ...common,
@@ -184,15 +204,23 @@ export default function config(phase) {
 /** @type {import('next').NextAdapter['onBuildComplete']} */
 config.onBuildComplete = async ({ outputs }) => {
   const andromedaPublicDir = resolve(websiteRoot, andromedaDocsDirectory('build'), 'public');
-  if (!existsSync(andromedaPublicDir)) return;
+  if (!existsSync(andromedaPublicDir)) {
+    return;
+  }
 
-  const home = outputs.staticFiles.find(({ id }) => id.replace(/^[\\/]/, '') === 'index.html');
-  if (!home) throw new Error('Could not locate the Andromeda docs export.');
+  const home = outputs.staticFiles.find(({ id }) => {
+    return id.replace(/^[\\/]/, '') === 'index.html';
+  });
+  if (!home) {
+    throw new Error('Could not locate the Andromeda docs export.');
+  }
 
   const exportDir = dirname(home.filePath);
   const entries = await readdir(andromedaPublicDir, { recursive: true, withFileTypes: true });
   for (const entry of entries) {
-    if (!entry.isFile()) continue;
+    if (!entry.isFile()) {
+      continue;
+    }
     const source = join(entry.parentPath, entry.name);
     const destination = join(exportDir, relative(andromedaPublicDir, source));
     await mkdir(dirname(destination), { recursive: true });

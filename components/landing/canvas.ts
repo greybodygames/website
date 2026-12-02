@@ -32,4 +32,6 @@ export function createSeededRandom(seed: number) {
   };
 }
 
-export const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
+export const toRadians = (degrees: number) => {
+  return (degrees * Math.PI) / 180;
+};

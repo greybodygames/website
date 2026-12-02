@@ -66,15 +66,23 @@ function prepareCanvas(canvas: HTMLCanvasElement) {
     canvas.height = height;
   }
   const context = canvas.getContext('2d');
-  if (!context || rect.width <= 0 || rect.height <= 0) return null;
+  if (!context || rect.width <= 0 || rect.height <= 0) {
+    return null;
+  }
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   context.clearRect(0, 0, rect.width, rect.height);
   return { context, width: rect.width, height: rect.height };
 }
 
-const radians = (degrees: number) => (degrees * Math.PI) / 180;
-const radiusAt = (size: number, inset: number) => (size * (1 - inset / 50)) / 2;
-const wrap = (position: number, size: number) => ((position % size) + size) % size;
+const radians = (degrees: number) => {
+  return (degrees * Math.PI) / 180;
+};
+const radiusAt = (size: number, inset: number) => {
+  return (size * (1 - inset / 50)) / 2;
+};
+const wrap = (position: number, size: number) => {
+  return ((position % size) + size) % size;
+};
 
 export function HomeVisual({ basePath }: { basePath: string }) {
   const fieldRef = useRef<HTMLCanvasElement>(null);
@@ -83,7 +91,9 @@ export function HomeVisual({ basePath }: { basePath: string }) {
   useEffect(() => {
     const field = fieldRef.current;
     const orbit = orbitRef.current;
-    if (!field || !orbit) return;
+    if (!field || !orbit) {
+      return;
+    }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let parallaxX = 0;
@@ -91,11 +101,15 @@ export function HomeVisual({ basePath }: { basePath: string }) {
     let frame = 0;
     let startedAt = 0;
 
-    const ink = () => getComputedStyle(field).color;
+    const ink = () => {
+      return getComputedStyle(field).color;
+    };
 
     const drawStars = () => {
       const prepared = prepareCanvas(field);
-      if (!prepared) return;
+      if (!prepared) {
+        return;
+      }
       const { context, width, height } = prepared;
       context.fillStyle = ink();
       for (const star of stars) {
@@ -115,7 +129,9 @@ export function HomeVisual({ basePath }: { basePath: string }) {
 
     const drawOrbit = (elapsed = 0) => {
       const prepared = prepareCanvas(orbit);
-      if (!prepared) return;
+      if (!prepared) {
+        return;
+      }
       const { context, width, height } = prepared;
       const size = Math.min(width, height);
       const color = ink();
@@ -165,7 +181,9 @@ export function HomeVisual({ basePath }: { basePath: string }) {
 
     const animate = (timestamp: number) => {
       drawOrbit((timestamp - startedAt) / 1000);
-      if (!reducedMotion.matches && !document.hidden) frame = requestAnimationFrame(animate);
+      if (!reducedMotion.matches && !document.hidden) {
+        frame = requestAnimationFrame(animate);
+      }
     };
 
     const updateAnimation = () => {
@@ -180,7 +198,9 @@ export function HomeVisual({ basePath }: { basePath: string }) {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (reducedMotion.matches || event.pointerType === 'touch') return;
+      if (reducedMotion.matches || event.pointerType === 'touch') {
+        return;
+      }
       parallaxX = ((event.clientX / window.innerWidth) * 2 - 1) * -28;
       parallaxY = ((event.clientY / window.innerHeight) * 2 - 1) * -18;
       drawStars();

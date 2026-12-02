@@ -8,7 +8,9 @@ export const revalidate = false;
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
   const page = docs.getPage(slug.slice(0, -1));
-  if (!page) notFound();
+  if (!page) {
+    notFound();
+  }
 
   return generateOGImage({
     title: page.data.title,
@@ -18,7 +20,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
 }
 
 export function generateStaticParams() {
-  return docs.getPages().map((page) => ({
-    slug: getPageImageUrl(page).segments,
-  }));
+  return docs.getPages().map((page) => {
+    return {
+      slug: getPageImageUrl(page).segments,
+    };
+  });
 }

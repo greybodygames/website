@@ -10,7 +10,9 @@ import { useCallback, type ReactNode } from 'react';
 function SameTabLogoutIcon() {
   const setIconRef = useCallback((icon: SVGSVGElement | null) => {
     const link = icon?.closest('a');
-    if (link) link.target = '_self';
+    if (link) {
+      link.target = '_self';
+    }
   }, []);
 
   return <LogOut ref={setIconRef} />;
@@ -30,7 +32,9 @@ function useAccessLayoutProps(docsUrl: string, options: BaseLayoutProps) {
         credentials: 'same-origin',
         signal,
       });
-      if (response.status !== 204) return;
+      if (response.status !== 204) {
+        return;
+      }
 
       const logoutUrl = new URL('https://auth.greybodygames.com/oauth2/sign_out');
       logoutUrl.searchParams.set('rd', docsUrl);
@@ -40,7 +44,9 @@ function useAccessLayoutProps(docsUrl: string, options: BaseLayoutProps) {
   );
 
   function getLayoutProps(logoutUrl: string | undefined): BaseLayoutProps {
-    if (!logoutUrl) return options;
+    if (!logoutUrl) {
+      return options;
+    }
     return {
       ...options,
       githubUrl: undefined,
