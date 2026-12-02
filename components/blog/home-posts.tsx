@@ -9,7 +9,7 @@ export function LeadPost({ post }: { post: BlogListPost }) {
   const { url, title, description, date, tags, cover } = post;
 
   return (
-    <section aria-labelledby="blog-lead-title" className="blog-lead">
+    <section aria-labelledby="blog-lead-title" className="blog-lead hero-background">
       <HomeVisual basePath={blogBasePath} className="blog-lead-art" planetClassName="blog-orbit-system" />
       <div className="blog-container blog-lead-content">
         <div className="blog-lead-copy">

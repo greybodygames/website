@@ -33,9 +33,11 @@ export function LandingShell({ variant, children }: { variant: 'greybodygames' |
   }, [variant]);
 
   return (
-    <main className={'poster poster-shell landing-poster landing-' + variant} id="top" ref={ref}>
-      <div className="poster-noise" aria-hidden="true" />
-      <div className="poster-grid" aria-hidden="true" />
+    <main
+      className={'poster poster-shell hero-background hero-background--dark landing-poster landing-' + variant}
+      id="top"
+      ref={ref}
+    >
       <canvas className="starfield-canvas" data-starfield-canvas aria-hidden="true" />
       <canvas className="technical-connectors" data-technical-connectors aria-hidden="true" />
       {children}

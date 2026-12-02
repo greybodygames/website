@@ -121,37 +121,6 @@ html:has(.landing-poster) body {
 }
 
 @layer components {
-  .landing-poster.poster {
-    --poster-grid-size: 52px;
-    background:
-      radial-gradient(circle at 46% 48%, rgba(255, 255, 255, 0.08), transparent 13rem),
-      radial-gradient(circle at 15% 16%, rgba(255, 255, 255, 0.045), transparent 24rem),
-      linear-gradient(135deg, var(--greybodygames-dark-background) 0%, #080808 46%, #101010 100%);
-
-    .poster-noise {
-      @apply pointer-events-none absolute inset-[-8%] -z-[2] max-[980px]:inset-0;
-      background: repeating-linear-gradient(
-        0deg,
-        rgba(255, 255, 255, 0.018) 0,
-        rgba(255, 255, 255, 0.018) 1px,
-        transparent 1px,
-        transparent 6px
-      );
-      opacity: 0.7;
-    }
-
-    .poster-grid {
-      @apply pointer-events-none absolute inset-[-8%] -z-[3] max-[980px]:inset-0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-      background-size: var(--poster-grid-size) var(--poster-grid-size);
-      mask-image: radial-gradient(circle at 48% 46%, rgba(0, 0, 0, 0.75), transparent 70%);
-    }
-  }
-}
-
-@layer components {
   .landing-poster .starfield-canvas {
     @apply pointer-events-none absolute inset-[-8%] z-[1] block h-[116%] w-[116%] opacity-[0.86] max-[980px]:inset-0 max-[980px]:h-[34rem] max-[980px]:w-full max-[980px]:opacity-[0.28];
   }

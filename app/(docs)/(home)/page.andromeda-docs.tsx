@@ -13,7 +13,7 @@ const entryPoints = [
 export default function HomePage() {
   return (
     <div className="andromeda-docs-home">
-      <section className="andromeda-docs-home__hero" aria-labelledby="docs-home-title">
+      <section className="andromeda-docs-home__hero hero-background" aria-labelledby="docs-home-title">
         <HomeVisual
           basePath={docsBasePath}
           className="andromeda-docs-home__visual"
