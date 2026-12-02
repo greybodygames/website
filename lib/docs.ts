@@ -1,10 +1,10 @@
 import { llms, loader } from 'fumadocs-core/source';
-import { docsBasePath, docsRoute } from '@/lib/shared';
+import { docsBasePath } from '@/lib/docs.shared';
 import { docs as docsCollection } from '@/.source/server';
 
 // See https://fumadocs.dev/docs/headless/source-api for more info
 export const docs = loader({
-  baseUrl: docsRoute,
+  baseUrl: '',
   source: docsCollection.toFumadocsSource(),
   plugins: [],
 });

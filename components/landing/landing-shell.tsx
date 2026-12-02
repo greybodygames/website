@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { mountOrbit } from '@/components/landing/orbit';
 import { mountStarfield } from '@/components/landing/starfield';
 import { mountTechnicalConnectors } from '@/components/landing/technical-connectors';
-import '@/components/landing/landing.css';
+import '@/styles/landing.css';
 
 export function LandingShell({ variant, children }: { variant: 'greybodygames' | 'andromeda'; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);

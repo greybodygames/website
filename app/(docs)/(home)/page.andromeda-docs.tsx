@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { HomeVisual } from '@/components/andromeda-docs/home-visual';
-import { docsBasePath } from '@/lib/shared';
+import { docsBasePath } from '@/lib/docs.shared';
 
 const entryPoints = [
   { index: '01', label: 'Design overview', href: '/project/design-overview' },

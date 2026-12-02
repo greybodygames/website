@@ -1,5 +1,5 @@
-import { blog, blogLlms } from '@/lib/blog';
-import { getPageMarkdownUrl } from '@/lib/shared';
+import { blog, blogLlms, getBlogPostSlugs } from '@/lib/blog';
+import { getPageMarkdownUrl } from '@/lib/blog.shared';
 import { notFound } from 'next/navigation';
 
 export const revalidate = false;
@@ -18,9 +18,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug?: 
 }
 
 export function generateStaticParams() {
-  return blog.getPages().map((post) => {
+  return getBlogPostSlugs().map((slugs) => {
     return {
-      slug: getPageMarkdownUrl(post, 'blog').segments,
+      slug: getPageMarkdownUrl({ slugs }).segments,
     };
   });
 }

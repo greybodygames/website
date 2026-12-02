@@ -1,22 +1,44 @@
-import Link from 'next/link';
-import { blog } from '@/lib/blog';
+import type { Metadata } from 'next';
+import { toBlogListPost } from '@/components/blog/browse-posts';
+import { FeaturedPosts, LeadPost } from '@/components/blog/home-posts';
+import { PostArchive } from '@/components/blog/post-archive';
+import { getBlogPosts } from '@/lib/blog';
+import { blogAssetUrl, blogTitle, canonicalBlogUrl } from '@/lib/blog.shared';
+import { getSiteProfile } from '@/lib/profiles';
+import '@/styles/greybodygames-blog/home.css';
+
+const { description } = getSiteProfile('greybodygames-blog');
+const canonical = canonicalBlogUrl();
+
+export const metadata: Metadata = {
+  alternates: { canonical },
+  openGraph: {
+    type: 'website',
+    url: canonical,
+    title: blogTitle,
+    description,
+    siteName: blogTitle,
+    images: [{ url: blogAssetUrl('/greybody_games_logo.png'), alt: 'GreyBody Games' }],
+  },
+};
 
 export default function BlogPage() {
+  const posts = getBlogPosts();
+  const [latest, ...earlierPosts] = posts;
+  const featured = earlierPosts
+    .filter(({ data }) => {
+      return data.featured;
+    })
+    .map(toBlogListPost);
+
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-12">
-      <h1 className="text-3xl font-bold">GreyBody Games Blog</h1>
-      <ul className="mt-8 space-y-4">
-        {blog.getPages().map((post) => {
-          return (
-            <li key={post.url}>
-              <Link href={post.url} className="text-lg font-semibold underline">
-                {post.data.title}
-              </Link>
-              <p className="mt-1 text-fd-muted-foreground">{post.data.description}</p>
-            </li>
-          );
-        })}
-      </ul>
-    </main>
+    <div className="blog-front-page">
+      <h1 className={latest ? 'sr-only' : 'blog-container blog-browse-title blog-empty-heading'}>{blogTitle}</h1>
+      {latest && <LeadPost post={toBlogListPost(latest)} />}
+      <div className="blog-container">
+        {featured.length > 0 && <FeaturedPosts posts={featured} />}
+        <PostArchive posts={posts.map(toBlogListPost)} />
+      </div>
+    </div>
   );
 }

@@ -1,0 +1,108 @@
+@import '../fumadocs-overrides.css';
+
+.blog-layout#nd-home-layout {
+  --fd-layout-width: 1240px;
+}
+
+.blog-container {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.blog-content {
+  flex: 1;
+  min-width: 0;
+  scroll-margin-top: 3.5rem;
+}
+
+.blog-skip-link {
+  position: fixed;
+  z-index: 50;
+  inset: 0.5rem auto auto 20px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.25rem;
+  background: var(--color-fd-popover);
+  color: var(--color-fd-foreground);
+  translate: 0 calc(-100% - 1rem);
+}
+
+.blog-skip-link:focus {
+  translate: none;
+}
+
+/* Match the HomeLayout header's list inset to the body columns. */
+.blog-layout #nd-nav > nav > div:first-child {
+  padding-inline: 20px;
+}
+
+.blog-layout #nd-nav > nav > div:first-child > a:first-child {
+  font-weight: 700;
+}
+
+.blog-layout #nd-nav > nav > div:first-child > ul {
+  margin-inline-start: auto;
+  padding-inline: 0 1rem;
+}
+
+.blog-layout #nd-nav > nav > div:first-child > div:has(> [data-theme-toggle]) {
+  flex: 0 1 auto;
+}
+
+.blog-layout #nd-nav [data-search-full] {
+  width: 216px;
+}
+
+.blog-layout #nd-nav [data-theme-toggle] {
+  flex-shrink: 0;
+}
+
+.blog-layout #nd-nav a[data-active='true'],
+.blog-layout:has(#posts:target) #nd-nav a[href$='#posts'] {
+  color: var(--color-fd-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.blog-layout :where(a, button, summary):focus-visible,
+.blog-footer a:focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 3px;
+}
+
+.blog-footer {
+  margin-top: clamp(2rem, 4vw, 3.625rem);
+  border-top: 1px solid var(--color-fd-border);
+  color: var(--color-fd-muted-foreground);
+}
+
+.blog-footer .blog-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.blog-footer a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.blog-footer a:hover {
+  color: var(--color-fd-foreground);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.blog-back-to-top {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 30rem) {
+  .blog-back-to-top {
+    margin-inline-start: 0;
+  }
+}

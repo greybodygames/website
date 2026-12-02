@@ -1,27 +1,11 @@
-@reference '../../app/global.css';
+@reference './global.css';
 
 @font-face {
   font-family: 'GreyBody Games Display';
-  src: url('../../public/assets/greybody-games-display.woff') format('woff');
+  src: url('../public/assets/greybody-games-display.woff') format('woff');
   font-display: swap;
   font-style: normal;
   font-weight: 400;
-}
-
-@font-face {
-  font-family: 'Chakra Petch';
-  src: url('../../public/assets/chakra-petch-latin-400-normal-SafcrIr2.woff2') format('woff2');
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: 'Chakra Petch';
-  src: url('../../public/assets/chakra-petch-latin-700-normal-CnDBPjkL.woff2') format('woff2');
-  font-display: swap;
-  font-style: normal;
-  font-weight: 700;
 }
 
 html:has(.landing-poster) {
@@ -29,27 +13,29 @@ html:has(.landing-poster) {
   min-height: 100%;
   overflow-x: clip;
   color-scheme: dark !important;
-  background: #050505;
+  background: var(--greybodygames-dark-background);
   scrollbar-gutter: auto;
 }
 
 html:has(.landing-poster) body {
   overflow-x: clip;
-  background: #050505;
+  background: var(--greybodygames-dark-background);
 }
 
 @layer components {
   .landing-poster {
-    --landing-font: 'Chakra Petch', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --landing-ink: #f2f2f2;
+    --landing-font:
+      var(--greybodygames-font-family), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      sans-serif;
+    --landing-ink: var(--greybodygames-dark-foreground);
     color: var(--landing-ink);
     font-family: var(--landing-font);
     letter-spacing: 0;
     line-height: 1.5;
 
     ::selection {
-      color: #050505;
-      background: #f2f2f2;
+      color: var(--greybodygames-dark-background);
+      background: var(--greybodygames-dark-foreground);
     }
 
     a {
@@ -140,7 +126,7 @@ html:has(.landing-poster) body {
     background:
       radial-gradient(circle at 46% 48%, rgba(255, 255, 255, 0.08), transparent 13rem),
       radial-gradient(circle at 15% 16%, rgba(255, 255, 255, 0.045), transparent 24rem),
-      linear-gradient(135deg, #050505 0%, #080808 46%, #101010 100%);
+      linear-gradient(135deg, var(--greybodygames-dark-background) 0%, #080808 46%, #101010 100%);
 
     .poster-noise {
       @apply pointer-events-none absolute inset-[-8%] -z-[2] max-[980px]:inset-0;

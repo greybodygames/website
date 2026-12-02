@@ -1,0 +1,28 @@
+/* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
+
+@import '../fumadocs-overrides.css';
+
+.dark #nd-sidebar {
+  --color-fd-muted: #121212;
+  --color-fd-secondary: #171717;
+  --color-fd-muted-foreground: #aaa;
+}
+
+#nd-sidebar {
+  border-color: var(--color-fd-border);
+}
+
+.andromeda-full-docs-page {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.andromeda-full-docs-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}

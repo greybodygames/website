@@ -1,7 +1,7 @@
 import { docs } from '@/lib/docs';
 import { notFound } from 'next/navigation';
 import { generateOGImage } from 'fumadocs-ui/og';
-import { docsTitle, getPageImageUrl } from '@/lib/shared';
+import { docsTitle, getPageImageUrl } from '@/lib/docs.shared';
 
 export const revalidate = false;
 

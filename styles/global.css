@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+@font-face {
+  font-family: 'Chakra Petch';
+  src: url('../public/assets/chakra-petch-latin-400-normal-SafcrIr2.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'Chakra Petch';
+  src: url('../public/assets/chakra-petch-latin-700-normal-CnDBPjkL.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root {
+  --greybodygames-font-family: 'Chakra Petch';
+  --font-sans: var(--greybodygames-font-family), ui-sans-serif, system-ui, sans-serif;
+  --greybodygames-dark-background: #050505;
+  --greybodygames-dark-foreground: #f2f2f2;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}

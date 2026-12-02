@@ -7,7 +7,7 @@ import { SourceSnippet } from '@/components/andromeda-docs/mdx/source-snippet';
 import { Mermaid } from '@sayakm/fumadocs-shared';
 import { File, Files, Folder } from 'fumadocs-ui/components/files';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
-import { docsBasePath } from '@/lib/shared';
+import { docsBasePath } from '@/lib/docs.shared';
 
 function DocsApiGraph({ graphUrl }: { graphUrl: string }) {
   return <ApiGraph graphUrl={graphUrl} basePath={docsBasePath} />;

@@ -1,5 +1,5 @@
 import { docs, docsLlms } from '@/lib/docs';
-import { getPageMarkdownUrl } from '@/lib/shared';
+import { getPageMarkdownUrl } from '@/lib/docs.shared';
 import { notFound } from 'next/navigation';
 
 export const revalidate = false;

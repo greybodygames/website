@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import { getDocsMDXComponents } from '@/components/andromeda-docs/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageImageUrl, getPageMarkdownUrl } from '@/lib/shared';
+import { getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs.shared';
 
 type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
