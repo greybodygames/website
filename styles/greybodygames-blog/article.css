@@ -1,4 +1,7 @@
 .blog-post {
+  /* Fumadocs caps its article at 900px and uses px-8 on both sides at wide widths. */
+  --blog-post-prose-width: calc(900px - 16 * var(--spacing));
+  --blog-container-max-width: var(--blog-post-prose-width);
   padding-block: 1rem 3rem;
 }
 
@@ -248,6 +251,11 @@
 
 @media (width >= 64rem) {
   .blog-post {
+    --blog-post-sidebar-width: 180px;
+    --blog-post-column-gap: 60px;
+    --blog-container-max-width: calc(
+      var(--blog-post-prose-width) + 2 * (var(--blog-post-sidebar-width) + var(--blog-post-column-gap))
+    );
     padding-block: 2rem 3.5rem;
   }
 
@@ -261,8 +269,8 @@
       '. cover .'
       'details copy contents'
       'details neighbors contents';
-    grid-template-columns: 180px minmax(0, 1fr) 180px;
-    column-gap: 36px;
+    grid-template-columns: var(--blog-post-sidebar-width) minmax(0, 1fr) var(--blog-post-sidebar-width);
+    column-gap: var(--blog-post-column-gap);
   }
 
   .blog-post-header {

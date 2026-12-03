@@ -155,7 +155,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <BlogCover
             cover={cover}
             className="blog-post-cover"
-            sizes="(min-width: 77.5rem) 768px, (min-width: 64rem) calc(100vw - 472px), calc(100vw - 40px)"
+            sizes="(min-width: 64rem) min(836px, calc(100vw - 520px)), min(836px, calc(100vw - 40px))"
           />
         )}
         {toc.length > 1 && <PostContents toc={toc} />}
