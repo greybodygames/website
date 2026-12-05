@@ -36,6 +36,7 @@
   --greybodygames-dark-foreground: #f2f2f2;
   --greybodygames-dark-secondary-foreground: #cfcfcf;
   --greybodygames-dark-muted-foreground: #aaa;
+  --site-arrow-min-size: 16px;
   --home-gutter: clamp(2rem, 4vw, 4rem);
   --home-orbit-size: min(44vw, 36rem);
 
@@ -75,8 +76,24 @@ html {
   scrollbar-gutter: stable;
 
   /* Give both homepage orbits the same viewport width for sizing. */
-  &:has(.andromeda-docs-home-shell, .blog-front-page) {
+  &:has(.andromeda-docs-home-shell, .blog-front-page, [data-site-home], [data-not-found], [data-landing-poster]) {
     scrollbar-gutter: auto;
+  }
+
+  &:has([data-landing-poster]) {
+    min-height: 100%;
+    overflow-x: clip;
+    color-scheme: dark !important;
+    background: var(--greybodygames-dark-background);
+
+    & body {
+      overflow-x: clip;
+      background: var(--greybodygames-dark-background);
+    }
+  }
+
+  & body:has([data-not-found]) {
+    min-height: 100dvh;
   }
 
   & > body[data-scroll-locked] {

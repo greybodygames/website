@@ -1,85 +1,14 @@
-import { springValue } from 'motion';
-import { createSeededRandom, prepareCanvas } from '@/lib/canvas';
+import { paintStarfield } from '@/lib/starfield';
+import type { createWordmarkParallax } from './wordmark-parallax';
 
 type Tilt = { beta: number; gamma: number };
 type OrientationWithPermission = typeof DeviceOrientationEvent & {
   requestPermission?: () => Promise<'granted' | 'denied' | 'prompt'>;
 };
 
-function createStarfield() {
-  const random = createSeededRandom(0x9e3779b9);
-  return Array.from({ length: 210 }, () => {
-    const depth = 0.28 + random() * 0.9;
-    const brightness = random();
-    return {
-      x: random(),
-      y: random(),
-      radius: 0.45 + random() * random() * 1.45,
-      alpha: 0.18 + brightness * brightness * 0.62,
-      depth,
-    };
-  });
-}
-
-const stars = createStarfield();
-const wrap = (value: number, size: number) => {
-  return ((value % size) + size) % size;
-};
 const clampOffset = (value: number) => {
   return Math.min(Math.max(value, -0.5), 0.5);
 };
-
-function createWordmarkParallax(plane: HTMLElement) {
-  const rotationX = springValue(0 as number, { stiffness: 90, damping: 18, mass: 0.9 });
-  const rotationY = springValue(0 as number, { stiffness: 90, damping: 18, mass: 0.9 });
-  const translateX = springValue(0 as number, { stiffness: 100, damping: 20, mass: 0.8 });
-  const translateY = springValue(0 as number, { stiffness: 100, damping: 20, mass: 0.8 });
-  const translateZ = springValue(0 as number, { stiffness: 85, damping: 19, mass: 0.9 });
-  const values = [rotationX, rotationY, translateX, translateY, translateZ];
-  const compactViewport = window.matchMedia('(max-width: 980px)');
-
-  function render() {
-    const translation = [translateX, translateY, translateZ]
-      .map((value) => {
-        return value.get().toFixed(2) + 'px';
-      })
-      .join(', ');
-    const x = rotationX.get().toFixed(2);
-    const y = rotationY.get().toFixed(2);
-    plane.style.transform = 'translate3d(' + translation + ') rotateX(' + x + 'deg) rotateY(' + y + 'deg)';
-  }
-
-  const unsubscribe = values.map((value) => {
-    return value.on('change', render);
-  });
-  render();
-
-  return {
-    move(x: number, y: number) {
-      const rotationScale = compactViewport.matches ? 18 : 32;
-      const shiftScale = compactViewport.matches ? 10 : 24;
-      rotationX.set(y * -rotationScale);
-      rotationY.set(x * rotationScale * 1.18);
-      translateX.set(x * shiftScale);
-      translateY.set(y * shiftScale);
-      translateZ.set((Math.abs(x) + Math.abs(y)) * 42);
-    },
-    reset() {
-      values.forEach((value) => {
-        return value.jump(0);
-      });
-    },
-    dispose() {
-      unsubscribe.forEach((stop) => {
-        return stop();
-      });
-      values.forEach((value) => {
-        return value.destroy();
-      });
-      plane.style.removeProperty('transform');
-    },
-  };
-}
 
 function getOrientationOffset(tilt: Tilt, baseline: Tilt, screenAngle: number) {
   const beta = tilt.beta - baseline.beta;
@@ -102,34 +31,37 @@ export function mountStarfield(
   plane: HTMLElement | null | undefined,
   reducedMotion: MediaQueryList,
 ) {
-  const wordmark = plane && createWordmarkParallax(plane);
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const coarsePointer = window.matchMedia('(pointer: coarse)');
   const orientation = window.DeviceOrientationEvent as OrientationWithPermission | undefined;
   const events = new AbortController();
   const options = { passive: true, signal: events.signal };
+  let wordmark: ReturnType<typeof createWordmarkParallax> | undefined;
   let orientationBaseline: Tilt | undefined;
   let orientationGranted = Boolean(orientation && !orientation.requestPermission);
   let orientationRequested = false;
   let parallaxX = 0;
   let parallaxY = 0;
 
-  function draw() {
-    const { width, height } = canvas.getBoundingClientRect();
-    const context = prepareCanvas(canvas, width, height);
-    if (!context) {
-      return;
-    }
+  if (plane) {
+    void import('./wordmark-parallax').then(
+      ({ createWordmarkParallax }) => {
+        if (events.signal.aborted) {
+          return;
+        }
+        wordmark = createWordmarkParallax(plane);
+        if (!reducedMotion.matches) {
+          wordmark.move(parallaxX / -28, parallaxY / -18);
+        }
+      },
+      () => {
+        // The starfield still works if the separate wordmark motion chunk fails to load.
+      },
+    );
+  }
 
-    for (const star of stars) {
-      const x = wrap(star.x * width + parallaxX * star.depth, width);
-      const y = wrap(star.y * height + parallaxY * star.depth, height);
-      context.beginPath();
-      context.fillStyle = 'rgba(255, 255, 255, ' + star.alpha + ')';
-      context.arc(x, y, star.radius, 0, Math.PI * 2);
-      context.fill();
-    }
-    context.restore();
+  function draw() {
+    paintStarfield(canvas, parallaxX, parallaxY, '#fff');
   }
 
   function updateParallax(x: number, y: number) {
