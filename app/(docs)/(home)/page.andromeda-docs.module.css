@@ -1,21 +1,6 @@
 /* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
 
-.andromeda-docs-home-shell {
-  & #nd-nav > nav > div:first-child {
-    max-width: none;
-    padding-inline: var(--home-gutter);
-
-    & > div:last-child {
-      margin-inline-end: 0;
-    }
-  }
-
-  & > .site-footer {
-    padding-inline: var(--home-gutter);
-  }
-}
-
-.andromeda-docs-home {
+.home {
   display: flex;
   width: 100%;
   min-width: 0;
@@ -23,7 +8,7 @@
   flex-direction: column;
   color: var(--color-fd-foreground);
 
-  & > .home-hero {
+  & > [data-home-hero] {
     flex: 1 0 auto;
 
     @media (width < 64rem) {
@@ -31,7 +16,7 @@
         'links'
         'copy';
 
-      & > .home-hero__orbit {
+      & > [data-home-orbit] {
         position: absolute;
         top: min(50%, 26svh);
         right: -6%;
@@ -68,26 +53,19 @@
     }
   }
 
-  .dark & {
-    & :is(.andromeda-docs-home__index, .andromeda-docs-home__intro) {
+  :global(.dark) & {
+    & :is(.index, .intro) {
       color: var(--greybodygames-dark-secondary-foreground);
     }
   }
 }
 
-.andromeda-docs-home__visual {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-}
-
-.andromeda-docs-home__index {
+.index {
   margin-bottom: min(1.4rem, var(--home-hero-space));
   color: var(--color-fd-muted-foreground);
 }
 
-.andromeda-docs-home__subtitle {
+.subtitle {
   width: fit-content;
   margin: min(0.8rem, var(--home-hero-space)) 0 0;
   font-size: clamp(0.8rem, 1.3vw, 1.1rem);
@@ -101,31 +79,9 @@
   }
 }
 
-.andromeda-docs-home__intro {
+.intro {
   max-width: 35rem;
   margin-top: var(--home-hero-space);
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
   line-height: 1.65;
-}
-
-.site-footer .site-navigation.andromeda-docs-home__project-links {
-  & .site-navigation__heading {
-    margin-bottom: 0.75rem;
-  }
-
-  & .site-navigation__link {
-    --site-navigation-label-size: clamp(1.125rem, 2.25vw, 2.75rem);
-    padding-inline-end: clamp(1rem, 2vw, 2rem);
-
-    @media (max-width: 980px) {
-      --site-navigation-label-size: clamp(1.125rem, 4.6vw, 1.7rem);
-    }
-  }
-
-  & .site-navigation__links {
-    @media (width > 980px) {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(min-content, 1fr));
-    }
-  }
 }
