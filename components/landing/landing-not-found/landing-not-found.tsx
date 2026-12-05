@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
-import { LandingFooter } from '@/components/landing/landing-footer';
-import { NotFoundPage } from '@/components/not-found-page';
+import { LandingFooter } from '@/components/landing/landing-footer/landing-footer';
+import { NotFoundPage } from '@/components/not-found-page/not-found-page';
 import { getSiteProfile, type SiteId } from '@/lib/profiles';
-import '@/styles/landing.css';
+import styles from './landing-not-found.module.css';
 
 export function LandingNotFound({
   site,
@@ -16,8 +16,8 @@ export function LandingNotFound({
   const { name: siteName } = getSiteProfile(site);
 
   return (
-    <div className="landing-not-found landing-poster">
-      <header className="landing-not-found-header">
+    <div className={styles.page} data-landing-poster>
+      <header className={styles.header}>
         <nav aria-label="Main navigation">
           <Link href="/">
             <Image src="/greybody_games_logo.svg" width={32} height={32} alt="" />
@@ -28,7 +28,7 @@ export function LandingNotFound({
       <main className="flex flex-1 flex-col">
         <NotFoundPage site={site} siteName={siteName} links={links} />
       </main>
-      <div className="landing-not-found-footer">
+      <div className={styles.footer}>
         <LandingFooter />
       </div>
     </div>

@@ -1,0 +1,45 @@
+.page {
+  composes: poster from '../landing-shell/landing-shell.module.css';
+  --color-fd-muted-foreground: rgb(255 255 255 / 70%);
+  --color-fd-border: rgb(255 255 255 / 18%);
+  --color-fd-primary: var(--greybodygames-dark-foreground);
+  --color-fd-primary-foreground: var(--greybodygames-dark-background);
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  & :is(a, button):focus-visible {
+    outline: 2px solid var(--greybodygames-dark-foreground);
+    outline-offset: 3px;
+  }
+
+  @media (width >= 980px) {
+    & > main {
+      padding-inline: var(--landing-gutter);
+    }
+  }
+}
+
+.header {
+  width: min(1200px, calc(100% - 40px));
+  margin-inline: auto;
+
+  & a {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    gap: 0.625rem;
+    padding-block: 0.5rem;
+    font-weight: 700;
+  }
+}
+
+.footer {
+  --site-footer-arrow-color: rgb(255 255 255 / 74%);
+  padding-inline: var(--landing-gutter);
+
+  @media (width < 980px) {
+    padding-bottom: 1rem;
+  }
+}

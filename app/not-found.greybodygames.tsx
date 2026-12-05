@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LandingNotFound } from '@/components/landing/landing-not-found';
+import { LandingNotFound } from '@/components/landing/landing-not-found/landing-not-found';
 import { getSiteProfile } from '@/lib/profiles';
 
 export const metadata: Metadata = { title: 'Page not found' };
