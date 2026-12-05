@@ -1,0 +1,46 @@
+.obliqueLabel {
+  font-style: italic;
+  font-style: oblique 10deg;
+
+  &:is(:hover, :focus-visible),
+  :where(a:is(:hover, :focus-visible)) & {
+    font-style: normal;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: font-style 180ms ease;
+  }
+}
+
+.slantedLabel {
+  display: inline-block;
+  transform: skewX(-10deg);
+  transform-origin: bottom left;
+
+  :where(a:is(:hover, :focus-visible)) & {
+    transform: skewX(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 180ms ease;
+  }
+}
+
+.arrow {
+  --site-arrow-size: max(var(--site-arrow-min-size), calc(0.65 * var(--site-arrow-reference, 1lh)));
+  flex: none;
+
+  &:where(span) {
+    font-size: var(--site-arrow-size);
+    line-height: 1;
+  }
+
+  &:where(svg) {
+    --site-arrow-size: max(
+      var(--site-arrow-min-size),
+      calc(0.65 * var(--site-arrow-reference, var(--site-arrow-min-size)))
+    );
+    inline-size: var(--site-arrow-size);
+    block-size: var(--site-arrow-size);
+  }
+}

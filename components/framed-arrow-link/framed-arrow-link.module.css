@@ -1,0 +1,17 @@
+@layer components {
+  .link {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+  }
+}
+
+.arrowSlot {
+  --site-arrow-reference: 2rem;
+  display: inline-grid;
+  block-size: var(--site-arrow-reference);
+  place-items: center;
+}

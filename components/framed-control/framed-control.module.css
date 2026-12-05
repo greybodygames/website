@@ -1,0 +1,40 @@
+@layer components {
+  .frame {
+    --framed-control-border: var(--color-fd-muted-foreground);
+    --framed-control-color: var(--color-fd-foreground);
+    --framed-control-focus: var(--color-fd-ring);
+    border: 1px solid var(--framed-control-border);
+    color: var(--framed-control-color);
+
+    :global(.dark) & {
+      --framed-control-border: var(--greybodygames-dark-muted-foreground);
+      --framed-control-color: var(--greybodygames-dark-foreground);
+    }
+
+    :global([data-landing-poster]) & {
+      --framed-control-border: var(--greybodygames-dark-muted-foreground);
+      --framed-control-color: var(--greybodygames-dark-foreground);
+      --framed-control-focus: var(--greybodygames-dark-foreground);
+    }
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--framed-control-color);
+      color: var(--framed-control-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--framed-control-focus);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color 160ms ease,
+        color 160ms ease;
+    }
+  }
+}
+
+.frame[hidden] {
+  display: none;
+}

@@ -1,0 +1,75 @@
+@layer components {
+  .links {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    grid-auto-rows: 1fr;
+    gap: 0.5rem;
+
+    & > .link {
+      width: 100%;
+    }
+
+    @media (width > 980px) {
+      --site-brand-wordmark-size: clamp(1.25rem, min(2.25vw, calc(5svh - 0.625rem)), 2.08rem);
+      --site-brand-block-padding: max(0.25rem, calc(3svh - 0.875rem));
+
+      & > .link {
+        padding-block: min(0.82rem, var(--site-brand-block-padding)) min(0.72rem, var(--site-brand-block-padding));
+      }
+    }
+  }
+
+  .link {
+    gap: 1.5rem;
+    padding: 0.82rem 1rem 0.72rem;
+    font-size: var(--site-brand-wordmark-size, clamp(1.55rem, 2.25vw, 2.08rem));
+    text-transform: uppercase;
+  }
+
+  .greybodygamesWordmark {
+    display: grid;
+    min-width: 0;
+    gap: 0.26rem;
+    line-height: 1;
+  }
+
+  .wordmarkLine {
+    display: grid;
+    grid-template-columns: auto 1.02em auto;
+    align-items: center;
+    font-family: 'GreyBody Games Display', Impact, sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 0.82;
+  }
+
+  .logoLetter {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+
+    & img {
+      width: 0.98em;
+      height: auto;
+      border-radius: 50%;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 7px rgb(255 255 255 / 0.18));
+    }
+  }
+
+  .gamesLabel {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.44em;
+    text-align: center;
+  }
+
+  .andromedaWordmark {
+    font-size: 0.875em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}

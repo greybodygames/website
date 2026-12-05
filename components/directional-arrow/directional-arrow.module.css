@@ -1,0 +1,21 @@
+.arrow {
+  &[data-direction='diagonal'] {
+    --site-arrow-hover-transform: rotate(45deg);
+  }
+
+  &[data-direction='back'] {
+    --site-arrow-hover-transform: rotate(-45deg);
+  }
+
+  &[data-direction='up'] {
+    --site-arrow-hover-transform: translateY(-0.15em);
+  }
+
+  :where(a:is(:hover, :focus-visible)) & {
+    transform: var(--site-arrow-hover-transform);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 180ms ease;
+  }
+}

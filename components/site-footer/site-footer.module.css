@@ -1,0 +1,8 @@
+.footer {
+  min-width: 0;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+
+  :global([data-site-home]) > & {
+    padding-inline: var(--home-gutter);
+  }
+}
