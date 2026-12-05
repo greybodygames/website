@@ -1,17 +1,18 @@
 import defaultMdxComponents, { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
-import { BlogCover } from '@/components/blog/blog-cover';
-import { BrowseTags, PostDate } from '@/components/blog/browse-posts';
-import { PostContents } from '@/components/blog/post-contents';
-import { BlogScrollControl } from '@/components/blog/scroll-control';
+import { BlogCover } from '@/components/blog/blog-cover/blog-cover';
+import layoutStyles from '@/components/blog/blog-layout/blog-layout.module.css';
+import { BrowseTags, PostDate } from '@/components/blog/post-meta/post-meta';
+import { PostContents } from '@/components/blog/post-contents/post-contents';
+import { BlogScrollControl } from '@/components/blog/scroll-control/scroll-control';
+import { FramedArrowLink } from '@/components/framed-arrow-link/framed-arrow-link';
 import { getMDXComponents } from '@/components/mdx';
 import { RecordWorkingPage } from '@/components/record-working-page';
-import { SiteNavigation, type SiteNavigationLink } from '@/components/site-navigation';
-import { blog, getBlogPostSlugs, getBlogPosts, type BlogPost } from '@/lib/blog';
+import { SiteNavigation, type SiteNavigationLink } from '@/components/site-navigation/site-navigation';
+import { blog, getBlogPostNeighbors, getBlogPostSlugs, type BlogPost } from '@/lib/blog';
 import {
   blogAssetUrl,
   blogBasePath,
@@ -21,8 +22,8 @@ import {
   getPageImageUrl,
 } from '@/lib/blog.shared';
 import { getSiteProfile } from '@/lib/profiles';
-import '@/styles/greybodygames-blog/article.css';
-import '@/styles/site-brand-link.css';
+import motion from '@/styles/link-motion.module.css';
+import styles from './page.greybodygames-blog.module.css';
 
 type PostPageProps = { params: Promise<{ slug: string }> };
 
@@ -58,19 +59,19 @@ function PostDetails({ author, date, tags }: Pick<BlogPost['data'], 'author' | '
   const isSiteAuthor = author?.trim().toLowerCase() === greyBodyGamesName.toLowerCase();
 
   return (
-    <aside className="blog-post-details" aria-labelledby="blog-post-details-title">
+    <aside className={styles.details} aria-labelledby="blog-post-details-title">
       <h2 id="blog-post-details-title">Post details</h2>
-      <a className="blog-post-greybodygames-link" href={greyBodyGamesUrl}>
+      <a className={styles.greybodygamesLink} href={greyBodyGamesUrl}>
         <Image src={blogAssetUrl('/greybody_games_logo.png')} width={44} height={44} alt="" />
         {greyBodyGamesName}
       </a>
       {hasDetails && (
         <dl>
           {author && (
-            <div className={isSiteAuthor ? 'blog-post-site-byline' : undefined}>
+            <div className={isSiteAuthor ? styles.siteByline : undefined}>
               <dt className="max-lg:sr-only">Author</dt>
               <dd>
-                <span className="blog-post-byline-prefix" aria-hidden>
+                <span className={styles.bylinePrefix} aria-hidden>
                   By{' '}
                 </span>
                 <strong>{author}</strong>
@@ -102,7 +103,7 @@ function PostDetails({ author, date, tags }: Pick<BlogPost['data'], 'author' | '
 function AdjacentPosts({ earlier, later }: { earlier: BlogPost | undefined; later: BlogPost | undefined }) {
   const links: SiteNavigationLink[] = [];
   if (earlier) {
-    links.push({ href: earlier.url, label: earlier.data.title, index: 'Earlier post', rel: 'prev', arrow: '↖' });
+    links.push({ href: earlier.url, label: earlier.data.title, index: 'Earlier post', rel: 'prev', arrow: 'back' });
   }
   if (later) {
     links.push({ href: later.url, label: later.data.title, index: 'Later post', rel: 'next' });
@@ -111,49 +112,33 @@ function AdjacentPosts({ earlier, later }: { earlier: BlogPost | undefined; late
     return null;
   }
 
-  return (
-    <div className="site-footer blog-post-neighbors">
-      <SiteNavigation label="Adjacent posts" links={links} />
-    </div>
-  );
+  return <SiteNavigation label="Adjacent posts" links={links} className={styles.neighbors} />;
 }
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPost(params);
   const { title, description, author, date, tags, cover, toc, body: MDX } = post.data;
-  const posts = getBlogPosts();
-  const position = posts.findIndex(({ url }) => {
-    return url === post.url;
-  });
+  const { earlier, later } = getBlogPostNeighbors(post.url);
 
   return (
     <>
-      <div className="blog-container blog-post">
+      <div className={`${layoutStyles.container} ${styles.post}`} data-blog-post>
         <RecordWorkingPage site="greybodygames-blog" pathname={`${blogBasePath}${post.url}`} />
-        <Link href="/#posts" className="site-button-frame site-brand-link blog-post-back">
-          <span className="site-arrow site-arrow--framed site-brand-link__arrow" aria-hidden="true">
-            ↖
-          </span>
-          <span className="blog-post-back-label">All posts</span>
-        </Link>
-        <article className="blog-post-grid" aria-labelledby="blog-post-title">
-          <header className="blog-post-header">
+        <FramedArrowLink href="/#posts" direction="back" className={styles.back}>
+          <span className={styles.backLabel + ' ' + motion.slantedLabel}>All posts</span>
+        </FramedArrowLink>
+        <article className={styles.postGrid} aria-labelledby="blog-post-title">
+          <header className={styles.header}>
             <h1 id="blog-post-title">{title}</h1>
             {description && <p>{description}</p>}
           </header>
           <PostDetails author={author} date={date} tags={tags} />
-          {cover && (
-            <BlogCover
-              cover={cover}
-              className="blog-post-cover"
-              sizes="(min-width: 64rem) min(836px, calc(100vw - 520px)), min(836px, calc(100vw - 40px))"
-            />
-          )}
+          {cover && <BlogCover cover={cover} className={styles.cover} />}
           {toc.length > 1 && <PostContents toc={toc} />}
-          <div id="blog-post-copy" className="blog-post-copy prose">
+          <div id="blog-post-copy" className={`${styles.copy} prose`}>
             <MDX components={getMDXComponents({ a: createRelativeLink(blog, post, BlogMdxLink) })} />
           </div>
-          <AdjacentPosts earlier={posts[position + 1]} later={posts[position - 1]} />
+          <AdjacentPosts earlier={earlier} later={later} />
         </article>
       </div>
       <BlogScrollControl target="blog-post-copy" label="Scroll to article" />

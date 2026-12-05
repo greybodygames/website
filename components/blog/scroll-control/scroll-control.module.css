@@ -1,0 +1,42 @@
+.control {
+  --blog-scroll-control-inset: 1.5625rem;
+  --blog-scroll-control-size: 3.0625rem;
+  --blog-scroll-control-icon-slot: 2.25rem;
+  position: fixed;
+  z-index: 35;
+  inset-inline-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-right, 0px));
+  inset-block-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-bottom, 0px));
+  display: grid;
+  inline-size: var(--blog-scroll-control-size);
+  block-size: var(--blog-scroll-control-size);
+  grid-template: var(--blog-scroll-control-icon-slot) / var(--blog-scroll-control-icon-slot);
+  place-content: center;
+  place-items: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+
+  & > svg {
+    --site-arrow-reference: var(--blog-scroll-control-icon-slot);
+  }
+
+  &[data-mode='up'] > svg {
+    transform: rotate(180deg);
+  }
+
+  @media (width < 40rem) {
+    --blog-scroll-control-inset: 1.0625rem;
+    --blog-scroll-control-size: 2.875rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > svg {
+      transition: transform 250ms ease-in-out;
+    }
+  }
+
+  @media print {
+    display: none;
+  }
+}

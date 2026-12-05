@@ -143,3 +143,18 @@
 .blog-footer {
   margin-top: clamp(2rem, 4vw, 3.625rem);
 }
+
+.blog-layout:has([data-blog-post]) {
+  & .blog-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & + .blog-footer {
+    margin-top: 0;
+
+    .dark & {
+      --site-footer-index-color: var(--greybodygames-dark-muted-foreground);
+    }
+  }
+}

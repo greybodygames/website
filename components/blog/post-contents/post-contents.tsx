@@ -4,6 +4,7 @@ import type { TableOfContents, TOCItemProps } from 'fumadocs-core/toc';
 import { TOCProvider, TOCScrollArea, useActiveAnchor, useTOCItems } from 'fumadocs-ui/components/toc';
 import { TOCItem, TOCItems } from 'fumadocs-ui/components/toc/default';
 import { ChevronDown, TextAlignStart } from 'lucide-react';
+import styles from './post-contents.module.css';
 
 const followMobileAnchor: TOCItemProps['onClick'] = (event) => {
   if (
@@ -60,7 +61,7 @@ function ContentsLinks({ onClick }: Pick<TOCItemProps, 'onClick'>) {
 
 function ContentsLabel() {
   return (
-    <span className="blog-contents-label">
+    <span className={styles.label}>
       <TextAlignStart size={16} aria-hidden />
       On this page
     </span>
@@ -70,15 +71,15 @@ function ContentsLabel() {
 export function PostContents({ toc }: { toc: TableOfContents }) {
   return (
     <TOCProvider toc={toc}>
-      <nav className="blog-post-contents-desktop" aria-labelledby="blog-contents-title">
+      <nav className={styles.desktop} data-blog-article-contents="desktop" aria-labelledby="blog-contents-title">
         <h2 id="blog-contents-title">
           <ContentsLabel />
         </h2>
-        <TOCScrollArea className="blog-contents-scroll mask-none pt-2.5 pb-1">
+        <TOCScrollArea className={`${styles.scroll} mask-none pt-2.5 pb-1`}>
           <ContentsLinks />
         </TOCScrollArea>
       </nav>
-      <details className="blog-post-contents-mobile">
+      <details className={styles.mobile} data-blog-article-contents="mobile">
         <summary>
           <ContentsLabel />
           <ChevronDown size={16} aria-hidden />
