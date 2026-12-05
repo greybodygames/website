@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="Exclude Build Assets" pattern="!file[website]:.next-local//*&amp;&amp;!file[website]:.source//*&amp;&amp;!file[website]:out//*&amp;&amp;!file[website]:AgentNotes//*" />
+</component>
