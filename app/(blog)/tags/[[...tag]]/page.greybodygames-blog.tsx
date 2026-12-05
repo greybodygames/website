@@ -3,8 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BrowsePostList, postCountLabel, toBlogListPost } from '@/components/blog/browse-posts';
+import { RecordWorkingPage } from '@/components/record-working-page';
 import { getBlogPosts, getBlogTags } from '@/lib/blog';
-import { blogTagHref, canonicalBlogUrl, formatBlogTag } from '@/lib/blog.shared';
+import { blogBasePath, blogTagHref, canonicalBlogUrl, formatBlogTag } from '@/lib/blog.shared';
 import '@/styles/greybodygames-blog/tags.css';
 
 type TagPageProps = { params: Promise<{ tag?: string[] }> };
@@ -54,9 +55,9 @@ function TagIndex({ tags }: { tags: TagCounts }) {
         return (
           <li key={slug}>
             <Link href={blogTagHref(slug)}>
-              <span>{formatBlogTag(slug)}</span>
+              <span className="blog-tag-name">{formatBlogTag(slug)}</span>
               <span className="blog-browse-count">{postCountLabel(count)}</span>
-              <ArrowRight aria-hidden="true" />
+              <ArrowRight className="site-arrow" aria-hidden="true" />
             </Link>
           </li>
         );
@@ -77,7 +78,11 @@ function TaggedPosts({ tag, tags }: { tag: string; tags: TagCounts }) {
           {tags.map(({ slug }) => {
             return (
               <li key={slug}>
-                <Link href={blogTagHref(slug)} aria-current={slug === tag ? 'page' : undefined}>
+                <Link
+                  href={blogTagHref(slug)}
+                  className="site-button-frame blog-tag-name"
+                  aria-current={slug === tag ? 'page' : undefined}
+                >
                   {formatBlogTag(slug)}
                 </Link>
               </li>
@@ -99,10 +104,13 @@ export default async function BlogTagPage({ params }: TagPageProps) {
 
   return (
     <div className="blog-container blog-tag-browser">
+      <RecordWorkingPage site="greybodygames-blog" pathname={`${blogBasePath}${tag ? blogTagHref(tag) : '/tags'}`} />
       <Link href={tag ? '/tags' : '/#posts'} className="blog-browse-action blog-browse-action-muted">
-        <ArrowLeft aria-hidden="true" /> {tag ? 'All tags' : 'All posts'}
+        <ArrowLeft className="site-arrow" aria-hidden="true" /> {tag ? 'All tags' : 'All posts'}
       </Link>
-      <h1 className="blog-browse-title">{tag ? formatBlogTag(tag) : 'Tags'}</h1>
+      <h1 className="blog-browse-title">
+        {tag ? <span className="blog-tag-name">{formatBlogTag(tag)}</span> : 'Tags'}
+      </h1>
       {tag ? <TaggedPosts tag={tag} tags={tags} /> : <TagIndex tags={tags} />}
     </div>
   );

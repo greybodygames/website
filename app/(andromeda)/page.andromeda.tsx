@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AndromedaIdentity } from '@/components/landing/docs-access';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingShell } from '@/components/landing/landing-shell';
+import { RecordWorkingPage } from '@/components/record-working-page';
 import { docsBasePath, docsUrl } from '@/lib/docs.shared';
 import { getSiteProfile } from '@/lib/profiles';
 
@@ -15,6 +16,7 @@ export default function AndromedaPage() {
 
   return (
     <LandingShell variant="andromeda">
+      <RecordWorkingPage site="andromeda" pathname="/" />
       <AndromedaIdentity
         greyBodyGamesUrl={greyBodyGamesUrl}
         docsUrl={dev ? docsUrl : docsBasePath}
@@ -33,10 +35,7 @@ export default function AndromedaPage() {
             >
               The Game
             </p>
-            <Link
-              className="flex flex-col items-start gap-[0.42rem] hover:text-white focus-visible:text-white focus-visible:outline-none"
-              href={andromedaUrl}
-            >
+            <Link className="flex flex-col items-start gap-[0.42rem]" href={andromedaUrl}>
               <span className="annotation-copy block text-justify">A Space Salvage Management Sim</span>
             </Link>
           </div>

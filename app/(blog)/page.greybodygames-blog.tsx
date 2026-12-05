@@ -3,8 +3,11 @@ import { toBlogListPost } from '@/components/blog/browse-posts';
 import { BlogHomeFrame } from '@/components/blog/home-frame';
 import { FeaturedPost } from '@/components/blog/home-posts';
 import { PostArchive } from '@/components/blog/post-archive';
+import { BlogScrollControl } from '@/components/blog/scroll-control';
+import { RecordWorkingPage } from '@/components/record-working-page';
+import { ProjectSiteLinks } from '@/components/site-brand-link';
 import { getBlogPosts } from '@/lib/blog';
-import { blogAssetUrl, blogTitle, canonicalBlogUrl } from '@/lib/blog.shared';
+import { blogAssetUrl, blogBasePath, blogTitle, canonicalBlogUrl } from '@/lib/blog.shared';
 import { getSiteProfile } from '@/lib/profiles';
 import '@/styles/greybodygames-blog/home.css';
 
@@ -28,13 +31,22 @@ export default function BlogPage() {
   const featured = posts.find(({ data }) => {
     return data.featured;
   });
+  const opening = featured ? (
+    <FeaturedPost post={toBlogListPost(featured)} />
+  ) : (
+    <div className="blog-container blog-masthead-only">
+      <ProjectSiteLinks basePath={blogBasePath} />
+    </div>
+  );
 
   return (
     <>
+      <RecordWorkingPage site="greybodygames-blog" pathname={blogBasePath} />
       <h1 className="sr-only">{blogTitle}</h1>
-      <BlogHomeFrame featured={featured ? <FeaturedPost post={toBlogListPost(featured)} /> : null}>
+      <BlogHomeFrame opening={opening} hasFeatured={featured !== undefined}>
         <PostArchive posts={posts.map(toBlogListPost)} />
       </BlogHomeFrame>
+      <BlogScrollControl target="posts" label="Scroll to posts" />
     </>
   );
 }

@@ -1,159 +1,130 @@
 /* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
 
-.andromeda-docs-home {
-  width: 100%;
-  min-width: 0;
-  color: var(--color-fd-foreground);
+.andromeda-docs-home-shell {
+  & #nd-nav > nav > div:first-child {
+    max-width: none;
+    padding-inline: var(--home-gutter);
+
+    & > div:last-child {
+      margin-inline-end: 0;
+    }
+  }
+
+  & > .site-footer {
+    padding-inline: var(--home-gutter);
+  }
 }
 
-.andromeda-docs-home__hero {
-  --docs-home-gutter: clamp(2rem, 4vw, 4rem);
-  position: relative;
-  isolation: isolate;
-  min-height: max(42rem, calc(100svh - 3.5rem));
-  overflow: hidden;
+.andromeda-docs-home {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  color: var(--color-fd-foreground);
+
+  & > .home-hero {
+    flex: 1 0 auto;
+  }
+
+  & h1 {
+    width: fit-content;
+    margin: 0;
+    font-size: min(13cqw, clamp(4rem, min(8vw, calc(26svh - 5.4rem)), 8.8rem));
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 0.9;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgb(255 255 255 / 0.12);
+    @media (width < 64rem) {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+    }
+    @media (max-width: 620px) {
+      font-size: clamp(1.8rem, 10vw, 2.45rem);
+    }
+  }
 }
 
 .andromeda-docs-home__visual {
   position: absolute;
   z-index: -1;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
 }
 
-.andromeda-docs-home__planetary-system {
-  top: 42%;
-  right: var(--docs-home-gutter);
-  width: min(44vw, 36rem);
-  transform: translateY(-50%);
-}
+@media (width < 64rem) {
+  .andromeda-docs-home > .home-hero {
+    grid-template-areas:
+      'links'
+      'copy';
 
-.andromeda-docs-home__hero-content {
-  display: flex;
-  min-width: 0;
-  min-height: inherit;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--docs-home-gutter);
-  padding-bottom: 0;
-}
+    & > .home-hero__orbit {
+      position: absolute;
+      top: min(50%, 26svh);
+      right: -6%;
+      grid-area: auto;
+      transform: translateY(-50%);
+      opacity: 0.7;
 
-.andromeda-docs-home__title-group {
-  width: min(100%, 64rem);
-  min-width: 0;
-  margin: 3rem 0;
+      @media (max-width: 620px) {
+        top: min(45%, 19svh);
+        right: -15%;
+        opacity: 0.55;
+      }
+    }
+  }
 }
 
 .andromeda-docs-home__index {
-  margin-bottom: 1.4rem;
+  margin-bottom: min(1.4rem, var(--home-hero-space));
   color: var(--color-fd-muted-foreground);
-}
-
-.andromeda-docs-home h1 {
-  width: fit-content;
-  margin: 0;
-  font-size: clamp(4rem, 8vw, 8.8rem);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 0.9;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-shadow: 0 0 18px rgb(255 255 255 / 0.12);
 }
 
 .andromeda-docs-home__subtitle {
   width: fit-content;
-  margin: 0.8rem 0 0;
+  margin: min(0.8rem, var(--home-hero-space)) 0 0;
   font-size: clamp(0.8rem, 1.3vw, 1.1rem);
   font-weight: 700;
   letter-spacing: 0.5em;
   line-height: 1;
   text-transform: uppercase;
+  @media (max-width: 620px) {
+    font-size: 0.72rem;
+  }
 }
 
 .andromeda-docs-home__intro {
   max-width: 35rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: var(--home-hero-space);
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
   line-height: 1.65;
 }
 
-.andromeda-docs-home__navigation {
-  margin-top: clamp(1.8rem, 4vh, 3rem);
-}
+.site-footer .site-navigation.andromeda-docs-home__project-links {
+  & .site-navigation__heading {
+    margin-bottom: 0.75rem;
+  }
 
-@media (min-width: 981px) {
-  .andromeda-docs-home__planetary-system {
-    top: calc(48% - 5.25rem);
+  & .site-navigation__link {
+    --site-navigation-label-size: clamp(1.125rem, 2.25vw, 2.75rem);
+    padding-inline-end: clamp(1rem, 2vw, 2rem);
+
+    @media (max-width: 980px) {
+      --site-navigation-label-size: clamp(1.125rem, 4.6vw, 1.7rem);
+    }
+  }
+
+  @media (width > 980px) {
+    & .site-navigation__links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(min-content, 1fr));
+    }
   }
 }
 
-@media (max-width: 980px) {
-  html:has(.andromeda-docs-home) {
-    scrollbar-gutter: auto;
-  }
-
-  .andromeda-docs-home__hero {
-    min-height: calc(100svh - 3.5rem);
-  }
-
-  .andromeda-docs-home__planetary-system {
-    top: 37%;
-    right: -6%;
-    width: min(70vw, 34rem);
-    opacity: 0.7;
-  }
-
-  .andromeda-docs-home h1 {
-    font-size: clamp(2.8rem, 7vw, 5.2rem);
-  }
-}
-
-@media (max-width: 620px) {
-  .andromeda-docs-home__hero-content {
-    padding: 2rem 1.25rem 0;
-  }
-
-  .andromeda-docs-home__planetary-system {
-    top: 31%;
-    right: -15%;
-    width: 70vw;
-    opacity: 0.55;
-  }
-
-  .andromeda-docs-home__title-group {
-    margin: 5rem 0 3rem;
-  }
-
-  .andromeda-docs-home h1 {
-    font-size: 2.45rem;
-  }
-
-  .andromeda-docs-home__subtitle {
-    font-size: 0.72rem;
-  }
-
-  .andromeda-docs-home__intro {
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 980px) and (max-height: 760px) {
-  .andromeda-docs-home__hero-content {
-    padding-top: 1.5rem;
-  }
-
-  .andromeda-docs-home__title-group {
-    margin: 2rem 0 1rem;
-  }
-
-  .andromeda-docs-home__intro {
-    margin-top: 1.25rem;
-  }
-
-  .andromeda-docs-home__navigation {
-    margin-top: 1rem;
+.dark .andromeda-docs-home {
+  & :is(.andromeda-docs-home__index, .andromeda-docs-home__intro) {
+    color: var(--greybodygames-dark-secondary-foreground);
   }
 }

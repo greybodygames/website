@@ -109,7 +109,7 @@ export function PostArchive({ posts }: { posts: BlogListPost[] }) {
         </h2>
         <p className="blog-browse-count" role="status">
           {selectedMonth && `${monthLabel(selectedMonth)} · `}
-          {postCountLabel(visiblePosts.length)}
+          <span className="uppercase">{postCountLabel(visiblePosts.length)}</span>
         </p>
       </div>
       {years.length > 0 && (

@@ -1,0 +1,26 @@
+:root {
+  --site-arrow-min-size: 16px;
+}
+
+.site-arrow {
+  --site-arrow-size: max(var(--site-arrow-min-size), calc(0.65 * var(--site-arrow-reference, 1lh)));
+  flex: none;
+}
+
+span.site-arrow {
+  font-size: var(--site-arrow-size);
+  line-height: 1;
+}
+
+.site-arrow--framed {
+  --site-arrow-reference: 2rem;
+  display: inline-grid;
+  block-size: var(--site-arrow-reference);
+  place-items: center;
+}
+
+svg.site-arrow {
+  --site-arrow-reference: var(--site-arrow-min-size);
+  inline-size: var(--site-arrow-size);
+  block-size: var(--site-arrow-size);
+}

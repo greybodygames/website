@@ -3,6 +3,7 @@
 @import 'fumadocs-ui/css/preset.css';
 @import './hero-background.css';
 @import './home-typography.css';
+@import './site-arrow.css';
 
 @font-face {
   font-family: 'Chakra Petch';
@@ -20,11 +21,49 @@
   font-weight: 700;
 }
 
+@font-face {
+  font-family: 'GreyBody Games Display';
+  src: url('../public/assets/greybody-games-display.woff') format('woff');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
 :root {
   --greybodygames-font-family: 'Chakra Petch';
   --font-sans: var(--greybodygames-font-family), ui-sans-serif, system-ui, sans-serif;
   --greybodygames-dark-background: #050505;
   --greybodygames-dark-foreground: #f2f2f2;
+  --greybodygames-dark-secondary-foreground: #cfcfcf;
+  --greybodygames-dark-muted-foreground: #aaa;
+  --home-gutter: clamp(2rem, 4vw, 4rem);
+  --home-orbit-size: min(44vw, 36rem);
+
+  @media (max-width: 980px) {
+    --home-orbit-size: min(70vw, 34rem);
+  }
+
+  @media (max-width: 620px) {
+    --home-gutter: 1.25rem;
+    --home-orbit-size: 70vw;
+  }
+}
+
+@layer components {
+  .site-button-frame {
+    --site-button-border: var(--color-fd-muted-foreground);
+    --site-button-hover-border: var(--color-fd-foreground);
+    border: 1px solid var(--site-button-border);
+
+    :is(.dark, .landing-poster) & {
+      --site-button-border: var(--greybodygames-dark-muted-foreground);
+      --site-button-hover-border: var(--greybodygames-dark-foreground);
+    }
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--site-button-hover-border);
+    }
+  }
 }
 
 html,
@@ -34,9 +73,14 @@ body {
 
 html {
   scrollbar-gutter: stable;
-}
 
-html > body[data-scroll-locked] {
-  margin-right: 0px !important;
-  --removed-body-scroll-bar-size: 0px !important;
+  /* Give both homepage orbits the same viewport width for sizing. */
+  &:has(.andromeda-docs-home-shell, .blog-front-page) {
+    scrollbar-gutter: auto;
+  }
+
+  & > body[data-scroll-locked] {
+    margin-right: 0px !important;
+    --removed-body-scroll-bar-size: 0px !important;
+  }
 }

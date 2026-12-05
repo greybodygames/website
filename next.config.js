@@ -222,16 +222,18 @@ export default function config(phase) {
 // Next loads this module through adapterPath to run the hook after export.
 /** @type {import('next').NextAdapter['onBuildComplete']} */
 config.onBuildComplete = async ({ outputs }) => {
-  if (siteId() === blogTarget) {
-    const notFound = outputs.staticFiles.find(({ id }) => {
-      return id.replace(/^[\\/]/, '') === '404.html';
-    });
-    if (!notFound) {
-      throw new Error('Could not locate the GreyBody Games Blog 404 export.');
-    }
+  const target = siteId();
+  const notFound = outputs.staticFiles.find(({ id }) => {
+    return id.replace(/^[\\/]/, '') === '404.html';
+  });
+  if (!notFound) {
+    throw new Error(`Could not locate the ${getSiteProfile(target).name} 404 export.`);
+  }
 
-    // serve looks for 404.html at the serving root, one level above the blog mount.
-    await copyFile(notFound.filePath, resolve(dirname(notFound.filePath), '..', '404.html'));
+  // serve looks for 404.html at the serving root, one level above the mounted export.
+  await copyFile(notFound.filePath, resolve(dirname(notFound.filePath), '..', '404.html'));
+
+  if (target !== docsTarget) {
     return;
   }
 

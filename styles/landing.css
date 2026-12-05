@@ -1,25 +1,16 @@
 @reference './global.css';
 
-@font-face {
-  font-family: 'GreyBody Games Display';
-  src: url('../public/assets/greybody-games-display.woff') format('woff');
-  font-display: swap;
-  font-style: normal;
-  font-weight: 400;
-}
-
 html:has(.landing-poster) {
-  min-width: 320px;
   min-height: 100%;
   overflow-x: clip;
   color-scheme: dark !important;
   background: var(--greybodygames-dark-background);
   scrollbar-gutter: auto;
-}
 
-html:has(.landing-poster) body {
-  overflow-x: clip;
-  background: var(--greybodygames-dark-background);
+  & body {
+    overflow-x: clip;
+    background: var(--greybodygames-dark-background);
+  }
 }
 
 @layer components {
@@ -27,8 +18,8 @@ html:has(.landing-poster) body {
     --landing-font:
       var(--greybodygames-font-family), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
       sans-serif;
-    --landing-ink: var(--greybodygames-dark-foreground);
-    color: var(--landing-ink);
+    --landing-gutter: clamp(1.4rem, 4vw, 4rem);
+    color: var(--greybodygames-dark-foreground);
     font-family: var(--landing-font);
     letter-spacing: 0;
     line-height: 1.5;
@@ -47,102 +38,118 @@ html:has(.landing-poster) body {
     p {
       margin: 0;
     }
+
+    @media (width < 980px) {
+      --landing-gutter: 1.35rem;
+    }
+
+    @media (width < 620px) {
+      --landing-gutter: 1rem;
+    }
   }
 }
 
 @layer components {
-  .landing-poster.poster-shell {
-    @apply relative isolate block min-h-svh w-full overflow-hidden p-0 max-[980px]:min-h-auto max-[980px]:overflow-visible max-[980px]:p-[2rem_1.35rem_1rem] max-[620px]:min-h-screen max-[620px]:px-4;
-  }
+  .landing-poster {
+    &.poster-shell {
+      --landing-text-primary: var(--greybodygames-dark-foreground);
+      --landing-text-secondary: #cfcfcf;
+      --landing-text-muted: var(--greybodygames-dark-muted-foreground);
 
-  .landing-poster .poster-content {
-    @apply pointer-events-none absolute inset-0 z-[5] flex flex-col px-[clamp(1.4rem,4vw,4rem)] pt-[clamp(4.6rem,8vh,6rem)] max-[980px]:relative max-[980px]:inset-auto max-[980px]:w-full max-[980px]:p-0;
-  }
+      @apply relative isolate block min-h-svh w-full overflow-hidden p-0 max-[980px]:min-h-auto max-[980px]:overflow-visible max-[980px]:p-[2rem_var(--landing-gutter)_1rem] max-[620px]:min-h-screen;
 
-  .landing-poster .annotation {
-    @apply max-[980px]:border-white/[0.16] pointer-events-auto z-[5] flex w-full max-w-[min(29rem,30vw)] gap-4 text-[#dddddd] max-[980px]:max-w-[42rem] max-[980px]:border-t max-[980px]:py-[1.35rem] max-[620px]:w-[calc(100vw-2rem)] max-[620px]:max-w-[calc(100vw-2rem)];
-  }
+      & a:focus-visible {
+        outline: 2px solid var(--landing-text-primary);
+        outline-offset: 3px;
+      }
+    }
 
-  .landing-poster .annotation-index {
-    @apply mt-[calc((1lh-2.2rem)/2)] flex size-[2.2rem] flex-[0_0_2.2rem] items-center justify-center self-start rounded-full border border-white/[0.46] text-[0.72rem] leading-none font-bold tracking-[0.08em] text-white/[0.66] uppercase;
-  }
+    & .poster-content {
+      @apply pointer-events-none absolute inset-0 z-[5] flex flex-col px-(--landing-gutter) pt-[clamp(4.6rem,8vh,6rem)] max-[980px]:relative max-[980px]:inset-auto max-[980px]:w-full max-[980px]:p-0;
+    }
 
-  .landing-poster .annotation-heading {
-    @apply text-[0.72rem] leading-none font-bold tracking-[0.34em] text-white/[0.66] uppercase after:mt-[0.86rem] after:mb-[1.1rem] after:block after:h-px after:content-[''] max-[980px]:after:mt-[0.82rem] max-[980px]:after:mb-4;
-  }
+    & .annotation {
+      @apply max-[980px]:border-white/[0.16] pointer-events-auto z-[5] flex w-full max-w-[min(29rem,30vw)] gap-4 max-[980px]:max-w-[42rem] max-[980px]:border-t max-[980px]:py-[1.35rem];
+    }
 
-  .landing-poster .annotation-copy {
-    @apply text-[clamp(0.92rem,1.15vw,1.08rem)] leading-[1.55] break-words text-[#cfcfcf] uppercase;
-  }
+    & .annotation-index {
+      @apply mt-[calc((1lh-2.2rem)/2)] flex size-[2.2rem] flex-[0_0_2.2rem] items-center justify-center self-start rounded-full border border-white/[0.46] text-[0.72rem] leading-none font-bold tracking-[0.08em] uppercase;
+      color: var(--landing-text-muted);
+    }
 
-  .landing-poster .annotation-title {
-    @apply text-[clamp(2rem,3.2vw,3.55rem)] leading-[0.95] font-bold tracking-[-0.01em] text-[#f5f5f5];
-  }
+    & .annotation-heading {
+      @apply text-[0.72rem] leading-none font-bold tracking-[0.34em] uppercase after:mt-[0.86rem] after:mb-[1.1rem] after:block after:h-px after:content-[''] max-[980px]:after:mt-[0.82rem] max-[980px]:after:mb-4;
+      color: var(--landing-text-muted);
+    }
 
-  .landing-poster .interactive-title {
-    @apply inline-block origin-bottom-left skew-x-[-10deg] uppercase transition-transform duration-[180ms] ease-[ease] group-hover:skew-x-0 group-focus-visible:skew-x-0;
-  }
+    & .annotation-copy {
+      @apply text-[clamp(0.92rem,1.15vw,1.08rem)] leading-[1.55] break-words uppercase;
+      color: var(--landing-text-secondary);
+    }
 
-  .landing-poster .static-title {
-    @apply inline-block origin-bottom-right skew-x-[-10deg] uppercase;
-  }
+    & .annotation-title {
+      @apply text-[clamp(2rem,3.2vw,3.55rem)] leading-[0.95] font-bold tracking-[-0.01em];
+      color: var(--landing-text-primary);
+    }
 
-  .landing-poster .social-nav {
-    @apply pointer-events-auto z-[5] mt-[clamp(1.8rem,4vh,3rem)] w-full text-[#dddddd] max-[980px]:mt-0;
-  }
+    & .annotation a:is(:hover, :focus-visible) :is(.annotation-title, .annotation-copy) {
+      color: white;
+    }
 
-  .landing-poster .social-list {
-    @apply flex border-t border-white/[0.18] max-[980px]:flex-col max-[980px]:border-t-0;
-  }
+    & .interactive-title {
+      @apply inline-block origin-bottom-left skew-x-[-10deg] uppercase transition-transform duration-[180ms] ease-[ease] group-hover:skew-x-0 group-focus-visible:skew-x-0;
+    }
 
-  .landing-poster .social-link {
-    @apply relative flex min-h-[6.5rem] flex-[1_1_0] items-end justify-between gap-[clamp(0.9rem,2vw,1.8rem)] pt-[1.05rem] pr-[clamp(2.4rem,4vw,4rem)] pb-[1.05rem] text-[clamp(1.7rem,3.2vw,3.55rem)] leading-none font-normal tracking-[0.01em] text-[#eeeeee] uppercase transition-colors duration-[160ms] hover:text-white focus-visible:text-white focus-visible:outline-none max-[980px]:min-h-[5.4rem] max-[980px]:flex-[1_1_auto] max-[980px]:border-t max-[980px]:border-white/[0.16] max-[980px]:pt-[1.45rem] max-[980px]:pr-[2.6rem] max-[980px]:pb-[0.2rem] max-[980px]:text-[clamp(1.7rem,8vw,3.2rem)];
-  }
+    & .static-title {
+      @apply inline-block origin-bottom-right skew-x-[-10deg] uppercase;
+    }
 
-  .landing-poster .social-index {
-    @apply absolute top-[1.05rem] text-[0.72rem] leading-none font-bold tracking-[0.2em] text-white/[0.66] max-[980px]:top-[1.45rem];
-  }
+    & .social-arrow {
+      @apply transition-transform duration-[180ms] ease-[ease] group-hover:rotate-45 group-focus-visible:rotate-45;
+    }
 
-  .landing-poster .social-title {
-    @apply inline-block min-w-0 origin-bottom-left skew-x-[-10deg] whitespace-nowrap uppercase transition-transform duration-[180ms] ease-[ease] group-hover:skew-x-0 group-focus-visible:skew-x-0;
-  }
+    & .copyright-statement {
+      @apply pointer-events-auto absolute right-(--landing-gutter) bottom-[clamp(7.2rem,14vh,9rem)] z-[5] origin-right rotate-90 text-[0.72rem] font-bold tracking-[0.08em] whitespace-nowrap uppercase max-[980px]:relative max-[980px]:right-auto max-[980px]:bottom-auto max-[980px]:mt-[1.8rem] max-[980px]:rotate-0 max-[980px]:whitespace-normal;
+      color: var(--landing-text-muted, rgb(255 255 255 / 66%));
+    }
 
-  .landing-poster .social-arrow {
-    @apply mb-[0.1rem] shrink-0 scale-[0.62] text-white/[0.74] transition-transform duration-[180ms] ease-[ease] group-hover:rotate-45 group-focus-visible:rotate-45 max-[980px]:mb-[0.2rem];
-  }
-
-  .landing-poster .copyright-statement {
-    @apply pointer-events-auto absolute right-[clamp(1.4rem,4vw,4rem)] bottom-[clamp(7.2rem,14vh,9rem)] z-[5] origin-right rotate-90 text-[0.72rem] font-bold tracking-[0.08em] whitespace-nowrap text-white/[0.66] uppercase max-[980px]:relative max-[980px]:right-auto max-[980px]:bottom-auto max-[980px]:mt-[1.8rem] max-[980px]:rotate-0;
-  }
-
-  .landing-poster .copyright-marker {
-    @apply mr-[0.38rem] inline-flex aspect-square w-[1.35rem] items-center justify-center rounded-full border border-white/[0.46] text-[0.9rem] tracking-normal;
+    & .copyright-marker {
+      @apply mr-[0.38rem] inline-flex aspect-square w-[1.35rem] items-center justify-center rounded-full border border-white/[0.46] text-[0.9rem] tracking-normal;
+    }
   }
 }
 
+.landing-poster .site-footer {
+  --site-footer-top-border: rgb(255 255 255 / 18%);
+  --site-footer-border: rgb(255 255 255 / 16%);
+  --site-footer-link-color: var(--landing-text-primary, #eee);
+  --site-footer-active-color: white;
+  --site-footer-focus-color: var(--greybodygames-dark-foreground);
+  --site-footer-index-color: var(--landing-text-muted, rgb(255 255 255 / 66%));
+
+  z-index: 5;
+  margin-top: clamp(1.8rem, 4vh, 3rem);
+  padding-inline: 0;
+  pointer-events: auto;
+
+  @media (max-width: 980px) {
+    margin-top: 0;
+  }
+}
+
+.landing-not-found .site-footer {
+  --site-footer-arrow-color: rgb(255 255 255 / 74%);
+}
+
 @layer components {
-  .landing-poster .starfield-canvas {
-    @apply pointer-events-none absolute inset-[-8%] z-[1] block h-[116%] w-[116%] opacity-[0.86] max-[980px]:inset-0 max-[980px]:h-[34rem] max-[980px]:w-full max-[980px]:opacity-[0.28];
-  }
+  .landing-poster {
+    & .starfield-canvas {
+      @apply pointer-events-none absolute inset-[-8%] z-[1] block h-[116%] w-[116%] opacity-[0.86] max-[980px]:inset-0 max-[980px]:h-[34rem] max-[980px]:w-full max-[980px]:opacity-[0.28];
+    }
 
-  .landing-poster .technical-connectors {
-    @apply pointer-events-none absolute inset-0 z-[4] block size-full;
-  }
-
-  .landing-poster .social-link:not(:first-child) {
-    @apply border-l border-white/[0.16] pl-[clamp(1.2rem,3vw,3rem)] max-[980px]:border-l-0 max-[980px]:pl-0;
-  }
-
-  .landing-poster .social-link:nth-child(2) {
-    @apply grow-[1.2] max-[980px]:grow;
-  }
-
-  .landing-poster .social-index {
-    @apply left-0;
-  }
-
-  .landing-poster .social-link:not(:first-child) .social-index {
-    @apply left-[clamp(1.2rem,3vw,3rem)] max-[980px]:left-0;
+    & .technical-connectors {
+      @apply pointer-events-none absolute inset-0 z-[4] block size-full;
+    }
   }
 }
 
@@ -274,21 +281,21 @@ html:has(.landing-poster) body {
       transform-style: preserve-3d;
 
       > span {
-        color: var(--landing-ink);
+        color: var(--landing-text-primary);
         font-family: 'GreyBody Games Display', Impact, sans-serif;
         font-size: 1em;
         line-height: 0.82;
         text-transform: uppercase;
         text-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
         white-space: nowrap;
-      }
 
-      > span:first-child {
-        transform: translateZ(var(--letter-left-depth));
-      }
+        &:first-child {
+          transform: translateZ(var(--letter-left-depth));
+        }
 
-      > span:last-child {
-        transform: translateZ(var(--letter-right-depth));
+        &:last-child {
+          transform: translateZ(var(--letter-right-depth));
+        }
       }
 
       > [data-wordmark-o] {
@@ -306,7 +313,7 @@ html:has(.landing-poster) body {
       position: relative;
       z-index: 2;
       margin-top: var(--games-margin-top);
-      color: #f4f4f4;
+      color: var(--landing-text-primary);
       font-family: var(--landing-font);
       font-size: var(--games-font-size);
       font-weight: 700;
@@ -327,13 +334,15 @@ html:has(.landing-poster) body {
 }
 
 @media (max-width: 620px) {
-  .landing-greybodygames .identity-stage {
-    --wordmark-size: clamp(2.25rem, 13.6vw, 3.35rem);
-    --orbit-size: clamp(150px, 42vw, 260px);
-  }
+  .landing-greybodygames {
+    & .identity-stage {
+      --wordmark-size: clamp(2.25rem, 12.5vw, 3.35rem);
+      --orbit-size: clamp(150px, 42vw, 260px);
+    }
 
-  .landing-greybodygames .games-word {
-    --games-font-size: 0.86rem;
+    & .games-word {
+      --games-font-size: 0.86rem;
+    }
   }
 }
 
@@ -341,7 +350,7 @@ html:has(.landing-poster) body {
   .landing-andromeda .identity-stage {
     --identity-anchor-left: 58%;
     --identity-anchor-top: 48%;
-    --wordmark-size: 8.8rem;
+    --wordmark-size: min(8.8rem, 11vw);
     --orbit-size: 38rem;
     --subtitle-margin-top: 1.25rem;
     --subtitle-font-size: 1.32rem;
@@ -371,7 +380,7 @@ html:has(.landing-poster) body {
       position: relative;
       z-index: 2;
       display: block;
-      color: var(--landing-ink);
+      color: var(--landing-text-primary);
       font-family: var(--landing-font);
       font-size: 1em;
       font-weight: 700;
@@ -395,7 +404,7 @@ html:has(.landing-poster) body {
       position: relative;
       z-index: 2;
       margin-top: var(--subtitle-margin-top);
-      color: #f4f4f4;
+      color: var(--landing-text-primary);
       font-family: var(--landing-font);
       font-size: var(--subtitle-font-size);
       font-weight: 700;
@@ -409,7 +418,7 @@ html:has(.landing-poster) body {
 
 @media (max-width: 980px) {
   .landing-andromeda .identity-stage {
-    --wordmark-size: 5.2rem;
+    --wordmark-size: min(5.2rem, 11.5vw);
     --identity-anchor-left: 58%;
     --identity-anchor-top: 48%;
     --orbit-size: 26rem;
@@ -419,7 +428,7 @@ html:has(.landing-poster) body {
 
 @media (max-width: 620px) {
   .landing-andromeda .identity-stage {
-    --wordmark-size: 2.45rem;
+    --wordmark-size: min(2.45rem, 11.5vw);
     --identity-anchor-left: 56%;
     --identity-anchor-top: 46%;
     --orbit-size: 14rem;
@@ -429,22 +438,29 @@ html:has(.landing-poster) body {
 }
 
 @layer components {
-  .landing-andromeda .greybodygames-nav {
-    @apply pointer-events-none absolute top-[clamp(1.4rem,4vw,4rem)] left-[clamp(1.4rem,4vw,4rem)] z-[6] grid w-fit max-w-full grid-cols-[1fr] items-stretch gap-2 max-[980px]:relative max-[980px]:top-auto max-[980px]:left-auto max-[980px]:mb-4 max-[620px]:w-full;
-    grid-auto-rows: 1fr;
-  }
+  .landing-andromeda {
+    & .greybodygames-nav {
+      @apply pointer-events-none absolute top-[clamp(1.4rem,4vw,4rem)] left-[clamp(1.4rem,4vw,4rem)] z-[6] grid w-fit max-w-full grid-cols-[1fr] items-stretch gap-2 max-[980px]:relative max-[980px]:top-auto max-[980px]:left-auto max-[980px]:mb-4 max-[620px]:w-full;
+      grid-auto-rows: 1fr;
+    }
 
-  .landing-andromeda .greybodygames-link {
-    @apply pointer-events-auto flex w-fit max-w-full items-center justify-between gap-6 border border-white/[0.18] p-[0.82rem_1rem_0.72rem] text-[#eeeeee] uppercase transition-colors duration-[160ms] hover:border-white/[0.34] hover:text-white focus-visible:border-white/[0.46] focus-visible:text-white focus-visible:outline-none max-[620px]:w-full;
-  }
+    & .greybodygames-link {
+      @apply pointer-events-auto hover:text-white focus-visible:text-white max-[620px]:w-full;
+    }
 
-  .landing-andromeda .docs-link {
-    @apply pointer-events-auto flex min-h-[2.8rem] items-center justify-between gap-6 border border-white/[0.14] px-4 py-2 text-[0.875rem] leading-none font-bold tracking-[0.3em] text-white/[0.68] uppercase transition-colors duration-[160ms] hover:border-white/[0.34] hover:text-white focus-visible:border-white/[0.46] focus-visible:text-white focus-visible:outline-none;
-    animation: landing-docs-link-reveal 220ms ease-out both;
-  }
+    & .docs-link {
+      @apply pointer-events-auto flex min-h-[2.8rem] items-center justify-between gap-6 px-4 py-2 text-[0.875rem] leading-none font-bold tracking-[0.3em] uppercase transition-colors duration-[160ms] hover:text-white focus-visible:text-white;
+      animation: landing-docs-link-reveal 220ms ease-out both;
 
-  .landing-andromeda .docs-link[hidden] {
-    display: none;
+      &[hidden] {
+        display: none;
+      }
+    }
+
+    & .greybodygames-link,
+    & .docs-link {
+      color: var(--landing-text-primary);
+    }
   }
 
   @keyframes landing-docs-link-reveal {
@@ -457,58 +473,6 @@ html:has(.landing-poster) body {
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  .landing-andromeda .greybodygames-wordmark {
-    display: grid;
-    min-width: 0;
-    gap: 0.26rem;
-    color: #f4f4f4;
-    line-height: 1;
-  }
-
-  .landing-andromeda .greybodygames-wordmark-line {
-    display: grid;
-    grid-template-columns: auto 1.02em auto;
-    align-items: center;
-    font-family: 'GreyBody Games Display', Impact, sans-serif;
-    font-size: clamp(1.55rem, 2.25vw, 2.08rem);
-    letter-spacing: 0.02em;
-    line-height: 0.82;
-    text-transform: uppercase;
-  }
-
-  .landing-andromeda .greybodygames-logo-letter {
-    display: grid;
-    aspect-ratio: 1;
-    place-items: center;
-  }
-
-  .landing-andromeda .greybodygames-logo-letter img {
-    width: 0.98em;
-    height: auto;
-    border-radius: 50%;
-    opacity: 0.92;
-    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.18));
-  }
-
-  .landing-andromeda .greybodygames-wordmark-games {
-    display: block;
-    font-family: var(--landing-font);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.44em;
-    line-height: 1;
-    text-align: center;
-    text-transform: uppercase;
-  }
-
-  .landing-andromeda .greybodygames-link .social-arrow,
-  .landing-andromeda .docs-link .social-arrow {
-    margin-bottom: 0;
-    scale: 1;
-    font-size: 1.55rem;
-    line-height: 1;
   }
 }
 

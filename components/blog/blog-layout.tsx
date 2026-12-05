@@ -1,43 +1,25 @@
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import type { ReactNode } from 'react';
-import { SiteNavigation } from '@/components/site-navigation';
+import { SiteFooter } from '@/components/site-footer';
 import { baseOptions } from '@/lib/layout.shared';
-import { getSiteProfile } from '@/lib/profiles';
+import { BlogPageFrame } from './page-frame';
 import '@/styles/greybodygames-blog/layout.css';
-
-const studio = getSiteProfile('greybodygames');
-const andromeda = getSiteProfile('andromeda');
 
 export function BlogLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#blog-content" className="blog-skip-link">
+      <a href="#blog-content" className="site-button-frame blog-skip-link">
         Skip to content
       </a>
-      <HomeLayout
+      <BlogPageFrame
         {...baseOptions()}
         className="blog-layout"
-        links={[
-          { text: 'All posts', url: '/#posts', active: 'none' },
-          { text: 'Tags', url: '/tags', active: 'nested-url' },
-        ]}
+        footer={<SiteFooter className="blog-footer" />}
+        links={[{ text: 'Tags', url: '/tags', active: 'nested-url' }]}
       >
         <div id="blog-content" tabIndex={-1} className="blog-content">
           {children}
         </div>
-      </HomeLayout>
-      <footer className="blog-footer">
-        <div className="blog-container">
-          <SiteNavigation
-            label="Blog footer"
-            links={[
-              { href: studio.url, label: 'GreyBody Games' },
-              { href: andromeda.url, label: 'Andromeda' },
-              { href: '#nd-home-layout', label: 'Back to top', arrow: '↑' },
-            ]}
-          />
-        </div>
-      </footer>
+      </BlogPageFrame>
     </>
   );
 }

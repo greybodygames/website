@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { SiteBrandLink } from '@/components/site-brand-link';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 const signInSequence = [1, 2, 3, 5, 7]; // N, first D, R, M, second D
@@ -101,25 +100,11 @@ export function AndromedaIdentity({
   return (
     <>
       <div className="greybodygames-nav">
-        <Link className="greybodygames-link group" href={greyBodyGamesUrl} aria-label="GreyBody Games website">
-          <span className="greybodygames-wordmark" aria-hidden="true">
-            <span className="greybodygames-wordmark-line">
-              <span>GREYB</span>
-              <span className="greybodygames-logo-letter">
-                <Image src="/greybody_games_logo.svg" width={64} height={64} alt="" loading="eager" />
-              </span>
-              <span>DY</span>
-            </span>
-            <span className="greybodygames-wordmark-games">Games</span>
-          </span>
-          <span className="social-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </Link>
+        <SiteBrandLink site="greybodygames" href={greyBodyGamesUrl} />
 
-        <a className="docs-link group" href={docsUrl} data-docs-link hidden={access !== 'granted'}>
+        <a className="site-button-frame docs-link group" href={docsUrl} data-docs-link hidden={access !== 'granted'}>
           <span className="interactive-title">Documentation</span>
-          <span className="social-arrow" aria-hidden="true">
+          <span className="site-arrow site-arrow--framed social-arrow" aria-hidden="true">
             ↗
           </span>
         </a>

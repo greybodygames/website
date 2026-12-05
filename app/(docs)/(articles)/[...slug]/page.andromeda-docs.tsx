@@ -9,9 +9,10 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getDocsMDXComponents } from '@/components/andromeda-docs/mdx';
+import { RecordWorkingPage } from '@/components/record-working-page';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs.shared';
+import { docsBasePath, getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs.shared';
 
 type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
@@ -28,6 +29,7 @@ export default async function Page(props: DocsPageProps) {
 
   return (
     <DocsPage toc={page.data.toc} full={fullPage} className={fullPage ? 'andromeda-full-docs-page' : undefined}>
+      <RecordWorkingPage site="andromeda-docs" pathname={`${docsBasePath}${page.url}`} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row gap-2 items-center border-b pb-6">

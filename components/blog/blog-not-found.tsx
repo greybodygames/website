@@ -1,5 +1,6 @@
 import { NotFoundPage } from '@/components/not-found-page';
 import { getBlogPosts } from '@/lib/blog';
+import { blogTitle } from '@/lib/blog.shared';
 
 export function BlogNotFound() {
   const links = getBlogPosts()
@@ -8,5 +9,5 @@ export function BlogNotFound() {
       return { href: url, label: data.title };
     });
 
-  return <NotFoundPage homeLabel="Back to the blog" recovery={{ title: 'Recent posts', links }} />;
+  return <NotFoundPage site="greybodygames-blog" siteName={blogTitle} links={links} />;
 }

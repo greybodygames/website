@@ -1,13 +1,19 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Starfield } from '@/components/home-visual';
 
-export function BlogHomeFrame({ featured, children }: { featured: ReactNode; children: ReactNode }) {
+export function BlogHomeFrame({
+  opening,
+  hasFeatured,
+  children,
+}: {
+  opening: ReactNode;
+  hasFeatured: boolean;
+  children: ReactNode;
+}) {
   const pageRef = useRef<HTMLDivElement>(null);
   const openingRef = useRef<HTMLDivElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
-  const hasFeatured = featured != null;
 
   useEffect(() => {
     const page = pageRef.current;
@@ -88,17 +94,8 @@ export function BlogHomeFrame({ featured, children }: { featured: ReactNode; chi
 
   return (
     <div ref={pageRef} className="blog-front-page">
-      <div className="blog-backdrop-track" aria-hidden="true">
-        <div className="blog-backdrop hero-background">
-          <Starfield />
-        </div>
-      </div>
       <div ref={openingRef} className="blog-opening">
-        <p className="blog-container blog-masthead home-eyebrow home-masthead">
-          <span className="home-masthead-marker" aria-hidden="true" />
-          <span>GreyBody Games / Blog</span>
-        </p>
-        {featured}
+        {opening}
       </div>
       <div ref={feedRef} className="blog-feed">
         <div className="blog-container">{children}</div>

@@ -9,6 +9,39 @@
   margin-inline: auto;
 }
 
+.blog-layout :is(.blog-post-date, .blog-tag-name) {
+  text-transform: uppercase;
+}
+
+.blog-layout :is(.blog-lead-title-link, .blog-post-row-title, a.blog-tag-name, a > .blog-tag-name) {
+  font-style: italic;
+  font-style: oblique 10deg;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: font-style 180ms ease;
+  }
+}
+
+.blog-layout :is(.blog-lead-title-link, .blog-post-row-title, a.blog-tag-name):is(:hover, :focus-visible),
+.blog-layout a:is(:hover, :focus-visible) > .blog-tag-name {
+  font-style: normal;
+}
+
+.blog-layout .site-brand-link:is(:hover, :focus-visible) {
+  color: var(--color-fd-foreground);
+}
+
+.dark .blog-layout {
+  & .blog-content :where(a, button, summary):is(:hover, :focus-visible),
+  & #nd-nav button[aria-expanded]:not([data-search], [data-search-full], [data-theme-toggle], [data-theme-toggle] *) {
+    --color-fd-accent-foreground: var(--color-fd-foreground);
+  }
+
+  & #nd-nav a[href$='/tags']:is(:hover, :focus-visible) {
+    color: var(--color-fd-foreground);
+  }
+}
+
 .blog-content {
   flex: 1;
   min-width: 0;
@@ -20,84 +53,95 @@
   z-index: 50;
   inset: 0.5rem auto auto 20px;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-fd-border);
   border-radius: 0.25rem;
   background: var(--color-fd-popover);
   color: var(--color-fd-foreground);
   translate: 0 calc(-100% - 1rem);
-}
 
-.blog-skip-link:focus {
-  translate: none;
+  &:focus {
+    translate: none;
+  }
 }
 
 /* Match the HomeLayout header's list inset to the body columns. */
-.blog-layout #nd-nav > nav > div:first-child {
-  padding-inline: 20px;
+.blog-layout {
+  & #nd-nav {
+    & > nav > div:first-child {
+      padding-inline: 20px;
+
+      & > a:first-child {
+        font-weight: 700;
+      }
+
+      & > ul {
+        margin-inline-start: auto;
+        padding-inline: 0 1rem;
+      }
+
+      & > div:has(> [data-theme-toggle]) {
+        flex: 0 1 auto;
+      }
+    }
+
+    & [data-search-full] {
+      width: 216px;
+    }
+
+    & [data-theme-toggle] {
+      flex-shrink: 0;
+    }
+  }
+
+  & #nd-nav a[data-active='true'] {
+    color: var(--color-fd-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  & :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--color-fd-ring);
+    outline-offset: 3px;
+  }
 }
 
-.blog-layout #nd-nav > nav > div:first-child > a:first-child {
-  font-weight: 700;
-}
+.blog-layout:has(.blog-front-page) {
+  & #nd-nav > nav > div:first-child {
+    max-width: none;
+    padding-inline: var(--home-gutter);
 
-.blog-layout #nd-nav > nav > div:first-child > ul {
-  margin-inline-start: auto;
-  padding-inline: 0 1rem;
-}
+    & > div:last-child {
+      margin-inline-end: 0;
+    }
+  }
 
-.blog-layout #nd-nav > nav > div:first-child > div:has(> [data-theme-toggle]) {
-  flex: 0 1 auto;
-}
-
-.blog-layout #nd-nav [data-search-full] {
-  width: 216px;
-}
-
-.blog-layout #nd-nav [data-theme-toggle] {
-  flex-shrink: 0;
-}
-
-.blog-layout #nd-nav a[data-active='true'],
-.blog-layout:has(#posts:target) #nd-nav a[href$='#posts'] {
-  color: var(--color-fd-foreground);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
-
-.blog-layout :where(a, button, summary):focus-visible {
-  outline: 2px solid var(--color-fd-ring);
-  outline-offset: 3px;
+  & + .blog-footer {
+    margin-top: 0;
+    padding-inline: var(--home-gutter);
+  }
 }
 
 .blog-footer {
   margin-top: clamp(2rem, 4vw, 3.625rem);
 }
 
-.blog-layout:has(.not-found-page) {
-  .blog-content {
-    display: flex;
-    flex-direction: column;
-  }
+.blog-layout {
+  &:has(.not-found-page) {
+    .blog-content {
+      display: flex;
+      flex-direction: column;
+    }
 
-  #nd-nav {
-    position: relative;
-  }
+    #nd-nav {
+      position: relative;
 
-  #nd-nav > nav:not(:has(button[aria-expanded='true'])) {
-    background: transparent;
-    backdrop-filter: none;
-  }
-}
+      & > nav:not(:has(button[aria-expanded='true'])) {
+        background: transparent;
+        backdrop-filter: none;
+      }
+    }
 
-.blog-layout:has(.not-found-page) + .blog-footer {
-  margin-top: 0;
-
-  .site-navigation__link {
-    min-height: 3.25rem;
-
-    @media (max-width: 48rem) {
-      min-height: 2.75rem;
-      padding-block: 0.5rem;
+    & + .blog-footer {
+      margin-top: 0;
     }
   }
 }

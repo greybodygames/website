@@ -6,26 +6,6 @@
   text-transform: uppercase;
 }
 
-.home-masthead {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-.home-masthead > span:last-child {
-  min-width: 0;
-}
-
-.home-masthead-marker {
-  display: inline-block;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: none;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-fd-foreground) 0 2px, transparent 2.5px);
-}
-
 .home-intro {
   padding-inline-start: 1.15rem;
   border-inline-start: 1px solid var(--color-fd-foreground);

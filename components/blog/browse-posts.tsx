@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
 import { blogTagHref, formatBlogDate, formatBlogTag } from '@/lib/blog.shared';
@@ -27,7 +26,9 @@ export function BrowseTags({ tags }: { tags: BlogListPost['tags'] }) {
       {tags.map((tag) => {
         return (
           <li key={tag}>
-            <Link href={blogTagHref(tag)}>{formatBlogTag(tag)}</Link>
+            <Link href={blogTagHref(tag)} className="blog-tag-name">
+              {formatBlogTag(tag)}
+            </Link>
           </li>
         );
       })}
@@ -36,7 +37,24 @@ export function BrowseTags({ tags }: { tags: BlogListPost['tags'] }) {
 }
 
 export function PostDate({ date }: { date: BlogListPost['date'] }) {
-  return date ? <time dateTime={date}>{formatBlogDate(date)}</time> : null;
+  return date ? (
+    <time dateTime={date} className="blog-post-date">
+      {formatBlogDate(date)}
+    </time>
+  ) : null;
+}
+
+export function PostMeta({ date, tags }: Pick<BlogListPost, 'date' | 'tags'>) {
+  if (!date && tags.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="blog-browse-meta">
+      <PostDate date={date} />
+      <BrowseTags tags={tags} />
+    </div>
+  );
 }
 
 export function BrowsePostList({ posts, showCovers = false }: { posts: BlogListPost[]; showCovers?: boolean }) {
@@ -45,22 +63,18 @@ export function BrowsePostList({ posts, showCovers = false }: { posts: BlogListP
       {posts.map(({ url, title, description, date, tags, cover }) => {
         return (
           <li className="blog-post-row" key={url}>
-            {date && (
-              <span className="blog-post-row-date">
-                <PostDate date={date} />
-              </span>
-            )}
             <div className="blog-post-row-content">
               {showCovers && cover && <BlogCover cover={cover} className="blog-post-row-cover" sizes="8rem" />}
               <div className="blog-post-row-copy">
-                <Link href={url} className="blog-post-row-title">
-                  {title}
-                </Link>
-                {description && <p>{description}</p>}
+                <div className="blog-post-row-heading">
+                  <PostMeta date={date} tags={tags} />
+                  <Link href={url} className="blog-post-row-title">
+                    {title}
+                  </Link>
+                </div>
+                {description && <p className="blog-post-row-description">{description}</p>}
               </div>
             </div>
-            <BrowseTags tags={tags} />
-            <ArrowRight aria-hidden="true" className="blog-post-row-arrow" />
           </li>
         );
       })}

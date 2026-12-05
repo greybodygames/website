@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { LandingFooter } from '@/components/landing/landing-footer';
 import { LandingShell } from '@/components/landing/landing-shell';
+import { RecordWorkingPage } from '@/components/record-working-page';
 import { getSiteProfile } from '@/lib/profiles';
 
 export const viewport: Viewport = { themeColor: '#050505' };
@@ -12,6 +13,7 @@ export default function GreyBodyGamesPage() {
 
   return (
     <LandingShell variant="greybodygames">
+      <RecordWorkingPage site="greybodygames" pathname="/" />
       <section className="identity-stage" aria-labelledby="site-title">
         <div data-logo-anchor aria-hidden="true">
           <Image src="/greybody_games_logo.svg" width={512} height={512} alt="" loading="eager" />
@@ -45,10 +47,7 @@ export default function GreyBodyGamesPage() {
             >
               Current work
             </p>
-            <Link
-              className="group flex flex-col items-start gap-[0.42rem] hover:text-white focus-visible:text-white focus-visible:outline-none"
-              href={andromedaUrl}
-            >
+            <Link className="group flex flex-col items-start gap-[0.42rem]" href={andromedaUrl}>
               <span className="annotation-title interactive-title">Andromeda</span>
               <span className="annotation-copy block text-justify">Space Salvage Management Sim</span>
             </Link>

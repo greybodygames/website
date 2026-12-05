@@ -69,7 +69,7 @@ function ContentsLabel() {
 
 export function PostContents({ toc }: { toc: TableOfContents }) {
   return (
-    <TOCProvider toc={toc} single>
+    <TOCProvider toc={toc}>
       <nav className="blog-post-contents-desktop" aria-labelledby="blog-contents-title">
         <h2 id="blog-contents-title">
           <ContentsLabel />

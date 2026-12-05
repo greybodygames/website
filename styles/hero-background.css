@@ -1,3 +1,22 @@
+.home-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex: 1 0 auto;
+  flex-direction: column;
+  overflow: clip;
+
+  & #nd-nav {
+    backdrop-filter: none;
+
+    /* Fumadocs adds this tint when the page scrolls or a menu opens. */
+    & > nav:not([class~='bg-fd-background/80']) {
+      backdrop-filter: none;
+    }
+  }
+}
+
 .hero-background {
   background-color: var(--color-fd-background);
 }

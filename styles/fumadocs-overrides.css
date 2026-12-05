@@ -23,7 +23,7 @@
   --color-fd-background: var(--greybodygames-dark-background);
   --color-fd-foreground: var(--greybodygames-dark-foreground);
   --color-fd-muted: #121212;
-  --color-fd-muted-foreground: #aaa;
+  --color-fd-muted-foreground: var(--greybodygames-dark-muted-foreground);
   --color-fd-popover: #111;
   --color-fd-popover-foreground: var(--greybodygames-dark-foreground);
   --color-fd-card: #0d0d0d;
@@ -35,7 +35,7 @@
   --color-fd-secondary-foreground: var(--greybodygames-dark-foreground);
   --color-fd-accent: #202020;
   --color-fd-accent-foreground: #fff;
-  --color-fd-ring: #aaa;
+  --color-fd-ring: var(--greybodygames-dark-muted-foreground);
 }
 
 body {

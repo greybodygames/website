@@ -3,7 +3,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { PlanetarySystem } from '@/components/planetary-system';
 import { createSeededRandom, prepareCanvas } from '@/lib/canvas';
 
 type Star = { x: number; y: number; radius: number; alpha: number; depth: number };
@@ -89,16 +88,5 @@ export function Starfield() {
       className="pointer-events-none absolute inset-0 block size-full text-fd-foreground opacity-65"
       aria-hidden="true"
     />
-  );
-}
-
-type HomeVisualProps = { basePath: string; className: string; planetClassName: string };
-
-export function HomeVisual({ basePath, className, planetClassName }: HomeVisualProps) {
-  return (
-    <div className={className} aria-hidden="true">
-      <Starfield />
-      <PlanetarySystem basePath={basePath} className={planetClassName} />
-    </div>
   );
 }

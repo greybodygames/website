@@ -47,10 +47,12 @@ const profiles = {
   },
 } satisfies Record<string, SiteProfile>;
 
-export function siteId(): keyof typeof profiles {
+export type SiteId = keyof typeof profiles;
+
+export function siteId(): SiteId {
   const target = process.env.SITE_TARGET;
   if (target && Object.hasOwn(profiles, target)) {
-    return target as keyof typeof profiles;
+    return target as SiteId;
   }
   throw new Error('Set SITE_TARGET to one of: ' + Object.keys(profiles).join(', '));
 }
