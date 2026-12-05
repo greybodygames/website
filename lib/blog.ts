@@ -37,36 +37,70 @@ export const blog = loader({
 
 export type BlogPost = ReturnType<typeof blog.getPages>[number];
 
-export function getBlogPostSlugs() {
-  const slugs = blog.getPages().map((post) => {
-    return post.slugs;
-  });
-  // Next's static export requires at least one parameter set per dynamic route.
-  return slugs.length ? slugs : [['_no-posts']];
-}
-
-export function getBlogPosts() {
-  return [...blog.getPages()].sort((first, second) => {
+function createPostCatalog(sourcePosts: BlogPost[]) {
+  const sortedPosts = [...sourcePosts].sort((first, second) => {
     return (second.data.date ?? '').localeCompare(first.data.date ?? '') || first.url.localeCompare(second.url);
   });
-}
+  const positions = new Map<string, number>();
+  const postsByTag = new Map<string, BlogPost[]>();
 
-export function getBlogTags() {
-  const counts = new Map<string, number>();
-
-  for (const { data } of blog.getPages()) {
-    for (const tag of data.tags) {
-      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  for (const [position, post] of sortedPosts.entries()) {
+    positions.set(post.url, position);
+    for (const tag of post.data.tags) {
+      const taggedPosts = postsByTag.get(tag);
+      if (taggedPosts) {
+        taggedPosts.push(post);
+      } else {
+        postsByTag.set(tag, [post]);
+      }
     }
   }
 
-  return [...counts]
+  const tags = [...postsByTag]
     .sort(([first], [second]) => {
       return first.localeCompare(second);
     })
-    .map(([slug, count]) => {
-      return { slug, count };
+    .map(([slug, taggedPosts]) => {
+      return { slug, count: taggedPosts.length };
     });
+
+  return {
+    slugs: sourcePosts.map((post) => {
+      return post.slugs;
+    }),
+    sortedPosts,
+    positions,
+    postsByTag,
+    tags,
+  };
+}
+
+// The catalog belongs to this MDX loader instance and is rebuilt when its module reloads.
+const catalog = createPostCatalog(blog.getPages());
+
+export function getBlogPostSlugs(): readonly string[][] {
+  // Next's static export requires at least one parameter set per dynamic route.
+  return catalog.slugs.length ? catalog.slugs : [['_no-posts']];
+}
+
+export function getBlogPosts(): readonly BlogPost[] {
+  return catalog.sortedPosts;
+}
+
+export function getBlogTags(): readonly Readonly<{ slug: string; count: number }>[] {
+  return catalog.tags;
+}
+
+export function getBlogPostsForTag(slug: string): readonly BlogPost[] {
+  return catalog.postsByTag.get(slug) ?? [];
+}
+
+export function getBlogPostNeighbors(url: string) {
+  const position = catalog.positions.get(url);
+  return {
+    earlier: position === undefined ? undefined : catalog.sortedPosts[position + 1],
+    later: position === undefined ? undefined : catalog.sortedPosts[position - 1],
+  };
 }
 
 export const blogLlms = llms(blog, {

@@ -1,4 +1,4 @@
-.blog-tag-browser {
+.browser {
   padding-top: 2.25rem;
 
   & h1 {
@@ -11,12 +11,12 @@
   }
 }
 
-.blog-tag-index,
-.blog-tag-results {
+.tagIndex,
+.results {
   max-width: 58.75rem;
 }
 
-.blog-tag-index {
+.tagIndex {
   margin-top: 1.3125rem;
   border-top: 1px solid var(--color-fd-border);
 
@@ -46,12 +46,12 @@
     }
   }
 
-  & .blog-browse-count {
+  & .count {
     font-weight: 400;
   }
 }
 
-.blog-tag-nav {
+.tagNav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
@@ -83,8 +83,12 @@
   }
 }
 
-.blog-tag-results {
-  & > .blog-browse-count {
+.results {
+  & > .count {
     margin-bottom: 0.875rem;
   }
+}
+
+.tagName {
+  text-transform: uppercase;
 }

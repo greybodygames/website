@@ -1,0 +1,9 @@
+.cover {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-fd-card);
+
+  & img {
+    object-fit: cover;
+  }
+}
