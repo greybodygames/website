@@ -125,13 +125,10 @@
   font-size: 0.75rem;
   line-height: 1.15;
   cursor: pointer;
-}
 
-.andromeda-api-graph__selector-row:hover,
-.andromeda-api-graph__selector-row:focus-within,
-.andromeda-api-graph__selector-class-toggle:hover,
-.andromeda-api-graph__selector-class-toggle:focus-visible {
-  background: var(--color-fd-accent);
+  &:is(:hover, :focus-within) {
+    background: var(--color-fd-accent);
+  }
 }
 
 .andromeda-api-graph__selector-class-label {
@@ -145,6 +142,10 @@
   height: 1.25rem;
   border-radius: 0.25rem;
   cursor: pointer;
+
+  &:is(:hover, :focus-visible) {
+    background: var(--color-fd-accent);
+  }
 
   &::before {
     content: '';
@@ -174,21 +175,16 @@
   white-space: nowrap;
 }
 
+.andromeda-api-graph__edge.is-muted,
+.andromeda-api-graph__node.is-muted {
+  opacity: 0.15;
+}
+
 .andromeda-api-graph__edge {
   fill: none;
   stroke-width: 1.35;
   opacity: 0.72;
-}
 
-.andromeda-api-graph__edge-hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 16;
-  pointer-events: stroke;
-  vector-effect: non-scaling-stroke;
-}
-
-.andromeda-api-graph__edge {
   &.edge-kind-UnrealExecuteCall,
   &.edge-kind-UnrealExecuteImplementation {
     stroke-dasharray: 7 5;
@@ -209,16 +205,19 @@
   &.edge-kind-UnrealDelegateBinding {
     stroke-dasharray: 2 5;
   }
+
+  &.is-active {
+    opacity: 1;
+    stroke-width: 2.5;
+  }
 }
 
-.andromeda-api-graph__edge.is-muted,
-.andromeda-api-graph__node.is-muted {
-  opacity: 0.15;
-}
-
-.andromeda-api-graph__edge.is-active {
-  opacity: 1;
-  stroke-width: 2.5;
+.andromeda-api-graph__edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  pointer-events: stroke;
+  vector-effect: non-scaling-stroke;
 }
 
 .andromeda-api-graph__class-group {

@@ -30,6 +30,10 @@ body:has(.not-found-page) {
     background: var(--color-fd-primary);
     color: var(--color-fd-primary-foreground);
     font-weight: 700;
+
+    @media (max-width: 48rem) {
+      margin-top: 1rem;
+    }
   }
 
   & :is(a, button):hover {
@@ -49,10 +53,6 @@ body:has(.not-found-page) {
     justify-content: center;
     gap: 1.25rem;
     padding-block: 0.875rem;
-
-    & .not-found-action {
-      margin-top: 1rem;
-    }
   }
 }
 
@@ -70,6 +70,10 @@ body:has(.not-found-page) {
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 48rem) {
+    flex: none;
   }
 }
 
@@ -97,11 +101,7 @@ body:has(.not-found-page) {
     border-bottom: 1px solid var(--color-fd-border);
     overflow-wrap: anywhere;
   }
-}
-
-@media (max-width: 48rem) {
-  .not-found-message,
-  .not-found-recovery {
+  @media (max-width: 48rem) {
     flex: none;
   }
 }

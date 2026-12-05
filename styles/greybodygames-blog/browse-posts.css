@@ -7,6 +7,21 @@
   color: var(--color-fd-foreground);
   font-size: 1.0625rem;
   font-weight: 700;
+
+  &:hover {
+    color: var(--color-fd-foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+  }
+
+  & svg {
+    stroke-width: 1.6;
+    transition: transform 160ms ease;
+  }
+
+  @media (max-width: 48rem) {
+    font-size: 1rem;
+  }
 }
 
 .blog-browse-action-muted {
@@ -14,22 +29,13 @@
   font-weight: 400;
 }
 
-.blog-browse-action:hover {
-  color: var(--color-fd-foreground);
-  text-decoration: underline;
-  text-underline-offset: 0.24em;
-}
-
-.blog-browse-action svg {
-  stroke-width: 1.6;
-  transition: transform 160ms ease;
-}
-
 .blog-post-row-cover {
   position: relative;
   overflow: clip;
   aspect-ratio: 16 / 9;
   background: var(--color-fd-card);
+  width: clamp(4rem, 9vw, 8rem);
+  flex: none;
 
   & img {
     object-fit: cover;
@@ -109,6 +115,11 @@
   &:hover {
     background: var(--color-fd-card);
   }
+
+  @media (max-width: 48rem) {
+    min-height: auto;
+    padding-block: 0.625rem;
+  }
 }
 
 .blog-post-row-content {
@@ -116,11 +127,6 @@
   min-width: 0;
   align-items: flex-start;
   gap: 0.875rem;
-}
-
-.blog-post-row-cover {
-  width: clamp(4rem, 9vw, 8rem);
-  flex: none;
 }
 
 .blog-post-row-copy {
@@ -150,6 +156,10 @@
     outline: 2px solid var(--color-fd-ring);
     outline-offset: -2px;
   }
+
+  @media (max-width: 48rem) {
+    font-size: 1.125rem;
+  }
 }
 
 .blog-post-row-description {
@@ -157,29 +167,16 @@
   color: var(--color-fd-muted-foreground);
   font-size: 1rem;
   line-height: 1.38;
-}
 
-@media (max-width: 48rem) {
-  .blog-browse-action {
-    font-size: 1rem;
-  }
-
-  .blog-post-row-title {
-    font-size: 1.125rem;
-  }
-
-  .blog-post-row-description {
+  @media (max-width: 48rem) {
     font-size: 0.9375rem;
     line-height: 1.35;
   }
+}
 
-  .blog-browse-count,
-  .blog-browse-meta {
+.blog-browse-count,
+.blog-browse-meta {
+  @media (max-width: 48rem) {
     font-size: 0.875rem;
-  }
-
-  .blog-post-row {
-    min-height: auto;
-    padding-block: 0.625rem;
   }
 }

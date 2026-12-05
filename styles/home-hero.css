@@ -24,6 +24,24 @@
       'copy orbit';
     grid-template-columns: minmax(0, 1fr) var(--home-orbit-size);
   }
+
+  & > .home-hero__orbit {
+    position: relative;
+    z-index: -1;
+    width: var(--home-orbit-size);
+    grid-area: orbit;
+    align-self: center;
+    justify-self: center;
+    pointer-events: none;
+
+    @media (width >= 64rem) {
+      /* The art spans both rows without setting their minimum height. */
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
 }
 
 .home-hero__links {
@@ -36,22 +54,4 @@
   grid-area: copy;
   align-self: start;
   container-type: inline-size;
-}
-
-.home-hero > .home-hero__orbit {
-  position: relative;
-  z-index: -1;
-  width: var(--home-orbit-size);
-  grid-area: orbit;
-  align-self: center;
-  justify-self: center;
-  pointer-events: none;
-
-  @media (width >= 64rem) {
-    /* The art spans both rows without setting their minimum height. */
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
 }

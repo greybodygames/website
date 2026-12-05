@@ -101,9 +101,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-brand-link,
-  .site-brand-link__arrow {
+.site-brand-link,
+.site-brand-link__arrow {
+  @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
 }
