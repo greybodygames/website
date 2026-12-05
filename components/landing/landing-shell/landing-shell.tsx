@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import backdropStyles from '@/components/home-shell/home-shell.module.css';
 import { mountStarfield } from '@/components/landing/starfield';
 import { mountTechnicalConnectors } from '@/components/landing/technical-connectors';
 import { mountOrbit } from '@/lib/orbit';
-import '@/styles/landing.css';
+import styles from './landing-shell.module.css';
 
 export function LandingShell({ variant, children }: { variant: 'greybodygames' | 'andromeda'; children: ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -34,12 +35,13 @@ export function LandingShell({ variant, children }: { variant: 'greybodygames' |
 
   return (
     <main
-      className={'poster poster-shell hero-background hero-background--dark landing-poster landing-' + variant}
+      className={`${styles.poster} ${styles.shell} ${backdropStyles.backdrop} ${backdropStyles.fixedDark}`}
+      data-landing-poster
       id="top"
       ref={ref}
     >
-      <canvas className="starfield-canvas" data-starfield-canvas aria-hidden="true" />
-      <canvas className="technical-connectors" data-technical-connectors aria-hidden="true" />
+      <canvas className={styles.starfield} data-starfield-canvas aria-hidden="true" />
+      <canvas className={styles.connectors} data-technical-connectors aria-hidden="true" />
       {children}
     </main>
   );

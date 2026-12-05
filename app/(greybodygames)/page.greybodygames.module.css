@@ -1,0 +1,123 @@
+@layer components {
+  .identity {
+    --logo-left: 60%;
+    --logo-top: 50%;
+    --wordmark-size: clamp(4.2rem, 10.8vw, 10.5rem);
+    --identity-perspective: 900px;
+    --wordmark-pivot-x: var(--logo-left);
+    --wordmark-pivot-y: 45%;
+    --orbit-size: clamp(320px, 42vw, 630px);
+    perspective: var(--identity-perspective);
+    perspective-origin: var(--logo-left) var(--logo-top);
+
+    & h1 {
+      transform-style: preserve-3d;
+    }
+
+    @media (max-width: 980px) {
+      --wordmark-size: clamp(2.7rem, 13vw, 6.4rem);
+      --identity-perspective: 1200px;
+    }
+
+    @media (max-width: 620px) {
+      --wordmark-size: clamp(2.25rem, 12.5vw, 3.35rem);
+      --orbit-size: clamp(150px, 42vw, 260px);
+    }
+  }
+
+  .logo {
+    position: absolute;
+    top: var(--logo-top);
+    left: var(--logo-left);
+    z-index: 3;
+    display: grid;
+    width: var(--wordmark-size);
+    aspect-ratio: 1;
+    place-items: center;
+    transform: translate(-50%, -50%);
+
+    & img {
+      width: 100%;
+      height: auto;
+      border-radius: 50%;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.2));
+    }
+  }
+
+  .plane {
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform-origin: var(--wordmark-pivot-x) var(--wordmark-pivot-y);
+    transform-style: preserve-3d;
+    font-size: var(--wordmark-size);
+    will-change: transform;
+  }
+
+  .orbit {
+    position: absolute;
+    top: var(--wordmark-pivot-y);
+    left: var(--wordmark-pivot-x);
+    z-index: 1;
+    width: var(--orbit-size);
+    aspect-ratio: 1;
+    transform: translate3d(-50%, -50%, -25px);
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+
+  .line {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto 1em auto;
+    align-items: center;
+    transform-style: preserve-3d;
+
+    & > span {
+      color: var(--landing-text-primary);
+      font-family: 'GreyBody Games Display', Impact, sans-serif;
+      font-size: 1em;
+      line-height: 0.82;
+      text-transform: uppercase;
+      text-shadow: 0 0 18px rgb(255 255 255 / 0.12);
+      white-space: nowrap;
+
+      &:first-child {
+        transform: translateZ(8px);
+      }
+
+      &:last-child {
+        transform: translateZ(12px);
+      }
+    }
+
+    & > [data-wordmark-o] {
+      display: block;
+      width: 1em;
+      transform: translateZ(10px);
+      color: transparent;
+      opacity: 0;
+      text-align: center;
+    }
+  }
+
+  .games {
+    position: relative;
+    z-index: 2;
+    display: block;
+    margin-top: clamp(0.32rem, 1vw, 0.72rem);
+    transform: translateZ(20px);
+    color: var(--landing-text-primary);
+    font-size: clamp(1rem, 2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+
+    @media (max-width: 620px) {
+      font-size: 0.86rem;
+    }
+  }
+}

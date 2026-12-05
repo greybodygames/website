@@ -1,0 +1,50 @@
+@layer components {
+  .stage {
+    --identity-width: min(86vw, 1180px);
+    --identity-height: min(70svh, 680px);
+    --identity-margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: var(--identity-width);
+    height: var(--identity-height);
+    margin: var(--identity-margin);
+    transform: translate(-50%, -50%);
+
+    & [data-orbit-canvas] {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      color: white;
+      pointer-events: none;
+    }
+  }
+
+  .wordmark {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+  }
+}
+
+.stage {
+  @media (max-width: 980px) {
+    --identity-width: 100%;
+    --identity-height: clamp(22rem, 58vh, 34rem);
+    --identity-margin: 0 auto 2.6rem;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+
+  @media (max-width: 620px) {
+    --identity-height: 17rem;
+    --identity-margin: 0 auto 0;
+  }
+}

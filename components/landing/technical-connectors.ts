@@ -70,7 +70,7 @@ export function mountTechnicalConnectors(
   }
 
   const radiusScale = variant === 'greybodygames' ? 58.208328 / (135.46666 / 2) : 0.44;
-  const identity = origin.closest<HTMLElement>('.identity-stage');
+  const identity = origin.closest<HTMLElement>('[data-landing-identity]');
   const plane = identity?.querySelector<HTMLElement>('[data-wordmark-plane]');
   const wordmarkO = plane?.querySelector<HTMLElement>('[data-wordmark-o]');
   const events = new AbortController();

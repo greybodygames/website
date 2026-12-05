@@ -1,7 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { SiteBrandLink } from '@/components/site-brand-link';
+import { FramedArrowLink } from '@/components/framed-arrow-link/framed-arrow-link';
+import { SiteBrandLink } from '@/components/site-brand-link/site-brand-link';
+import { LandingIdentity } from '@/components/landing/landing-identity/landing-identity';
+import motion from '@/styles/link-motion.module.css';
+import styles from './docs-access.module.css';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
 const signInSequence = [1, 2, 3, 5, 7]; // N, first D, R, M, second D
@@ -99,47 +103,46 @@ export function AndromedaIdentity({
 
   return (
     <>
-      <div className="greybodygames-nav">
-        <SiteBrandLink site="greybodygames" href={greyBodyGamesUrl} />
+      <div className={styles.links}>
+        <SiteBrandLink className={styles.greyBodyGamesLink} site="greybodygames" href={greyBodyGamesUrl} />
 
-        <a className="site-button-frame docs-link group" href={docsUrl} data-docs-link hidden={access !== 'granted'}>
-          <span className="interactive-title">Documentation</span>
-          <span className="site-arrow site-arrow--framed social-arrow" aria-hidden="true">
-            ↗
-          </span>
-        </a>
+        <FramedArrowLink native className={styles.docsLink} href={docsUrl} data-docs-link hidden={access !== 'granted'}>
+          <span className={motion.slantedLabel}>Documentation</span>
+        </FramedArrowLink>
       </div>
 
-      <section className="identity-stage" aria-labelledby="site-title">
-        <div className="identity-orbit-anchor" data-identity-anchor aria-hidden="true">
-          <canvas data-orbit-canvas />
-        </div>
-
-        <h1 id="site-title" className="wordmark" aria-label="Andromeda">
-          <span className="wordmark-plane" data-wordmark-plane aria-hidden="true">
-            <span
-              className="wordmark-line"
-              data-title-sequence
-              data-sign-in-active={access === 'sign-in' ? '' : undefined}
-            >
-              {Array.from('ANDROMEDA', (letter, index) => {
-                return (
-                  <span
-                    key={`${letter}-${index}`}
-                    data-title-letter
-                    onClick={(event) => {
-                      return handleTitleLetter(index, event.timeStamp);
-                    }}
-                  >
-                    {letter}
-                  </span>
-                );
-              })}
-            </span>
-            <span className="identity-subtitle">Working Title</span>
+      <LandingIdentity
+        className={styles.identity}
+        title="Andromeda"
+        orbit={
+          <div className={styles.orbit} data-identity-anchor aria-hidden="true">
+            <canvas data-orbit-canvas />
+          </div>
+        }
+      >
+        <span className={styles.plane} data-wordmark-plane aria-hidden="true">
+          <span
+            className={styles.wordmark}
+            data-title-sequence
+            data-sign-in-active={access === 'sign-in' ? '' : undefined}
+          >
+            {Array.from('ANDROMEDA', (letter, index) => {
+              return (
+                <span
+                  key={`${letter}-${index}`}
+                  data-title-letter
+                  onClick={(event) => {
+                    return handleTitleLetter(index, event.timeStamp);
+                  }}
+                >
+                  {letter}
+                </span>
+              );
+            })}
           </span>
-        </h1>
-      </section>
+          <span className={styles.subtitle}>Working Title</span>
+        </span>
+      </LandingIdentity>
     </>
   );
 }
