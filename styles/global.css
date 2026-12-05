@@ -1,9 +1,6 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
-@import './hero-background.css';
-@import './home-typography.css';
-@import './site-arrow.css';
 
 @font-face {
   font-family: 'Chakra Petch';
@@ -50,23 +47,6 @@
   }
 }
 
-@layer components {
-  .site-button-frame {
-    --site-button-border: var(--color-fd-muted-foreground);
-    --site-button-hover-border: var(--color-fd-foreground);
-    border: 1px solid var(--site-button-border);
-
-    :is(.dark, .landing-poster) & {
-      --site-button-border: var(--greybodygames-dark-muted-foreground);
-      --site-button-hover-border: var(--greybodygames-dark-foreground);
-    }
-
-    &:is(:hover, :focus-visible) {
-      border-color: var(--site-button-hover-border);
-    }
-  }
-}
-
 html,
 body {
   font-family: var(--font-sans);
@@ -76,7 +56,7 @@ html {
   scrollbar-gutter: stable;
 
   /* Give both homepage orbits the same viewport width for sizing. */
-  &:has(.andromeda-docs-home-shell, .blog-front-page, [data-site-home], [data-not-found], [data-landing-poster]) {
+  &:has([data-site-home], [data-not-found], [data-landing-poster]) {
     scrollbar-gutter: auto;
   }
 
