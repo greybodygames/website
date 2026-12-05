@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
-import { toBlogListPost } from '@/components/blog/browse-posts';
-import { BlogHomeFrame } from '@/components/blog/home-frame';
-import { FeaturedPost } from '@/components/blog/home-posts';
-import { PostArchive } from '@/components/blog/post-archive';
-import { BlogScrollControl } from '@/components/blog/scroll-control';
+import { toBlogListPost } from '@/components/blog/browse-posts/browse-posts';
+import { BlogHomeFrame } from '@/components/blog/home-frame/home-frame';
+import { FeaturedPost } from '@/components/blog/home-posts/home-posts';
+import { PostArchive } from '@/components/blog/post-archive/post-archive';
+import { BlogScrollControl } from '@/components/blog/scroll-control/scroll-control';
 import { RecordWorkingPage } from '@/components/record-working-page';
-import { ProjectSiteLinks } from '@/components/site-brand-link';
+import { ProjectSiteLinks } from '@/components/site-brand-link/site-brand-link';
 import { getBlogPosts } from '@/lib/blog';
 import { blogAssetUrl, blogBasePath, blogTitle, canonicalBlogUrl } from '@/lib/blog.shared';
 import { getSiteProfile } from '@/lib/profiles';
-import '@/styles/greybodygames-blog/home.css';
+import styles from './page.greybodygames-blog.module.css';
 
 const { description } = getSiteProfile('greybodygames-blog');
 const canonical = canonicalBlogUrl();
@@ -34,7 +34,7 @@ export default function BlogPage() {
   const opening = featured ? (
     <FeaturedPost post={toBlogListPost(featured)} />
   ) : (
-    <div className="blog-container blog-masthead-only">
+    <div className={styles.masthead}>
       <ProjectSiteLinks basePath={blogBasePath} />
     </div>
   );

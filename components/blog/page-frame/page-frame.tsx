@@ -3,16 +3,18 @@
 import { HomeLayout, type HomeLayoutProps } from 'fumadocs-ui/layouts/home';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { Starfield } from '@/components/home-visual';
+import { HomeShell } from '@/components/home-shell/home-shell';
+import { Starfield } from '@/components/starfield/starfield';
+import styles from './page-frame.module.css';
 
 export function BlogPageFrame({ children, footer, nav, ...props }: HomeLayoutProps & { footer: ReactNode }) {
   const isHome = usePathname() === '/';
 
   return (
-    <div className={isHome ? 'home-shell hero-background' : 'contents'}>
+    <HomeShell active={isHome}>
       {isHome && (
-        <div className="blog-backdrop-track" aria-hidden="true">
-          <div className="blog-backdrop">
+        <div className={styles.backdropTrack} aria-hidden="true">
+          <div className={styles.backdrop}>
             <Starfield />
           </div>
         </div>
@@ -21,6 +23,6 @@ export function BlogPageFrame({ children, footer, nav, ...props }: HomeLayoutPro
         {children}
       </HomeLayout>
       {footer}
-    </div>
+    </HomeShell>
   );
 }

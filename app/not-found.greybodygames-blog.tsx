@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BlogLayout } from '@/components/blog/blog-layout';
+import { BlogLayout } from '@/components/blog/blog-layout/blog-layout';
 import { BlogNotFound } from '@/components/blog/blog-not-found';
 
 export const metadata: Metadata = { title: 'Page not found' };

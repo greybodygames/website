@@ -1,4 +1,4 @@
-import { NotFoundPage } from '@/components/not-found-page';
+import { NotFoundPage } from '@/components/not-found-page/not-found-page';
 import { getBlogPosts } from '@/lib/blog';
 import { blogTitle } from '@/lib/blog.shared';
 

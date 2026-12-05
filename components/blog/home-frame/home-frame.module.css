@@ -1,0 +1,28 @@
+.page {
+  --blog-nav-height: 3.5rem;
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--blog-nav-height);
+}
+
+.opening {
+  position: relative;
+
+  &[data-cover-feed] {
+    position: sticky;
+    top: var(--blog-nav-height);
+    clip-path: inset(0 0 var(--blog-opening-covered, 0px));
+  }
+}
+
+.feed {
+  position: relative;
+  z-index: 1;
+}
+
+.feedContent {
+  width: calc(100% - 2 * var(--home-gutter));
+  margin-inline: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-fd-border);
+}

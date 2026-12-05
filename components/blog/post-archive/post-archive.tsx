@@ -2,7 +2,9 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
-import { BrowsePostList, postCountLabel, type BlogListPost } from './browse-posts';
+import { BrowsePostList, postCountLabel, type BlogListPost } from '../browse-posts/browse-posts';
+import layoutStyles from '../blog-layout/blog-layout.module.css';
+import styles from './post-archive.module.css';
 
 const monthFormatter = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
@@ -41,7 +43,7 @@ function MonthFilters({
   const groupId = useId();
 
   return (
-    <div className="blog-archive-months">
+    <div className={styles.months}>
       <button
         type="button"
         aria-controls={resultId}
@@ -102,18 +104,18 @@ export function PostArchive({ posts }: { posts: BlogListPost[] }) {
   }
 
   return (
-    <section id="posts" className="blog-archive" aria-labelledby="blog-posts-title">
-      <div className="blog-archive-title">
-        <h2 id="blog-posts-title" className="blog-browse-title">
+    <section id="posts" className={styles.archive} aria-labelledby="blog-posts-title">
+      <div className={styles.title} data-blog-archive-title>
+        <h2 id="blog-posts-title" className={layoutStyles.browseTitle}>
           All posts
         </h2>
-        <p className="blog-browse-count" role="status">
+        <p className={layoutStyles.browseCount} role="status">
           {selectedMonth && `${monthLabel(selectedMonth)} · `}
           <span className="uppercase">{postCountLabel(visiblePosts.length)}</span>
         </p>
       </div>
       {years.length > 0 && (
-        <details className="blog-archive-mobile" ref={mobileFilters}>
+        <details className={styles.mobile} ref={mobileFilters}>
           <summary ref={mobileTrigger}>
             Archive
             <ChevronDown aria-hidden="true" />
@@ -121,20 +123,20 @@ export function PostArchive({ posts }: { posts: BlogListPost[] }) {
           <MonthFilters selected={selectedMonth} onSelect={selectMobileMonth} years={years} resultId={resultId} />
         </details>
       )}
-      <div className={years.length > 0 ? 'blog-archive-layout blog-archive-with-filter' : 'blog-archive-layout'}>
+      <div className={years.length > 0 ? styles.withFilter : undefined}>
         {years.length > 0 && (
-          <aside className="blog-archive-sidebar" aria-labelledby="blog-archive-title">
-            <h3 id="blog-archive-title" className="blog-browse-label">
+          <aside className={styles.sidebar} aria-labelledby="blog-archive-title">
+            <h3 id="blog-archive-title" className={styles.label}>
               Archive
             </h3>
             <MonthFilters selected={selectedMonth} onSelect={setSelectedMonth} years={years} resultId={resultId} />
           </aside>
         )}
-        <div id={resultId} className="blog-archive-results">
+        <div id={resultId} className={styles.results}>
           {visiblePosts.length > 0 ? (
-            <BrowsePostList posts={visiblePosts} />
+            <BrowsePostList posts={visiblePosts} appearance="archive" />
           ) : (
-            <p className="blog-browse-empty">
+            <p className={layoutStyles.browseEmpty}>
               {selectedMonth ? 'No posts were published this month.' : 'Posts will appear here as they are published.'}
             </p>
           )}

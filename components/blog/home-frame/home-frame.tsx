@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
+import styles from './home-frame.module.css';
 
 export function BlogHomeFrame({
   opening,
@@ -41,7 +42,7 @@ export function BlogHomeFrame({
       const availableHeight = window.innerHeight - (nav?.offsetHeight ?? 0);
       opening.toggleAttribute('data-cover-feed', motion.matches && opening.offsetHeight <= availableHeight);
 
-      const firstPost = feed.querySelector('.blog-post-row') ?? feed.querySelector('.blog-archive-title');
+      const firstPost = feed.querySelector('[data-blog-post-row]') ?? feed.querySelector('[data-blog-archive-title]');
       const previewHeight = firstPost ? firstPost.getBoundingClientRect().bottom - feed.getBoundingClientRect().top : 0;
       opening.toggleAttribute('data-archive-below-fold', opening.offsetHeight + previewHeight > availableHeight);
       updateClip();
@@ -93,12 +94,12 @@ export function BlogHomeFrame({
   }, [hasFeatured]);
 
   return (
-    <div ref={pageRef} className="blog-front-page">
-      <div ref={openingRef} className="blog-opening">
+    <div ref={pageRef} className={styles.page}>
+      <div ref={openingRef} className={styles.opening}>
         {opening}
       </div>
-      <div ref={feedRef} className="blog-feed">
-        <div className="blog-container">{children}</div>
+      <div ref={feedRef} className={styles.feed}>
+        <div className={styles.feedContent}>{children}</div>
       </div>
     </div>
   );
