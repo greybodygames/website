@@ -1,0 +1,14 @@
+/* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
+
+.snippet {
+  margin-block: 1.5rem;
+}
+
+.caption {
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-fd-foreground);
+      text-decoration: underline;
+    }
+  }
+}

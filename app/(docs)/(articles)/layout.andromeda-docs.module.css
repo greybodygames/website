@@ -1,0 +1,11 @@
+/* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
+
+.layout :global(#nd-sidebar) {
+  border-color: var(--color-fd-border);
+
+  :global(.dark) & {
+    --color-fd-muted: #121212;
+    --color-fd-secondary: #171717;
+    --color-fd-muted-foreground: var(--greybodygames-dark-muted-foreground);
+  }
+}

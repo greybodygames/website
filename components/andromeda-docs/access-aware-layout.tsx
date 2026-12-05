@@ -18,10 +18,10 @@ function SameTabLogoutIcon() {
   return <LogOut ref={setIconRef} />;
 }
 
-type AccessLayoutProps = {
+type AccessLayoutProps<Options extends BaseLayoutProps = BaseLayoutProps> = {
   children: ReactNode;
   docsUrl: string;
-  options: BaseLayoutProps;
+  options: Options;
 };
 
 function useAccessLayoutProps(docsUrl: string, options: BaseLayoutProps) {
@@ -77,7 +77,8 @@ export function AndromedaDocsLayout({
   docsUrl,
   options,
   tree,
-}: AccessLayoutProps & Pick<AccessAwareDocsLayoutProps, 'tree'>) {
+}: AccessLayoutProps<ReturnType<AccessAwareDocsLayoutProps['getLayoutProps']>> &
+  Pick<AccessAwareDocsLayoutProps, 'tree'>) {
   const access = useAccessLayoutProps(docsUrl, options);
   return (
     <AccessAwareDocsLayout tree={tree} {...access}>

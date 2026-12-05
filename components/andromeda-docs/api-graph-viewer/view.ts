@@ -18,6 +18,7 @@ import type {
   ApiGraphNode,
   ApiGraphUi,
 } from '@/components/andromeda-docs/api-graph-viewer/types';
+import styles from '../mdx/api-graph/api-graph.module.css';
 
 type ClassGroupSelection = Selection<SVGGElement, ApiGraphClassGroup, SVGGElement, unknown>;
 
@@ -35,15 +36,15 @@ export function buildUi(root: HTMLElement, model: ApiGraphModel): ApiGraphUi {
   const svg = d3
     .select(canvas)
     .append('svg')
-    .attr('class', 'diagram-viewport__svg andromeda-api-graph__svg')
+    .attr('class', 'diagram-viewport__svg')
     .attr('role', 'img')
     .attr('aria-label', model.metadata.title);
   const defs = svg.append('defs');
   renderEdgeMarkers(defs, model);
-  const viewport = svg.append('g').attr('class', 'andromeda-api-graph__viewport');
-  const groupsLayer = viewport.append('g').attr('class', 'andromeda-api-graph__class-groups');
-  const edgesLayer = viewport.append('g').attr('class', 'andromeda-api-graph__edges');
-  const nodesLayer = viewport.append('g').attr('class', 'andromeda-api-graph__nodes');
+  const viewport = svg.append('g');
+  const groupsLayer = viewport.append('g');
+  const edgesLayer = viewport.append('g');
+  const nodesLayer = viewport.append('g');
   const svgNode = svg.node();
   if (!svgNode) {
     throw new Error('failed to create API graph SVG');
@@ -194,18 +195,18 @@ function buildSelector(ui: ApiGraphUi, model: ApiGraphModel) {
 
   for (const classGroup of model.classGroups) {
     const group = document.createElement('div');
-    group.className = 'andromeda-api-graph__selector-class';
+    group.setAttribute('data-andromeda-api-graph-function-group', '');
     group.dataset.andromedaApiGraphSelectorClassLabel = classGroup.label;
 
     const header = document.createElement('div');
-    header.className = 'andromeda-api-graph__selector-class-header';
+    header.className = styles.selectorClassHeader;
     const classRow = selectorRow(classGroup.label, `andromeda-api-graph-selector-class-${classGroup.id}`);
     classRow.input.dataset.andromedaApiGraphSelectorClass = classGroup.id;
-    classRow.label.classList.add('andromeda-api-graph__selector-class-label');
+    classRow.label.classList.add(styles.selectorClassLabel);
 
     const toggleButton = document.createElement('button');
     toggleButton.type = 'button';
-    toggleButton.className = 'andromeda-api-graph__selector-class-toggle';
+    toggleButton.className = styles.selectorClassToggle;
     toggleButton.dataset.andromedaApiGraphSelectorToggle = '';
     toggleButton.setAttribute('aria-expanded', 'false');
     toggleButton.setAttribute('aria-label', `Show ${classGroup.label} functions`);
@@ -213,7 +214,7 @@ function buildSelector(ui: ApiGraphUi, model: ApiGraphModel) {
     group.append(header);
 
     const functionList = document.createElement('div');
-    functionList.className = 'andromeda-api-graph__selector-functions';
+    functionList.className = styles.selectorFunctions;
     functionList.hidden = true;
     for (const node of Array.from(classGroup.nodes).sort((left, right) => {
       return left.functionName.localeCompare(right.functionName);
@@ -254,11 +255,11 @@ function buildSelector(ui: ApiGraphUi, model: ApiGraphModel) {
 }
 
 function toggleSelectorClass(toggleButton: Element) {
-  const classGroup = toggleButton.closest('.andromeda-api-graph__selector-class');
+  const classGroup = toggleButton.closest('[data-andromeda-api-graph-function-group]');
   if (!(classGroup instanceof HTMLElement)) {
     return;
   }
-  const functionList = classGroup?.querySelector<HTMLElement>('.andromeda-api-graph__selector-functions');
+  const functionList = classGroup?.querySelector<HTMLElement>(`.${styles.selectorFunctions}`);
   if (!functionList) {
     return;
   }
@@ -278,7 +279,7 @@ function selectorRow(text: string, id: string) {
   input.id = id;
 
   const label = document.createElement('label');
-  label.className = 'andromeda-api-graph__selector-row';
+  label.className = styles.selectorRow;
   label.htmlFor = id;
   label.append(input, document.createTextNode(text));
 
@@ -397,12 +398,13 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
       return edge.id;
     })
     .join((enter) => {
-      const group = enter.append('g').attr('class', 'andromeda-api-graph__edge-group');
-      group.append('path').attr('class', 'andromeda-api-graph__edge-hit');
+      const group = enter.append('g');
+      group.append('path').attr('class', styles.edgeHit);
       group
         .append('path')
-        .attr('class', (edge) => {
-          return `andromeda-api-graph__edge edge-kind-${edge.kind}`;
+        .attr('class', styles.edge)
+        .attr('data-edge-kind', (edge) => {
+          return edge.kind;
         })
         .attr('marker-end', (edge) => {
           return `url(#${edgeMarkerId(edge, model)})`;
@@ -434,13 +436,13 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
     .join((enter) => {
       const group = enter
         .append('g')
-        .attr('class', 'andromeda-api-graph__node')
+        .attr('class', styles.node)
         .call(
           d3
             .drag<SVGGElement, ApiGraphNode>()
             .on('start', function (this: SVGGElement, event) {
               event.sourceEvent.stopPropagation();
-              d3.select(this).raise().classed('is-dragging', true);
+              d3.select(this).raise();
             })
             .on('drag', function (this: SVGGElement, event, node) {
               node.x += event.dx;
@@ -449,9 +451,6 @@ export function renderGraph(ui: ApiGraphUi, model: ApiGraphModel) {
               updateClassGroupContainers(ui, model);
               d3.select(this).attr('transform', nodeTransform(node));
               updateEdgePaths(ui, model);
-            })
-            .on('end', function (this: SVGGElement) {
-              d3.select(this).classed('is-dragging', false);
             }),
         );
       group
@@ -542,7 +541,7 @@ function renderClassGroups(ui: ApiGraphUi, model: ApiGraphModel) {
       return group.id;
     })
     .join((enter) => {
-      const group = enter.append('g').attr('class', 'andromeda-api-graph__class-group');
+      const group = enter.append('g').attr('class', styles.classGroup);
       group
         .append('rect')
         .attr('rx', 10)
@@ -628,11 +627,9 @@ function updateClassGroupBounds(model: ApiGraphModel) {
 }
 
 function updateEdgePaths(ui: ApiGraphUi, model: ApiGraphModel) {
-  ui.edgesLayer
-    .selectAll<SVGPathElement, ApiGraphEdge>('.andromeda-api-graph__edge, .andromeda-api-graph__edge-hit')
-    .attr('d', (edge) => {
-      return edgePath(edge, model);
-    });
+  ui.edgesLayer.selectAll<SVGPathElement, ApiGraphEdge>(`.${styles.edge}, .${styles.edgeHit}`).attr('d', (edge) => {
+    return edgePath(edge, model);
+  });
 }
 
 function updateVisibilityAndHighlight(root: HTMLElement, model: ApiGraphModel) {
@@ -677,31 +674,31 @@ function updateVisibilityAndHighlight(root: HTMLElement, model: ApiGraphModel) {
   }
   const hasFocus = Boolean(activeNodeIds.size > 0 || activeEdge || selectorIsFiltering);
   d3.select(root)
-    .selectAll<SVGPathElement, ApiGraphEdge>('.andromeda-api-graph__edge')
-    .classed('is-active', (edge) => {
+    .selectAll<SVGPathElement, ApiGraphEdge>(`.${styles.edge}`)
+    .classed(styles.active, (edge) => {
       return incidentEdgeIds.has(edge.id) || edge.id === activeEdge?.id;
     })
-    .classed('is-muted', (edge) => {
+    .classed(styles.muted, (edge) => {
       return hasFocus && !incidentEdgeIds.has(edge.id) && edge.id !== activeEdge?.id;
     });
   updateEdgeStrokeWidths(root, model);
   d3.select(root)
-    .selectAll<SVGGElement, ApiGraphNode>('.andromeda-api-graph__node')
-    .classed('is-selected', (node) => {
+    .selectAll<SVGGElement, ApiGraphNode>(`.${styles.node}`)
+    .classed(styles.selected, (node) => {
       return node.id === model.selectedNodeId;
     })
-    .classed('is-active', (node) => {
+    .classed(styles.active, (node) => {
       return activeNodeIds.has(node.id) || neighborNodeIds.has(node.id);
     })
-    .classed('is-muted', (node) => {
+    .classed(styles.muted, (node) => {
       return hasFocus && !activeNodeIds.has(node.id) && !neighborNodeIds.has(node.id);
     });
   d3.select(root)
-    .selectAll<SVGGElement, ApiGraphClassGroup>('.andromeda-api-graph__class-group')
-    .classed('is-active', (group) => {
+    .selectAll<SVGGElement, ApiGraphClassGroup>(`.${styles.classGroup}`)
+    .classed(styles.active, (group) => {
       return group.id === activeClassGroup?.id || intersects(group.nodeIds, activeNodeIds);
     })
-    .classed('is-muted', (group) => {
+    .classed(styles.muted, (group) => {
       return (
         hasFocus &&
         group.id !== activeClassGroup?.id &&
@@ -722,9 +719,9 @@ function intersects(left: Set<string>, right: Set<string>) {
 
 function updateEdgeStrokeWidths(root: HTMLElement, model: ApiGraphModel) {
   d3.select(root)
-    .selectAll<SVGPathElement, ApiGraphEdge>('.andromeda-api-graph__edge')
+    .selectAll<SVGPathElement, ApiGraphEdge>(`.${styles.edge}`)
     .style('stroke-width', function (this: SVGPathElement) {
-      return edgeStrokeWidth(model, this.classList.contains('is-active'));
+      return edgeStrokeWidth(model, this.classList.contains(styles.active));
     });
 }
 
@@ -889,7 +886,7 @@ function edgeKindLabel(kind: string) {
 export function showError(root: HTMLElement, error: Error) {
   root.innerHTML = '';
   const message = document.createElement('p');
-  message.className = 'andromeda-api-graph__error';
+  message.className = styles.error;
   message.textContent = `Failed to load API graph: ${error.message}`;
   root.append(message);
 }

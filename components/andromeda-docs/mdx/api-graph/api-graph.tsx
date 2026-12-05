@@ -14,6 +14,7 @@ import {
   showError,
   updateStatus,
 } from '@/components/andromeda-docs/api-graph-viewer/view';
+import styles from './api-graph.module.css';
 
 type ApiGraphProps = {
   graphUrl: string;
@@ -78,22 +79,22 @@ export function ApiGraph({ graphUrl, basePath }: ApiGraphProps) {
   }, [resolvedGraphUrl]);
 
   return (
-    <div ref={rootRef} className="diagram-viewport andromeda-api-graph" data-andromeda-api-graph>
-      <div className="diagram-viewport__toolbar andromeda-api-graph__toolbar" data-andromeda-api-graph-controls>
-        <label className="andromeda-api-graph__search-label" htmlFor="andromeda-api-graph-search">
+    <div ref={rootRef} className={`diagram-viewport ${styles.viewport}`} data-andromeda-api-graph>
+      <div className="diagram-viewport__toolbar" data-andromeda-api-graph-controls>
+        <label className={styles.searchLabel} htmlFor="andromeda-api-graph-search">
           Search
         </label>
-        <span className="andromeda-api-graph__search-field">
+        <span className={styles.searchField}>
           <input
             id="andromeda-api-graph-search"
-            className="andromeda-api-graph__search"
+            className={styles.search}
             data-andromeda-api-graph-search
             type="text"
             placeholder="Class or function"
             autoComplete="off"
           />
           <button
-            className="andromeda-api-graph__search-clear"
+            className={styles.searchClear}
             data-andromeda-api-graph-clear-search
             type="button"
             aria-label="Clear search"
@@ -109,25 +110,25 @@ export function ApiGraph({ graphUrl, basePath }: ApiGraphProps) {
           Focus
         </button>
         <DiagramViewportControls />
-        <label className="andromeda-api-graph__association-toggle">
+        <label className={styles.associationToggle}>
           <input data-andromeda-api-graph-associations type="checkbox" defaultChecked />
           Associations
         </label>
-        <div className="andromeda-api-graph__selector" data-andromeda-api-graph-selector>
+        <div className={styles.selector} data-andromeda-api-graph-selector>
           <button
-            className="diagram-viewport__button andromeda-api-graph__selector-button"
+            className={`diagram-viewport__button ${styles.selectorButton}`}
             data-andromeda-api-graph-selector-summary
             type="button"
             aria-expanded="false"
           >
             All functions
           </button>
-          <div className="andromeda-api-graph__selector-panel" data-andromeda-api-graph-selector-panel hidden />
+          <div className={styles.selectorPanel} data-andromeda-api-graph-selector-panel hidden />
         </div>
-        <span className="andromeda-api-graph__status" data-andromeda-api-graph-status role="status" />
+        <span className={styles.status} data-andromeda-api-graph-status role="status" />
       </div>
-      <div className="diagram-viewport__canvas andromeda-api-graph__canvas" data-andromeda-api-graph-canvas>
-        <p className="andromeda-api-graph__loading">Loading interactive API graph...</p>
+      <div className="diagram-viewport__canvas" data-andromeda-api-graph-canvas>
+        <p className={styles.loading}>Loading interactive API graph...</p>
       </div>
     </div>
   );

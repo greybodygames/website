@@ -2,8 +2,8 @@
 
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
-import { ApiGraph } from '@/components/andromeda-docs/mdx/api-graph';
-import { SourceSnippet } from '@/components/andromeda-docs/mdx/source-snippet';
+import { ApiGraph } from '@/components/andromeda-docs/mdx/api-graph/api-graph';
+import { SourceSnippet } from '@/components/andromeda-docs/mdx/source-snippet/source-snippet';
 import { Mermaid } from '@sayakm/fumadocs-shared';
 import { File, Files, Folder } from 'fumadocs-ui/components/files';
 import { Step, Steps } from 'fumadocs-ui/components/steps';

@@ -13,6 +13,7 @@ import { RecordWorkingPage } from '@/components/record-working-page';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { docsBasePath, getPageImageUrl, getPageMarkdownUrl } from '@/lib/docs.shared';
+import styles from './page.andromeda-docs.module.css';
 
 type DocsPageProps = { params: Promise<{ slug: string[] }> };
 
@@ -28,7 +29,7 @@ export default async function Page(props: DocsPageProps) {
   const fullPage = page.data.full;
 
   return (
-    <DocsPage toc={page.data.toc} full={fullPage} className={fullPage ? 'andromeda-full-docs-page' : undefined}>
+    <DocsPage toc={page.data.toc} full={fullPage} className={fullPage ? styles.fullPage : undefined}>
       <RecordWorkingPage site="andromeda-docs" pathname={`${docsBasePath}${page.url}`} />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
@@ -36,7 +37,7 @@ export default async function Page(props: DocsPageProps) {
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover markdownUrl={markdownUrl} />
       </div>
-      <DocsBody className={fullPage ? 'andromeda-full-docs-body' : undefined}>
+      <DocsBody className={fullPage ? styles.fullBody : undefined}>
         <MDX
           components={getDocsMDXComponents({
             // this allows you to link to other pages with relative file paths
