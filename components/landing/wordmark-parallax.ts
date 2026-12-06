@@ -7,7 +7,8 @@ export function createWordmarkParallax(plane: HTMLElement) {
   const translateY = springValue(0 as number, { stiffness: 100, damping: 20, mass: 0.8 });
   const translateZ = springValue(0 as number, { stiffness: 85, damping: 19, mass: 0.9 });
   const values = [rotationX, rotationY, translateX, translateY, translateZ];
-  const compactViewport = window.matchMedia('(max-width: 980px)');
+  const compactWidth = getComputedStyle(document.documentElement).getPropertyValue('--site-desktop-width').trim();
+  const compactViewport = window.matchMedia(`(width < ${compactWidth})`);
 
   function render() {
     const translation = [translateX, translateY, translateZ]

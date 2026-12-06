@@ -35,13 +35,21 @@ export function LandingShell({ variant, children }: { variant: 'greybodygames' |
 
   return (
     <main
-      className={`${styles.poster} ${styles.shell} ${backdropStyles.backdrop} ${backdropStyles.fixedDark}`}
+      className={`${styles.poster} ${styles.shell} ${backdropStyles.backdrop} ${backdropStyles.fixedDark} relative isolate block w-full max-sm:min-h-screen max-lg:pt-8 max-lg:pb-4 lg:min-h-svh lg:overflow-hidden`}
       data-landing-poster
       id="top"
       ref={ref}
     >
-      <canvas className={styles.starfield} data-starfield-canvas aria-hidden="true" />
-      <canvas className={styles.connectors} data-technical-connectors aria-hidden="true" />
+      <canvas
+        className={`${styles.starfield} pointer-events-none absolute block max-lg:inset-0 max-lg:w-full`}
+        data-starfield-canvas
+        aria-hidden="true"
+      />
+      <canvas
+        className={`${styles.connectors} pointer-events-none absolute inset-0 block size-full`}
+        data-technical-connectors
+        aria-hidden="true"
+      />
       {children}
     </main>
   );

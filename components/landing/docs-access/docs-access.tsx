@@ -103,11 +103,19 @@ export function AndromedaIdentity({
 
   return (
     <>
-      <div className={styles.links}>
-        <SiteBrandLink className={styles.greyBodyGamesLink} site="greybodygames" href={greyBodyGamesUrl} />
+      <div
+        className={`${styles.links} pointer-events-none relative mb-4 grid w-full max-w-full items-stretch gap-2 sm:w-fit lg:absolute lg:mb-0`}
+      >
+        <SiteBrandLink className="pointer-events-auto max-sm:w-full" site="greybodygames" href={greyBodyGamesUrl} />
 
-        <FramedArrowLink native className={styles.docsLink} href={docsUrl} data-docs-link hidden={access !== 'granted'}>
-          <span className={motion.slantedLabel}>Documentation</span>
+        <FramedArrowLink
+          native
+          className={`${styles.docsLink} pointer-events-auto w-full gap-6 px-4 py-2 text-sm leading-none font-bold uppercase`}
+          href={docsUrl}
+          data-docs-link
+          hidden={access !== 'granted'}
+        >
+          <span className={motion.obliqueLabel}>Documentation</span>
         </FramedArrowLink>
       </div>
 
@@ -115,14 +123,18 @@ export function AndromedaIdentity({
         className={styles.identity}
         title="Andromeda"
         orbit={
-          <div className={styles.orbit} data-identity-anchor aria-hidden="true">
-            <canvas data-orbit-canvas />
+          <div className={`${styles.orbit} absolute aspect-square`} data-identity-anchor aria-hidden="true">
+            <canvas className="pointer-events-none absolute inset-0 block size-full text-white" data-orbit-canvas />
           </div>
         }
       >
-        <span className={styles.plane} data-wordmark-plane aria-hidden="true">
+        <span
+          className={`${styles.plane} relative flex flex-col items-center justify-center text-center`}
+          data-wordmark-plane
+          aria-hidden="true"
+        >
           <span
-            className={styles.wordmark}
+            className={`${styles.wordmark} pointer-events-none relative block cursor-default font-bold whitespace-nowrap uppercase select-none`}
             data-title-sequence
             data-sign-in-active={access === 'sign-in' ? '' : undefined}
           >
@@ -140,7 +152,9 @@ export function AndromedaIdentity({
               );
             })}
           </span>
-          <span className={styles.subtitle}>Working Title</span>
+          <span className={`${styles.subtitle} relative block text-center leading-none font-bold uppercase`}>
+            Working Title
+          </span>
         </span>
       </LandingIdentity>
     </>

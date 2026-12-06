@@ -19,22 +19,35 @@ export default function GreyBodyGamesPage() {
         className={styles.identity}
         title="GreyBody Games"
         orbit={
-          <div className={styles.logo} data-logo-anchor aria-hidden="true">
-            <Image src="/greybody_games_logo.svg" width={512} height={512} alt="" loading="eager" />
+          <div
+            className={`${styles.logo} absolute grid aspect-square place-items-center`}
+            data-logo-anchor
+            aria-hidden="true"
+          >
+            <Image
+              className="h-auto w-full rounded-full"
+              src="/greybody_games_logo.svg"
+              width={512}
+              height={512}
+              alt=""
+              loading="eager"
+            />
           </div>
         }
       >
         <span className="sr-only">GreyBody Games</span>
-        <span className={styles.plane} data-wordmark-plane aria-hidden="true">
-          <span className={styles.orbit} aria-hidden="true">
-            <canvas data-orbit-canvas />
+        <span className={`${styles.plane} relative grid place-items-center`} data-wordmark-plane aria-hidden="true">
+          <span className={`${styles.orbit} pointer-events-none absolute aspect-square`} aria-hidden="true">
+            <canvas className="pointer-events-none absolute inset-0 block size-full text-white" data-orbit-canvas />
           </span>
-          <span className={styles.line}>
+          <span className={`${styles.line} relative grid items-center whitespace-nowrap uppercase`}>
             <span>GREYB</span>
-            <span data-wordmark-o>O</span>
+            <span className="block text-center opacity-0" data-wordmark-o>
+              O
+            </span>
             <span>DY</span>
           </span>
-          <span className={styles.games}>GAMES</span>
+          <span className={`${styles.games} relative block text-center leading-none font-bold uppercase`}>GAMES</span>
         </span>
       </LandingIdentity>
       <LandingPosterContent

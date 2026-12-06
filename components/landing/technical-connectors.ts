@@ -86,6 +86,7 @@ export function mountTechnicalConnectors(
     { name: 'copyright', anchor: poster.querySelector('[data-copyright-anchor]') },
   ] as const;
   const endpointRadius = 4.5;
+  let strokeColor = getComputedStyle(canvas).color;
   let frame = 0;
 
   const draw = (timestamp = performance.now()) => {
@@ -98,7 +99,7 @@ export function mountTechnicalConnectors(
     const circle = elementCircle(origin, bounds);
     circle.radius *= radiusScale;
     context.lineWidth = 1;
-    context.strokeStyle = 'rgba(255, 255, 255, 0.46)';
+    context.strokeStyle = strokeColor;
 
     const animate = !reducedMotion.matches;
     const offsets = {
@@ -127,6 +128,7 @@ export function mountTechnicalConnectors(
   };
 
   function drawAligned() {
+    strokeColor = getComputedStyle(canvas).color;
     if (identity && plane && wordmarkO) {
       const transform = plane.style.transform;
       plane.style.transform = 'translate3d(0, 0, 0)';
@@ -136,10 +138,10 @@ export function mountTechnicalConnectors(
       const pivotX = letterRect.left + letterRect.width / 2;
       const pivotY = letterRect.top + letterRect.height / 2;
 
-      identity.style.setProperty('--logo-left', pivotX - identityRect.left + 'px');
-      identity.style.setProperty('--logo-top', pivotY - identityRect.top + 'px');
-      plane.style.setProperty('--wordmark-pivot-x', pivotX - planeRect.left + 'px');
-      plane.style.setProperty('--wordmark-pivot-y', pivotY - planeRect.top + 'px');
+      identity.style.setProperty('--greybodygames-logo-left', pivotX - identityRect.left + 'px');
+      identity.style.setProperty('--greybodygames-logo-top', pivotY - identityRect.top + 'px');
+      plane.style.setProperty('--greybodygames-wordmark-pivot-x', pivotX - planeRect.left + 'px');
+      plane.style.setProperty('--greybodygames-wordmark-pivot-y', pivotY - planeRect.top + 'px');
       plane.style.transform = transform;
     }
 
@@ -178,9 +180,9 @@ export function mountTechnicalConnectors(
     events.abort();
     observer.disconnect();
     window.cancelAnimationFrame(frame);
-    identity?.style.removeProperty('--logo-left');
-    identity?.style.removeProperty('--logo-top');
-    plane?.style.removeProperty('--wordmark-pivot-x');
-    plane?.style.removeProperty('--wordmark-pivot-y');
+    identity?.style.removeProperty('--greybodygames-logo-left');
+    identity?.style.removeProperty('--greybodygames-logo-top');
+    plane?.style.removeProperty('--greybodygames-wordmark-pivot-x');
+    plane?.style.removeProperty('--greybodygames-wordmark-pivot-y');
   };
 }

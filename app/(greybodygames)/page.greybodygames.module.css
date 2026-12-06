@@ -1,123 +1,112 @@
+@reference '#styles/global.css';
+
 @layer components {
   .identity {
-    --logo-left: 60%;
-    --logo-top: 50%;
-    --wordmark-size: clamp(4.2rem, 10.8vw, 10.5rem);
-    --identity-perspective: 900px;
-    --wordmark-pivot-x: var(--logo-left);
-    --wordmark-pivot-y: 45%;
-    --orbit-size: clamp(320px, 42vw, 630px);
-    perspective: var(--identity-perspective);
-    perspective-origin: var(--logo-left) var(--logo-top);
+    --greybodygames-logo-left: 60%;
+    --greybodygames-logo-top: var(--site-half-size);
+    --greybodygames-wordmark-size: clamp(4.2rem, 10.8vw, 10.5rem);
+    --greybodygames-identity-perspective: 900px;
+    --greybodygames-wordmark-pivot-x: var(--greybodygames-logo-left);
+    --greybodygames-wordmark-pivot-y: 45%;
+    --greybodygames-orbit-size: clamp(320px, 42vw, 630px);
+    --greybodygames-wordmark-layer: 2;
+    --greybodygames-logo-layer: 3;
+    --greybodygames-logo-shadow: 0 14px 28px rgb(var(--site-black-rgb) / 0.62);
+    --greybodygames-logo-glow: 0 0 16px rgb(var(--site-white-rgb) / 0.2);
+    --greybodygames-orbit-layer: 1;
+    --greybodygames-orbit-depth: -25px;
+    --greybodygames-wordmark-start-depth: 8px;
+    --greybodygames-wordmark-logo-depth: 10px;
+    --greybodygames-wordmark-end-depth: 12px;
+    --greybodygames-subtitle-gap: clamp(0.32rem, 1vw, 0.72rem);
+    --greybodygames-subtitle-depth: 20px;
+    --greybodygames-subtitle-size: clamp(1rem, 2vw, 1.7rem);
+
+    perspective: var(--greybodygames-identity-perspective);
+    perspective-origin: var(--greybodygames-logo-left) var(--greybodygames-logo-top);
+
+    @variant max-lg {
+      --greybodygames-wordmark-size: clamp(2.7rem, 13vw, 6.4rem);
+      --greybodygames-identity-perspective: 1200px;
+    }
+
+    @variant max-sm {
+      --greybodygames-wordmark-size: clamp(2.25rem, 12.5vw, 3.35rem);
+      --greybodygames-orbit-size: clamp(150px, 42vw, 260px);
+      --greybodygames-subtitle-size: 0.86rem;
+    }
 
     & h1 {
       transform-style: preserve-3d;
     }
-
-    @media (max-width: 980px) {
-      --wordmark-size: clamp(2.7rem, 13vw, 6.4rem);
-      --identity-perspective: 1200px;
-    }
-
-    @media (max-width: 620px) {
-      --wordmark-size: clamp(2.25rem, 12.5vw, 3.35rem);
-      --orbit-size: clamp(150px, 42vw, 260px);
-    }
   }
 
   .logo {
-    position: absolute;
-    top: var(--logo-top);
-    left: var(--logo-left);
-    z-index: 3;
-    display: grid;
-    width: var(--wordmark-size);
-    aspect-ratio: 1;
-    place-items: center;
-    transform: translate(-50%, -50%);
+    top: var(--greybodygames-logo-top);
+    left: var(--greybodygames-logo-left);
+    z-index: var(--greybodygames-logo-layer);
+    width: var(--greybodygames-wordmark-size);
+    transform: var(--site-center-translate);
 
     & img {
-      width: 100%;
-      height: auto;
-      border-radius: 50%;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.62)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.2));
+      filter: drop-shadow(var(--greybodygames-logo-shadow)) drop-shadow(var(--greybodygames-logo-glow));
     }
   }
 
   .plane {
-    position: relative;
-    display: grid;
-    place-items: center;
-    transform-origin: var(--wordmark-pivot-x) var(--wordmark-pivot-y);
+    transform-origin: var(--greybodygames-wordmark-pivot-x) var(--greybodygames-wordmark-pivot-y);
     transform-style: preserve-3d;
-    font-size: var(--wordmark-size);
+    font-size: var(--greybodygames-wordmark-size);
     will-change: transform;
   }
 
   .orbit {
-    position: absolute;
-    top: var(--wordmark-pivot-y);
-    left: var(--wordmark-pivot-x);
-    z-index: 1;
-    width: var(--orbit-size);
-    aspect-ratio: 1;
-    transform: translate3d(-50%, -50%, -25px);
+    top: var(--greybodygames-wordmark-pivot-y);
+    left: var(--greybodygames-wordmark-pivot-x);
+    z-index: var(--greybodygames-orbit-layer);
+    width: var(--greybodygames-orbit-size);
+    transform: translate3d(
+      calc(-1 * var(--site-half-size)),
+      calc(-1 * var(--site-half-size)),
+      var(--greybodygames-orbit-depth)
+    );
     transform-style: preserve-3d;
-    pointer-events: none;
   }
 
   .line {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: auto 1em auto;
-    align-items: center;
+    z-index: var(--greybodygames-wordmark-layer);
+    grid-template-columns: auto var(--site-whole-em) auto;
     transform-style: preserve-3d;
 
     & > span {
-      color: var(--landing-text-primary);
-      font-family: 'GreyBody Games Display', Impact, sans-serif;
-      font-size: 1em;
-      line-height: 0.82;
-      text-transform: uppercase;
-      text-shadow: 0 0 18px rgb(255 255 255 / 0.12);
-      white-space: nowrap;
+      color: var(--greybodygames-dark-foreground);
+      font-family: var(--greybodygames-display-font);
+      font-size: var(--site-whole-em);
+      line-height: var(--greybodygames-display-line-height);
+      text-shadow: var(--site-heading-glow);
 
       &:first-child {
-        transform: translateZ(8px);
+        transform: translateZ(var(--greybodygames-wordmark-start-depth));
       }
 
       &:last-child {
-        transform: translateZ(12px);
+        transform: translateZ(var(--greybodygames-wordmark-end-depth));
       }
     }
 
     & > [data-wordmark-o] {
-      display: block;
-      width: 1em;
-      transform: translateZ(10px);
+      width: var(--site-whole-em);
+      transform: translateZ(var(--greybodygames-wordmark-logo-depth));
       color: transparent;
-      opacity: 0;
-      text-align: center;
     }
   }
 
   .games {
-    position: relative;
-    z-index: 2;
-    display: block;
-    margin-top: clamp(0.32rem, 1vw, 0.72rem);
-    transform: translateZ(20px);
-    color: var(--landing-text-primary);
-    font-size: clamp(1rem, 2vw, 1.7rem);
-    font-weight: 700;
-    letter-spacing: 0.5em;
-    line-height: 1;
-    text-align: center;
-    text-transform: uppercase;
-
-    @media (max-width: 620px) {
-      font-size: 0.86rem;
-    }
+    z-index: var(--greybodygames-wordmark-layer);
+    margin-top: var(--greybodygames-subtitle-gap);
+    transform: translateZ(var(--greybodygames-subtitle-depth));
+    color: var(--greybodygames-dark-foreground);
+    font-size: var(--greybodygames-subtitle-size);
+    letter-spacing: var(--site-wordmark-subtitle-tracking);
   }
 }
