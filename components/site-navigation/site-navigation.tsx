@@ -17,6 +17,7 @@ export type SiteNavigationLink = {
 type SiteNavigationProps = {
   label: string;
   links: readonly SiteNavigationLink[];
+  appearance?: 'footer' | 'project' | 'adjacent';
   decorativeIndexes?: boolean;
   showHeading?: boolean;
   className?: string;
@@ -25,32 +26,56 @@ type SiteNavigationProps = {
 export function SiteNavigation({
   label,
   links,
+  appearance = 'footer',
   decorativeIndexes,
   showHeading = false,
   className,
 }: SiteNavigationProps) {
   return (
-    <nav className={className ? styles.navigation + ' ' + className : styles.navigation} aria-label={label}>
+    <nav
+      className={['w-full', styles.navigation, className].filter(Boolean).join(' ')}
+      aria-label={label}
+      data-site-navigation-appearance={appearance}
+    >
       {showHeading && (
-        <h2 className={typography.eyebrow + ' ' + styles.heading} data-site-navigation-heading>
+        <h2 className={typography.eyebrow + ' mb-4 text-fd-muted-foreground'} data-site-navigation-heading>
           {label}
         </h2>
       )}
-      <div className={styles.links} data-site-navigation-links>
+      <div className={styles.links + ' lg:flex'} data-site-navigation-links>
         {links.map(({ href, label, index, arrow = 'diagonal', rel }) => {
           const NavigationLink = href.startsWith('#') ? 'a' : Link;
 
           return (
-            <NavigationLink className={styles.link} href={href} rel={rel} key={href} data-site-navigation-link>
+            <NavigationLink
+              className={
+                styles.link + ' relative flex grow shrink basis-0 items-center justify-between font-normal no-underline'
+              }
+              href={href}
+              rel={rel}
+              key={href}
+              data-site-navigation-link
+            >
               {index && (
-                <span className={styles.index} aria-hidden={decorativeIndexes} data-site-navigation-index>
+                <span
+                  className={styles.index + ' col-span-full font-bold leading-none'}
+                  aria-hidden={decorativeIndexes}
+                  data-site-navigation-index
+                >
                   {index}
                 </span>
               )}
-              <span className={styles.title + ' ' + motion.slantedLabel} data-site-navigation-title>
+              <span
+                className={motion.obliqueLabel + ' min-w-0 leading-none whitespace-nowrap uppercase'}
+                data-site-navigation-title
+              >
                 {label}
               </span>
-              <DirectionalArrow direction={arrow} className={styles.arrow} data-site-navigation-arrow />
+              <DirectionalArrow
+                direction={arrow}
+                className={styles.arrow + ' grid place-items-center'}
+                data-site-navigation-arrow
+              />
             </NavigationLink>
           );
         })}

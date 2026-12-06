@@ -15,24 +15,31 @@ export function SiteBrandLink({ site, href, basePath = '', className }: SiteBran
 
   return (
     <FramedArrowLink
-      className={className ? styles.link + ' ' + className : styles.link}
+      className={['gap-6 uppercase', styles.link, className].filter(Boolean).join(' ')}
       href={href}
       aria-label={isGreyBodyGames ? 'GreyBody Games website' : 'Andromeda website'}
     >
       <span>
         {isGreyBodyGames ? (
-          <span className={styles.greybodygamesWordmark} aria-hidden="true">
-            <span className={styles.wordmarkLine}>
+          <span className={styles.greybodygamesWordmark + ' grid min-w-0 leading-none'} aria-hidden="true">
+            <span className={styles.wordmarkLine + ' grid items-center'}>
               <span>GREYB</span>
-              <span className={styles.logoLetter}>
-                <Image src={basePath + '/greybody_games_logo.svg'} width={64} height={64} alt="" loading="eager" />
+              <span className="grid aspect-square place-items-center">
+                <Image
+                  className={styles.logoLetter + ' h-auto rounded-full'}
+                  src={basePath + '/greybody_games_logo.svg'}
+                  width={64}
+                  height={64}
+                  alt=""
+                  loading="eager"
+                />
               </span>
               <span>DY</span>
             </span>
-            <span className={styles.gamesLabel}>Games</span>
+            <span className={styles.gamesLabel + ' text-center font-bold'}>Games</span>
           </span>
         ) : (
-          <span className={styles.andromedaWordmark} aria-hidden="true">
+          <span className={styles.andromedaWordmark + ' leading-none font-bold whitespace-nowrap'} aria-hidden="true">
             Andromeda
           </span>
         )}
@@ -46,7 +53,10 @@ export function ProjectSiteLinks({ basePath, className }: { basePath: string; cl
   const andromedaUrl = new URL('/', getSiteProfile('andromeda').url).href;
 
   return (
-    <nav className={className ? styles.links + ' ' + className : styles.links} aria-label="Project websites">
+    <nav
+      className={['grid w-fit max-w-full', styles.links, className].filter(Boolean).join(' ')}
+      aria-label="Project websites"
+    >
       <SiteBrandLink site="greybodygames" href={greyBodyGamesUrl} basePath={basePath} />
       <SiteBrandLink site="andromeda" href={andromedaUrl} />
     </nav>

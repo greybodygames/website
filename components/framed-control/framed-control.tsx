@@ -11,7 +11,7 @@ export function FramedLink({ native, className, children, ...props }: FramedLink
   const Anchor = native ? 'a' : Link;
 
   return (
-    <Anchor {...props} className={className ? styles.frame + ' ' + className : styles.frame} data-framed-control>
+    <Anchor {...props} className={['border', styles.frame, className].filter(Boolean).join(' ')} data-framed-control>
       {children}
     </Anchor>
   );
@@ -22,7 +22,7 @@ export function FramedButton({ className, type = 'button', children, ...props }:
     <button
       {...props}
       type={type}
-      className={className ? styles.frame + ' ' + className : styles.frame}
+      className={['border', styles.frame, className].filter(Boolean).join(' ')}
       data-framed-control
     >
       {children}

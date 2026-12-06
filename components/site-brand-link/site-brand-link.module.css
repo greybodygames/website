@@ -1,75 +1,80 @@
+@reference '#styles/global.css';
+
 @layer components {
-  .links {
-    display: grid;
-    width: fit-content;
-    max-width: 100%;
-    grid-auto-rows: 1fr;
-    gap: 0.5rem;
+  .link {
+    --site-brand-wordmark-min-size: 1.55rem;
+    --site-brand-wordmark-fluid-size: 2.25vw;
+    --site-brand-wordmark-max-size: 2.08rem;
+    --site-brand-wordmark-size: clamp(
+      var(--site-brand-wordmark-min-size),
+      var(--site-brand-wordmark-fluid-size),
+      var(--site-brand-wordmark-max-size)
+    );
+    --greybodygames-wordmark-gap: 0.26rem;
+    --greybodygames-wordmark-logo-column: 1.02em;
+    --greybodygames-wordmark-tracking: 0.02em;
+    --greybodygames-wordmark-logo-size: 0.98em;
+    --greybodygames-wordmark-logo-opacity: 0.92;
+    --greybodygames-wordmark-logo-glow-radius: 7px;
+    --greybodygames-wordmark-logo-glow-opacity: 0.18;
+    --site-brand-games-font-size: 0.62rem;
+    --site-brand-games-tracking: 0.44em;
+    --site-brand-andromeda-font-size: 0.875em;
 
-    & > .link {
-      width: 100%;
-    }
+    padding: var(--site-framed-link-padding);
+    font-size: var(--site-brand-wordmark-size);
 
-    @media (width > 980px) {
-      --site-brand-wordmark-size: clamp(1.25rem, min(2.25vw, calc(5svh - 0.625rem)), 2.08rem);
-      --site-brand-block-padding: max(0.25rem, calc(3svh - 0.875rem));
+    .links > & {
+      width: var(--site-full-size);
 
-      & > .link {
-        padding-block: min(0.82rem, var(--site-brand-block-padding)) min(0.72rem, var(--site-brand-block-padding));
+      @variant lg {
+        --site-brand-wordmark-height-fit: calc(5svh - --spacing(2.5));
+        --site-brand-block-padding: max(--spacing(1), calc(3svh - --spacing(3.5)));
+        --site-brand-wordmark-size: clamp(
+          var(--text-xl),
+          min(var(--site-brand-wordmark-fluid-size), var(--site-brand-wordmark-height-fit)),
+          var(--site-brand-wordmark-max-size)
+        );
+
+        padding-block: min(var(--site-framed-link-padding-start), var(--site-brand-block-padding))
+          min(var(--site-framed-link-padding-end), var(--site-brand-block-padding));
       }
     }
   }
 
-  .link {
-    gap: 1.5rem;
-    padding: 0.82rem 1rem 0.72rem;
-    font-size: var(--site-brand-wordmark-size, clamp(1.55rem, 2.25vw, 2.08rem));
-    text-transform: uppercase;
+  .links {
+    grid-auto-rows: 1fr;
+    gap: --spacing(2);
   }
 
   .greybodygamesWordmark {
-    display: grid;
-    min-width: 0;
-    gap: 0.26rem;
-    line-height: 1;
+    gap: var(--greybodygames-wordmark-gap);
   }
 
   .wordmarkLine {
-    display: grid;
-    grid-template-columns: auto 1.02em auto;
-    align-items: center;
-    font-family: 'GreyBody Games Display', Impact, sans-serif;
-    letter-spacing: 0.02em;
-    line-height: 0.82;
+    grid-template-columns: auto var(--greybodygames-wordmark-logo-column) auto;
+    font-family: var(--greybodygames-display-font);
+    letter-spacing: var(--greybodygames-wordmark-tracking);
+    line-height: var(--greybodygames-display-line-height);
   }
 
   .logoLetter {
-    display: grid;
-    aspect-ratio: 1;
-    place-items: center;
-
-    & img {
-      width: 0.98em;
-      height: auto;
-      border-radius: 50%;
-      opacity: 0.92;
-      filter: drop-shadow(0 0 7px rgb(255 255 255 / 0.18));
-    }
+    width: var(--greybodygames-wordmark-logo-size);
+    opacity: var(--greybodygames-wordmark-logo-opacity);
+    filter: drop-shadow(
+      0 0 var(--greybodygames-wordmark-logo-glow-radius)
+        rgb(var(--site-white-rgb) / var(--greybodygames-wordmark-logo-glow-opacity))
+    );
   }
 
   .gamesLabel {
     font-family: var(--font-sans);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.44em;
-    text-align: center;
+    font-size: var(--site-brand-games-font-size);
+    letter-spacing: var(--site-brand-games-tracking);
   }
 
   .andromedaWordmark {
-    font-size: 0.875em;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 1;
-    white-space: nowrap;
+    font-size: var(--site-brand-andromeda-font-size);
+    letter-spacing: var(--andromeda-wordmark-tracking);
   }
 }

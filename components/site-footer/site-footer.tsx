@@ -22,7 +22,7 @@ export function SiteFooter({
   className?: string;
 }) {
   return (
-    <footer className={className ? styles.footer + ' ' + className : styles.footer} data-site-footer>
+    <footer className={['min-w-0', styles.footer, className].filter(Boolean).join(' ')} data-site-footer>
       {beforeLinks}
       <SiteNavigation label="Site links" links={footerLinks} decorativeIndexes />
       {children}

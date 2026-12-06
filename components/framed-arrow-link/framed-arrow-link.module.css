@@ -1,17 +1,14 @@
+@reference 'tailwindcss';
+
 @layer components {
   .link {
-    display: flex;
+    --framed-arrow-slot-size: --spacing(8);
+
     width: fit-content;
-    max-width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    text-decoration: none;
   }
 }
 
-.arrowSlot {
-  --site-arrow-reference: 2rem;
-  display: inline-grid;
-  block-size: var(--site-arrow-reference);
-  place-items: center;
+.link > .arrowSlot {
+  block-size: var(--framed-arrow-slot-size);
+  font-size: max(var(--site-arrow-min-size), calc(var(--site-arrow-ratio) * var(--framed-arrow-slot-size)));
 }
