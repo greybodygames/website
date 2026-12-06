@@ -17,7 +17,7 @@
 .obliqueLabel {
   display: inline-block;
   transform: skewX(-14deg);
-  transform-origin: left center;
+  transform-origin: bottom left;
 
   :where(a:is(:hover, :focus-visible)) & {
     transform: skewX(0deg);
