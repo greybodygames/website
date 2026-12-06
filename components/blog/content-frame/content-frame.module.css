@@ -1,0 +1,29 @@
+@reference '#styles/global.css';
+
+.frame {
+  /* Match the Fumadocs article measure after its two px-8 gutters. */
+  --blog-post-docs-width: 900px;
+  --blog-post-docs-wide-padding: --spacing(16);
+  --blog-post-prose-width: calc(var(--blog-post-docs-width) - var(--blog-post-docs-wide-padding));
+  --blog-post-container-width: var(--blog-post-prose-width);
+
+  @variant lg {
+    --blog-post-sidebar-width: 180px;
+    --blog-post-column-gap: 60px;
+    --blog-post-container-width: calc(
+      var(--blog-post-prose-width) + 2 * (var(--blog-post-sidebar-width) + var(--blog-post-column-gap))
+    );
+  }
+
+  width: min(var(--blog-post-container-width), var(--site-readable-width));
+
+  & > .back {
+    padding: var(--site-framed-link-padding);
+    font-size: var(--text-lg);
+    line-height: var(--site-line-height-single);
+
+    @variant lg {
+      width: var(--blog-post-sidebar-width);
+    }
+  }
+}

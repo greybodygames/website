@@ -1,10 +1,9 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import layoutStyles from '@/components/blog/blog-layout/blog-layout.module.css';
 import { BrowsePostList, postCountLabel, toBlogListPost } from '@/components/blog/browse-posts/browse-posts';
-import { FramedLink } from '@/components/framed-control/framed-control';
+import { BlogContentFrame } from '@/components/blog/content-frame/content-frame';
+import { FramedArrowLink } from '@/components/framed-arrow-link/framed-arrow-link';
 import { RecordWorkingPage } from '@/components/record-working-page';
 import { getBlogPostsForTag, getBlogTags } from '@/lib/blog';
 import { blogBasePath, blogTagHref, canonicalBlogUrl, formatBlogTag } from '@/lib/blog.shared';
@@ -42,55 +41,51 @@ export async function generateMetadata({ params }: TagPageProps): Promise<Metada
   };
 }
 
-function TagIndex({ tags }: { tags: TagCounts }) {
+function TagLinks({ tags, currentTag }: { tags: TagCounts; currentTag?: string }) {
   if (tags.length === 0) {
-    return <p className={layoutStyles.browseEmpty}>Tags appear here when posts use them.</p>;
+    return (
+      <p className={`${layoutStyles.browseEmpty} text-fd-muted-foreground`}>Tags appear here when posts use them.</p>
+    );
   }
 
   return (
-    <ul className={styles.tagIndex}>
-      {tags.map(({ slug, count }) => {
-        return (
-          <li key={slug}>
-            <Link href={blogTagHref(slug)}>
-              <span className={`${styles.tagName} ${motion.obliqueLabel}`}>{formatBlogTag(slug)}</span>
-              <span className={`${layoutStyles.browseCount} ${styles.count}`}>{postCountLabel(count)}</span>
-              <ArrowRight className={motion.arrow} aria-hidden="true" />
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <nav aria-label="Blog tags">
+      <ul className="flex flex-wrap gap-3">
+        {tags.map(({ slug, count }) => {
+          return (
+            <li className="min-w-0 max-w-full" key={slug}>
+              <FramedArrowLink
+                href={blogTagHref(slug)}
+                className={`${styles.tagLink} gap-4`}
+                aria-current={slug === currentTag ? 'page' : undefined}
+              >
+                <span className="flex min-w-0 flex-col gap-1 leading-tight">
+                  <span className={`${motion.obliqueLabel} text-lg font-bold wrap-anywhere uppercase`}>
+                    {formatBlogTag(slug)}
+                  </span>
+                  <span className="text-sm text-fd-muted-foreground uppercase dark:text-(color:--greybodygames-dark-secondary-foreground)">
+                    {postCountLabel(count)}
+                  </span>
+                </span>
+              </FramedArrowLink>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
-function TaggedPosts({ tag, tags }: { tag: string; tags: TagCounts }) {
+function TaggedPosts({ tag }: { tag: string }) {
   const posts = getBlogPostsForTag(tag);
 
   return (
-    <>
-      <nav aria-label="Tags">
-        <ul className={styles.tagNav}>
-          {tags.map(({ slug }) => {
-            return (
-              <li key={slug}>
-                <FramedLink
-                  href={blogTagHref(slug)}
-                  className={`${styles.tagName} ${motion.obliqueLabel}`}
-                  aria-current={slug === tag ? 'page' : undefined}
-                >
-                  {formatBlogTag(slug)}
-                </FramedLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-      <div className={styles.results}>
-        <p className={`${layoutStyles.browseCount} ${styles.count}`}>{postCountLabel(posts.length)}</p>
-        <BrowsePostList posts={posts.map(toBlogListPost)} showCovers />
-      </div>
-    </>
+    <div className={`${styles.results} mt-6`}>
+      <p className={`${layoutStyles.browseCount} mb-3.5 text-fd-muted-foreground uppercase`}>
+        {postCountLabel(posts.length)}
+      </p>
+      <BrowsePostList posts={posts.map(toBlogListPost)} showCovers />
+    </div>
   );
 }
 
@@ -99,18 +94,13 @@ export default async function BlogTagPage({ params }: TagPageProps) {
   const tag = resolveTag((await params).tag);
 
   return (
-    <div className={`${layoutStyles.container} ${styles.browser}`}>
+    <BlogContentFrame className={styles.browser} backTo={tag ? 'tags' : 'posts'}>
       <RecordWorkingPage site="greybodygames-blog" pathname={`${blogBasePath}${tag ? blogTagHref(tag) : '/tags'}`} />
-      <Link
-        href={tag ? '/tags' : '/#posts'}
-        className={`${layoutStyles.browseAction} ${layoutStyles.browseActionMuted}`}
-      >
-        <ArrowLeft className={motion.arrow} aria-hidden="true" /> {tag ? 'All tags' : 'All posts'}
-      </Link>
-      <h1 className={layoutStyles.browseTitle}>
-        {tag ? <span className={styles.tagName}>{formatBlogTag(tag)}</span> : 'Tags'}
+      <h1 className={`${layoutStyles.browseTitle} mb-5 font-bold wrap-anywhere uppercase lg:mb-6`}>
+        {tag ? formatBlogTag(tag) : 'Tags'}
       </h1>
-      {tag ? <TaggedPosts tag={tag} tags={tags} /> : <TagIndex tags={tags} />}
-    </div>
+      <TagLinks tags={tags} currentTag={tag} />
+      {tag && <TaggedPosts tag={tag} />}
+    </BlogContentFrame>
   );
 }

@@ -4,11 +4,10 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { ComponentProps } from 'react';
 import { BlogCover } from '@/components/blog/blog-cover/blog-cover';
-import layoutStyles from '@/components/blog/blog-layout/blog-layout.module.css';
+import { BlogContentFrame } from '@/components/blog/content-frame/content-frame';
 import { BrowseTags, PostDate } from '@/components/blog/post-meta/post-meta';
 import { PostContents } from '@/components/blog/post-contents/post-contents';
 import { BlogScrollControl } from '@/components/blog/scroll-control/scroll-control';
-import { FramedArrowLink } from '@/components/framed-arrow-link/framed-arrow-link';
 import { getMDXComponents } from '@/components/mdx';
 import { RecordWorkingPage } from '@/components/record-working-page';
 import { SiteNavigation, type SiteNavigationLink } from '@/components/site-navigation/site-navigation';
@@ -22,7 +21,6 @@ import {
   getPageImageUrl,
 } from '@/lib/blog.shared';
 import { getSiteProfile } from '@/lib/profiles';
-import motion from '@/styles/link-motion.module.css';
 import styles from './page.greybodygames-blog.module.css';
 
 type PostPageProps = { params: Promise<{ slug: string }> };
@@ -59,19 +57,27 @@ function PostDetails({ author, date, tags }: Pick<BlogPost['data'], 'author' | '
   const isSiteAuthor = author?.trim().toLowerCase() === greyBodyGamesName.toLowerCase();
 
   return (
-    <aside className={styles.details} aria-labelledby="blog-post-details-title">
-      <h2 id="blog-post-details-title">Post details</h2>
-      <a className={styles.greybodygamesLink} href={greyBodyGamesUrl}>
+    <aside
+      className={`${styles.details} hidden min-w-0 lg:sticky lg:block lg:pt-3`}
+      aria-labelledby="blog-post-details-title"
+    >
+      <h2 id="blog-post-details-title" className="hidden uppercase lg:block lg:text-fd-muted-foreground">
+        Post details
+      </h2>
+      <a
+        className={`${styles.greybodygamesLink} mt-3 hidden w-fit flex-col gap-1.5 font-bold lg:flex`}
+        href={greyBodyGamesUrl}
+      >
         <Image src={blogAssetUrl('/greybody_games_logo.png')} width={44} height={44} alt="" />
         {greyBodyGamesName}
       </a>
       {hasDetails && (
-        <dl>
+        <dl className="flex flex-wrap items-baseline wrap-anywhere lg:grid">
           {author && (
-            <div className={isSiteAuthor ? styles.siteByline : undefined}>
+            <div className={isSiteAuthor ? 'lg:hidden' : undefined} data-site-byline={isSiteAuthor || undefined}>
               <dt className="max-lg:sr-only">Author</dt>
               <dd>
-                <span className={styles.bylinePrefix} aria-hidden>
+                <span className="lg:hidden" aria-hidden>
                   By{' '}
                 </span>
                 <strong>{author}</strong>
@@ -112,7 +118,7 @@ function AdjacentPosts({ earlier, later }: { earlier: BlogPost | undefined; late
     return null;
   }
 
-  return <SiteNavigation label="Adjacent posts" links={links} className={styles.neighbors} />;
+  return <SiteNavigation label="Adjacent posts" links={links} appearance="adjacent" className={styles.neighbors} />;
 }
 
 export default async function PostPage({ params }: PostPageProps) {
@@ -122,25 +128,24 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <>
-      <div className={`${layoutStyles.container} ${styles.post}`} data-blog-post>
+      <BlogContentFrame className={styles.post} data-blog-post>
         <RecordWorkingPage site="greybodygames-blog" pathname={`${blogBasePath}${post.url}`} />
-        <FramedArrowLink href="/#posts" direction="back" className={styles.back}>
-          <span className={styles.backLabel + ' ' + motion.slantedLabel}>All posts</span>
-        </FramedArrowLink>
-        <article className={styles.postGrid} aria-labelledby="blog-post-title">
-          <header className={styles.header}>
-            <h1 id="blog-post-title">{title}</h1>
-            {description && <p>{description}</p>}
+        <article className={`${styles.postGrid} grid flex-1 items-start`} aria-labelledby="blog-post-title">
+          <header className={`${styles.header} lg:text-center`}>
+            <h1 id="blog-post-title" className="font-bold wrap-anywhere text-balance uppercase">
+              {title}
+            </h1>
+            {description && <p className="mt-3 text-fd-muted-foreground lg:mx-auto lg:mt-3.5">{description}</p>}
           </header>
           <PostDetails author={author} date={date} tags={tags} />
-          {cover && <BlogCover cover={cover} className={styles.cover} />}
+          {cover && <BlogCover cover={cover} className={`${styles.cover} mt-4 lg:mt-6 lg:mb-3`} />}
           {toc.length > 1 && <PostContents toc={toc} />}
-          <div id="blog-post-copy" className={`${styles.copy} prose`}>
+          <div id="blog-post-copy" className={`${styles.copy} prose min-w-0 max-w-none wrap-anywhere`}>
             <MDX components={getMDXComponents({ a: createRelativeLink(blog, post, BlogMdxLink) })} />
           </div>
           <AdjacentPosts earlier={earlier} later={later} />
         </article>
-      </div>
+      </BlogContentFrame>
       <BlogScrollControl target="blog-post-copy" label="Scroll to article" />
     </>
   );

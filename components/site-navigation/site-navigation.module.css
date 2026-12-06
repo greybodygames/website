@@ -13,6 +13,11 @@
   --site-navigation-index-gap: 0.125rem;
   --site-navigation-second-link-weight: 1.2;
   --site-navigation-index-tracking: 0.2em;
+  --site-navigation-label-line-height: calc(var(--site-navigation-label-size) * var(--site-line-height-single));
+  --site-navigation-arrow-size: max(
+    var(--site-arrow-min-size),
+    calc(var(--site-arrow-ratio) * var(--site-navigation-label-line-height))
+  );
   --site-navigation-arrow-baseline-gap: 0.1rem;
 
   &[data-site-navigation-appearance='project'] {
@@ -43,12 +48,6 @@
 }
 
 .link {
-  --site-navigation-label-line-height: calc(var(--site-navigation-label-size) * var(--site-line-height-single));
-  --site-navigation-arrow-size: max(
-    var(--site-arrow-min-size),
-    calc(var(--site-arrow-ratio) * var(--site-navigation-label-line-height))
-  );
-
   min-height: var(--site-navigation-row-height);
   column-gap: var(--site-navigation-column-gap);
   padding: var(--site-navigation-block-padding) var(--site-navigation-end-padding) var(--site-navigation-block-padding)

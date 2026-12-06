@@ -61,7 +61,7 @@ function ContentsLinks({ onClick }: Pick<TOCItemProps, 'onClick'>) {
 
 function ContentsLabel() {
   return (
-    <span className={styles.label}>
+    <span className="inline-flex items-center gap-1.5 text-base/5 text-fd-muted-foreground">
       <TextAlignStart size={16} aria-hidden />
       On this page
     </span>
@@ -71,7 +71,11 @@ function ContentsLabel() {
 export function PostContents({ toc }: { toc: TableOfContents }) {
   return (
     <TOCProvider toc={toc}>
-      <nav className={styles.desktop} data-blog-article-contents="desktop" aria-labelledby="blog-contents-title">
+      <nav
+        className={`${styles.desktop} hidden min-w-0 lg:sticky lg:block lg:pt-3`}
+        data-blog-article-contents="desktop"
+        aria-labelledby="blog-contents-title"
+      >
         <h2 id="blog-contents-title">
           <ContentsLabel />
         </h2>
@@ -79,8 +83,11 @@ export function PostContents({ toc }: { toc: TableOfContents }) {
           <ContentsLinks />
         </TOCScrollArea>
       </nav>
-      <details className={styles.mobile} data-blog-article-contents="mobile">
-        <summary>
+      <details
+        className={`${styles.mobile} mt-3.5 min-w-0 border-b border-fd-border lg:hidden`}
+        data-blog-article-contents="mobile"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 bg-fd-card px-2.5 py-2 text-fd-muted-foreground">
           <ContentsLabel />
           <ChevronDown size={16} aria-hidden />
         </summary>

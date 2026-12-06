@@ -1,53 +1,17 @@
-.desktop,
-.mobile {
-  min-width: 0;
+@reference '#styles/global.css';
 
-  :global(.dark) & {
-    --color-fd-muted-foreground: var(--greybodygames-dark-muted-foreground);
-    --color-fd-ring: var(--greybodygames-dark-muted-foreground);
-  }
+.desktop {
+  --blog-contents-reserved-height: 8.5rem;
 
-  @media (prefers-reduced-motion: reduce) {
-    & * {
-      transition-duration: 0s;
-    }
-  }
-}
-
-.label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-fd-muted-foreground);
-  font-size: 1rem;
-  line-height: 1.25;
-}
-
-.scroll {
-  @media (width >= 64rem) {
-    max-height: calc(100svh - 8.5rem);
-  }
+  inset-block-start: var(--blog-post-sticky-inset);
 }
 
 .mobile {
-  @media (width >= 64rem) {
-    display: none;
-  }
-
-  margin-block-start: 0.875rem;
-  border-block-end: 1px solid var(--color-fd-border);
+  --blog-contents-summary-height: 2.875rem;
+  --blog-contents-menu-top-padding: 0.65rem;
 
   & summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.5rem 0.625rem;
-    background-color: var(--color-fd-card);
-    color: var(--color-fd-muted-foreground);
-    cursor: pointer;
-    list-style: none;
+    min-height: var(--blog-contents-summary-height);
 
     &::-webkit-details-marker {
       display: none;
@@ -55,25 +19,29 @@
   }
 
   &[open] summary > svg {
-    rotate: 180deg;
+    rotate: var(--site-half-turn);
   }
 
   & nav {
-    padding: 0.65rem 0 0.5rem;
+    padding: var(--blog-contents-menu-top-padding) 0 --spacing(2);
 
     & a {
-      min-height: 2.75rem;
+      min-height: var(--site-control-min-height);
     }
   }
 }
 
-.desktop {
-  display: none;
+.desktop,
+.mobile {
+  @media (prefers-reduced-motion: reduce) {
+    & * {
+      transition-duration: 0s;
+    }
+  }
+}
 
-  @media (width >= 64rem) {
-    position: sticky;
-    inset-block-start: 5rem;
-    display: block;
-    padding-block-start: 0.75rem;
+.scroll {
+  @variant lg {
+    max-height: calc(var(--site-small-viewport-height) - var(--blog-contents-reserved-height));
   }
 }
