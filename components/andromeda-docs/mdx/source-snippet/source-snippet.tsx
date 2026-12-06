@@ -3,7 +3,6 @@
 import { Children, cloneElement, Fragment, isValidElement, type ReactNode } from 'react';
 import type { CodeBlockProps } from 'fumadocs-ui/components/codeblock';
 import { getSiteProfile } from '@/lib/profiles';
-import styles from './source-snippet.module.css';
 
 interface SourceSnippetProps {
   path: string;
@@ -37,7 +36,7 @@ export function SourceSnippet({ path, start, end, children }: SourceSnippetProps
   const location = start ? `:${start}${end && end !== start ? `–${end}` : ''}` : '';
   const title = (
     <a
-      className={styles.caption}
+      className="hover:text-fd-foreground hover:underline"
       href={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/${encodedPath}${lines}`}
       target="_blank"
       rel="noopener noreferrer"
@@ -49,5 +48,5 @@ export function SourceSnippet({ path, start, end, children }: SourceSnippetProps
     </a>
   );
 
-  return <div className={styles.snippet}>{withCodeBlockTitle(children, title)}</div>;
+  return <div className="my-6">{withCodeBlockTitle(children, title)}</div>;
 }

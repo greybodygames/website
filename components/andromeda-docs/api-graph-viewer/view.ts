@@ -199,14 +199,14 @@ function buildSelector(ui: ApiGraphUi, model: ApiGraphModel) {
     group.dataset.andromedaApiGraphSelectorClassLabel = classGroup.label;
 
     const header = document.createElement('div');
-    header.className = styles.selectorClassHeader;
+    header.className = 'flex items-center';
     const classRow = selectorRow(classGroup.label, `andromeda-api-graph-selector-class-${classGroup.id}`);
     classRow.input.dataset.andromedaApiGraphSelectorClass = classGroup.id;
-    classRow.label.classList.add(styles.selectorClassLabel);
+    classRow.label.classList.add('flex-auto', 'font-bold');
 
     const toggleButton = document.createElement('button');
     toggleButton.type = 'button';
-    toggleButton.className = styles.selectorClassToggle;
+    toggleButton.className = `${styles.selectorClassToggle} relative size-5 cursor-pointer rounded-sm`;
     toggleButton.dataset.andromedaApiGraphSelectorToggle = '';
     toggleButton.setAttribute('aria-expanded', 'false');
     toggleButton.setAttribute('aria-label', `Show ${classGroup.label} functions`);
@@ -279,7 +279,7 @@ function selectorRow(text: string, id: string) {
   input.id = id;
 
   const label = document.createElement('label');
-  label.className = styles.selectorRow;
+  label.className = `${styles.selectorRow} flex min-h-5 w-full cursor-pointer items-center rounded-sm`;
   label.htmlFor = id;
   label.append(input, document.createTextNode(text));
 

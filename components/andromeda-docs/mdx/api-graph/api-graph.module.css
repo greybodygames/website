@@ -1,135 +1,136 @@
 /* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
 
+@reference 'tailwindcss';
+
 .viewport {
-  flex: 1 1 auto;
+  --api-graph-label-font: 'Segoe UI', sans-serif;
+  --api-graph-association-gap: 0.35rem;
+  --api-graph-search-preferred-width: 17rem;
+  --api-graph-search-min-width: 14rem;
+  --api-graph-search-max-width: 28rem;
+  --api-graph-search-text-inset: 0.65rem;
+  --api-graph-clear-inset: 0.35rem;
+  --api-graph-clear-size: 1.35rem;
+  --api-graph-selector-min-width: 8rem;
+  --api-graph-selector-chevron-size: 0.45em;
+  --api-graph-selector-chevron-stroke-width: 0.12em;
+  --api-graph-selector-chevron-transform: translateY(-65%) rotate(45deg);
+  --api-graph-panel-offset: 0.3rem;
+  --api-graph-panel-size-limit: 24rem;
+  --api-graph-panel-viewport-width: 78vw;
+  --api-graph-panel-viewport-height: 60vh;
+  --api-graph-panel-padding: 0.35rem;
+  --api-graph-selector-row-gap: 0.3rem;
+  --api-graph-selector-row-padding: 0.1rem 0.2rem;
+  --api-graph-selector-row-line-height: 1.15;
+  --api-graph-toggle-chevron-size: 0.4em;
+  --api-graph-toggle-chevron-stroke-width: 0.11em;
+  --api-graph-toggle-chevron-transform: translate(-60%, -50%) rotate(-45deg);
+  --api-graph-functions-indent: 0.95rem;
+  --api-graph-status-inset: 0.4rem;
+  --api-graph-muted-item-opacity: 0.15;
+  --api-graph-edge-stroke-width: 1.35;
+  --api-graph-edge-opacity: 0.72;
+  --api-graph-unreal-execute-dashes: 7 5;
+  --api-graph-source-call-dashes: 9 3;
+  --api-graph-callback-binding-dashes: 4 3 1 3;
+  --api-graph-virtual-dispatch-dashes: 12 4;
+  --api-graph-delegate-binding-dashes: 2 5;
+  --api-graph-edge-hit-width: 16;
+  --api-graph-group-fill-opacity: 0.11;
+  --api-graph-group-outline-opacity: 0.55;
+  --api-graph-group-outline-width: 1.4;
+  --api-graph-group-label-size: 12px;
+  --api-graph-muted-group-opacity: 0.18;
+  --api-graph-node-outline: #1f2937;
+  --api-graph-node-outline-width: 1.1;
+  --api-graph-node-label-color: #10242d;
+  --api-graph-node-label-size: 10px;
+
+  & button.selectorButton[aria-expanded='true'] {
+    --api-graph-selector-chevron-transform: translateY(-35%) rotate(225deg);
+  }
+
+  & .selectorClassToggle[aria-expanded='true'] {
+    --api-graph-toggle-chevron-transform: translate(-50%, -60%) rotate(45deg);
+  }
+
+  & .edge.active {
+    --api-graph-edge-opacity: 1;
+    --api-graph-edge-stroke-width: 2.5;
+  }
+
+  & .classGroup.active rect {
+    --api-graph-group-fill-opacity: 0.18;
+    --api-graph-group-outline-opacity: 0.9;
+    --api-graph-group-outline-width: 2;
+  }
+
+  & .node.active rect,
+  & .node.selected rect {
+    --api-graph-node-outline: var(--color-fd-primary);
+    --api-graph-node-outline-width: 2.4;
+  }
 }
 
-.searchLabel,
 .associationToggle {
-  font-weight: 600;
-}
-
-.associationToggle {
-  display: inline-flex;
-  gap: 0.35rem;
-  align-items: center;
-  min-height: 2rem;
-  cursor: pointer;
+  gap: var(--api-graph-association-gap);
 }
 
 .searchField {
-  position: relative;
-  display: flex;
-  flex: 1 1 17rem;
-  min-width: min(14rem, 100%);
-  max-width: 28rem;
+  flex: 1 1 var(--api-graph-search-preferred-width);
+  min-width: min(var(--api-graph-search-min-width), var(--site-full-size));
+  max-width: var(--api-graph-search-max-width);
 }
 
 .search {
-  width: 100%;
-  min-height: 2rem;
-  padding: 0 2rem 0 0.65rem;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 0.375rem;
-  color: var(--color-fd-foreground);
-  background-color: var(--color-fd-background);
+  padding-left: var(--api-graph-search-text-inset);
   font: inherit;
 }
 
 .searchClear {
-  position: absolute;
-  top: 50%;
-  right: 0.35rem;
-  display: grid;
-  width: 1.35rem;
-  height: 1.35rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  place-items: center;
-  color: var(--color-fd-muted-foreground);
-  background: transparent;
-  line-height: 1;
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-
-.selector {
-  position: relative;
-  margin-left: auto;
+  right: var(--api-graph-clear-inset);
+  width: var(--api-graph-clear-size);
+  height: var(--api-graph-clear-size);
 }
 
 button.selectorButton {
   position: relative;
-  min-width: 8rem;
-  padding-right: 1.75rem;
+  min-width: var(--api-graph-selector-min-width);
+  padding-right: --spacing(7);
 
   &::after {
     content: '';
     position: absolute;
-    top: 50%;
-    right: 0.75rem;
-    width: 0.45em;
-    height: 0.45em;
+    top: var(--site-half-size);
+    right: --spacing(3);
+    width: var(--api-graph-selector-chevron-size);
+    height: var(--api-graph-selector-chevron-size);
     border: solid currentcolor;
-    border-width: 0 0.12em 0.12em 0;
-    transform: translateY(-65%) rotate(45deg);
-  }
-
-  &[aria-expanded='true']::after {
-    transform: translateY(-35%) rotate(225deg);
+    border-width: 0 var(--api-graph-selector-chevron-stroke-width) var(--api-graph-selector-chevron-stroke-width) 0;
+    transform: var(--api-graph-selector-chevron-transform);
   }
 }
 
 .selectorPanel {
-  position: absolute;
-  top: calc(100% + 0.3rem);
-  right: 0;
-  z-index: 5;
-  width: min(24rem, 78vw);
-  max-height: min(24rem, 60vh);
-  padding: 0.35rem;
-  border: 1px solid var(--color-fd-border);
-  border-radius: 0.375rem;
-  overflow: auto;
-  background: var(--color-fd-popover);
-  box-shadow: var(--shadow-lg);
-}
-
-.selectorClassHeader {
-  display: flex;
-  align-items: center;
+  top: calc(var(--site-full-size) + var(--api-graph-panel-offset));
+  width: min(var(--api-graph-panel-size-limit), var(--api-graph-panel-viewport-width));
+  max-height: min(var(--api-graph-panel-size-limit), var(--api-graph-panel-viewport-height));
+  padding: var(--api-graph-panel-padding);
 }
 
 .selectorRow {
-  display: flex;
-  gap: 0.3rem;
-  align-items: center;
-  width: 100%;
-  min-height: 1.25rem;
-  padding: 0.1rem 0.2rem;
-  border-radius: 0.25rem;
-  font-size: 0.75rem;
-  line-height: 1.15;
-  cursor: pointer;
+  gap: var(--api-graph-selector-row-gap);
+  padding: var(--api-graph-selector-row-padding);
+  font-size: var(--text-xs);
+  line-height: var(--api-graph-selector-row-line-height);
 
   &:is(:hover, :focus-within) {
     background: var(--color-fd-accent);
   }
 }
 
-.selectorClassLabel {
-  flex: 1 1 auto;
-  font-weight: 700;
-}
-
 .selectorClassToggle {
-  position: relative;
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 0.25rem;
-  cursor: pointer;
-
   &:is(:hover, :focus-visible) {
     background: var(--color-fd-accent);
   }
@@ -137,72 +138,65 @@ button.selectorButton {
   &::before {
     content: '';
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0.4em;
-    height: 0.4em;
+    top: var(--site-half-size);
+    left: var(--site-half-size);
+    width: var(--api-graph-toggle-chevron-size);
+    height: var(--api-graph-toggle-chevron-size);
     border: solid currentcolor;
-    border-width: 0 0.11em 0.11em 0;
-    transform: translate(-60%, -50%) rotate(-45deg);
-  }
-
-  &[aria-expanded='true']::before {
-    transform: translate(-50%, -60%) rotate(45deg);
+    border-width: 0 var(--api-graph-toggle-chevron-stroke-width) var(--api-graph-toggle-chevron-stroke-width) 0;
+    transform: var(--api-graph-toggle-chevron-transform);
   }
 }
 
 .selectorFunctions {
-  margin-left: 0.95rem;
+  margin-left: var(--api-graph-functions-indent);
 }
 
 .status {
-  padding-inline: 0.4rem;
-  color: var(--color-fd-muted-foreground);
-  font-size: 0.75rem;
-  white-space: nowrap;
+  padding-inline: var(--api-graph-status-inset);
+  font-size: var(--text-xs);
 }
 
 .edge.muted,
 .node.muted {
-  opacity: 0.15;
+  opacity: var(--api-graph-muted-item-opacity);
 }
 
 .edge {
   fill: none;
-  stroke-width: 1.35;
-  opacity: 0.72;
+  stroke-width: var(--api-graph-edge-stroke-width);
+  opacity: var(--api-graph-edge-opacity);
 
   &[data-edge-kind='UnrealExecuteCall'],
   &[data-edge-kind='UnrealExecuteImplementation'] {
-    stroke-dasharray: 7 5;
+    stroke-dasharray: var(--api-graph-unreal-execute-dashes);
   }
 
   &[data-edge-kind='CppSourceCall'] {
-    stroke-dasharray: 9 3;
+    stroke-dasharray: var(--api-graph-source-call-dashes);
   }
 
   &[data-edge-kind='CppCallbackBinding'] {
-    stroke-dasharray: 4 3 1 3;
+    stroke-dasharray: var(--api-graph-callback-binding-dashes);
   }
 
   &[data-edge-kind='CppVirtualDispatch'] {
-    stroke-dasharray: 12 4;
+    stroke-dasharray: var(--api-graph-virtual-dispatch-dashes);
   }
 
   &[data-edge-kind='UnrealDelegateBinding'] {
-    stroke-dasharray: 2 5;
+    stroke-dasharray: var(--api-graph-delegate-binding-dashes);
   }
 
   &.active {
-    opacity: 1;
-    stroke-width: 2.5;
+    opacity: var(--api-graph-edge-opacity);
   }
 }
 
 .edgeHit {
   fill: none;
   stroke: transparent;
-  stroke-width: 16;
+  stroke-width: var(--api-graph-edge-hit-width);
   pointer-events: stroke;
   vector-effect: non-scaling-stroke;
 }
@@ -211,26 +205,18 @@ button.selectorButton {
   pointer-events: auto;
 
   & rect {
-    fill-opacity: 0.11;
-    stroke-opacity: 0.55;
-    stroke-width: 1.4;
+    fill-opacity: var(--api-graph-group-fill-opacity);
+    stroke-opacity: var(--api-graph-group-outline-opacity);
+    stroke-width: var(--api-graph-group-outline-width);
   }
 
   & text {
     fill: var(--color-fd-foreground);
-    font:
-      700 12px 'Segoe UI',
-      sans-serif;
-  }
-
-  &.active rect {
-    fill-opacity: 0.18;
-    stroke-opacity: 0.9;
-    stroke-width: 2;
+    font: var(--font-weight-bold) var(--api-graph-group-label-size) var(--api-graph-label-font);
   }
 
   &.muted {
-    opacity: 0.18;
+    opacity: var(--api-graph-muted-group-opacity);
   }
 }
 
@@ -238,29 +224,17 @@ button.selectorButton {
   cursor: pointer;
 
   & rect {
-    stroke: #1f2937;
-    stroke-width: 1.1;
+    stroke: var(--api-graph-node-outline);
+    stroke-width: var(--api-graph-node-outline-width);
   }
 
   & text {
-    fill: #10242d;
-    font:
-      700 10px 'Segoe UI',
-      sans-serif;
+    fill: var(--api-graph-node-label-color);
+    font: var(--font-weight-bold) var(--api-graph-node-label-size) var(--api-graph-label-font);
     pointer-events: none;
-  }
-
-  &.active rect,
-  &.selected rect {
-    stroke: var(--color-fd-primary);
-    stroke-width: 2.4;
   }
 }
 
 .error {
   color: var(--color-fd-error);
-}
-
-.loading {
-  padding: 1rem;
 }
