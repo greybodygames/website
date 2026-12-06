@@ -1,0 +1,164 @@
+name: Detect Delivery Changes
+
+on:
+  workflow_call:
+    outputs:
+      website-environments:
+        description: JSON list of selected website environments and site targets
+        value: ${{ jobs.detect-changes.outputs.website-environments }}
+      blog-environments:
+        description: JSON list of selected blog environments
+        value: ${{ jobs.detect-changes.outputs.blog-environments }}
+      documentation-environments:
+        description: JSON list of selected documentation environments and documentation commits
+        value: ${{ jobs.detect-changes.outputs.documentation-environments }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to read the Andromeda repository
+        required: true
+
+permissions: {}
+
+jobs:
+  detect-changes:
+    name: Detect delivery changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      website-environments: ${{ steps.selection.outputs.website-environments }}
+      blog-environments: ${{ steps.selection.outputs.blog-environments }}
+      documentation-environments: ${{ steps.selection.outputs.documentation-environments }}
+
+    steps:
+      - name: Checkout event commit history
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          fetch-tags: false
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows/detect-delivery-changes.yaml
+            .github/scripts/Resolve-DeliveryEventRange.ps1
+          sparse-checkout-cone-mode: false
+
+      - id: event-range
+        name: Resolve event range
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: ./.github/scripts/Resolve-DeliveryEventRange.ps1
+
+      - id: shared
+        name: Detect shared delivery changes
+        if: github.event_name == 'push' || github.event_name == 'pull_request'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^(?:\.github/(?:scripts/Resolve-DeliveryEventRange\.ps1|workflows/(?:deploy|detect-delivery-changes|pipeline)\.yaml)|\.dockerignore|\.nvmrc|\.prettier(?:ignore|rc\.json)|Dockerfile|nginx\.conf|package(?:-lock)?\.json|(?:eslint|next|postcss)\.config\.js|source\.config\.ts|tsconfig\.json|(?:app|components|lib|public|styles)/.+)$'
+
+      - id: website
+        name: Detect website delivery changes
+        if: (github.event_name == 'push' || github.event_name == 'pull_request') && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^\.github/workflows/(?:deliver-website|prepare-website)\.yaml$'
+
+      - id: blogs
+        name: Detect blog delivery changes
+        if: (github.event_name == 'push' || github.event_name == 'pull_request') && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          base-ref: ${{ steps.event-range.outputs.base-ref }}
+          head-ref: ${{ steps.event-range.outputs.head-ref }}
+          pattern: '^(?:content/blog/|\.github/workflows/(?:deliver-blogs|prepare-blogs)\.yaml$)'
+
+      - id: documentation
+        name: Detect documentation delivery changes
+        if: github.event_name == 'push' && steps.shared.outputs.changed != 'true'
+        uses: SayakMukhopadhyay/github-actions/is-file-changed@v1
+        with:
+          pattern: '^(?:\.github/(?:actions/generate-andromeda-documentation/action\.yaml|workflows/(?:deliver-documentation|prepare-documentation)\.yaml)|docs\.prod\.json|source\.andromeda-docs\.(?:config|dev\.config|shared)\.ts|proxy\.andromeda-docs\.dev\.ts)$'
+
+      - id: source-push
+        name: Validate source push
+        if: github.event_name == 'repository_dispatch' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          SOURCE_PROJECT: ${{ github.event.client_payload.project }}
+          SOURCE_AFTER: ${{ github.event.client_payload.after }}
+        run: |
+          if ($env:SOURCE_PROJECT -cne 'andromeda') {
+            throw 'Expected an Andromeda source push.'
+          }
+          if ($env:SOURCE_AFTER -cnotmatch '^[0-9a-f]{40}$' -or $env:SOURCE_AFTER -match '^0{40}$') {
+            throw 'Expected the full Andromeda commit SHA from the source push.'
+          }
+          "commit=$env:SOURCE_AFTER" >> $env:GITHUB_OUTPUT
+
+      - id: andromeda-token
+        name: Create Andromeda checkout token
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          ((github.event_name == 'push' && (steps.shared.outputs.changed == 'true' || steps.documentation.outputs.changed == 'true')) ||
+          (github.event_name == 'workflow_dispatch' && (github.event.inputs.environment == 'all' || github.event.inputs.environment == 'andromeda-docs')))
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: greybodygames
+          repositories: andromeda
+          permission-contents: read
+
+      - id: andromeda-commit
+        name: Checkout Andromeda revision
+        if: steps.andromeda-token.outcome == 'success'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: greybodygames/andromeda
+          ref: main
+          path: project-docs
+          token: ${{ steps.andromeda-token.outputs.token }}
+          persist-credentials: false
+          sparse-checkout: /.nvmrc
+          sparse-checkout-cone-mode: false
+
+      - id: selection
+        name: Select delivery environments
+        shell: pwsh
+        env:
+          REQUESTED_ENVIRONMENT: ${{ github.event.inputs.environment }}
+          SHARED_CHANGED: ${{ steps.shared.outputs.changed }}
+          WEBSITE_CHANGED: ${{ steps.website.outputs.changed }}
+          BLOGS_CHANGED: ${{ steps.blogs.outputs.changed }}
+          ANDROMEDA_COMMIT: ${{ steps.source-push.outputs.commit || steps.andromeda-commit.outputs.commit }}
+        run: |
+          $siteTargets = [ordered]@{
+            'greybodygames-website' = 'greybodygames'
+            'andromeda-website' = 'andromeda'
+          }
+          $websiteEnvironments = @(foreach ($environment in $siteTargets.Keys) {
+            if ($env:REQUESTED_ENVIRONMENT -in @('all', $environment) -or
+                $env:SHARED_CHANGED -eq 'true' -or $env:WEBSITE_CHANGED -eq 'true') {
+              @{ environment = $environment; target = $siteTargets[$environment] }
+            }
+          })
+          $blogEnvironments = @(if ($env:REQUESTED_ENVIRONMENT -in @('all', 'greybodygames-blog') -or
+              $env:SHARED_CHANGED -eq 'true' -or $env:BLOGS_CHANGED -eq 'true') {
+            'greybodygames-blog'
+          })
+          $documentationEnvironments = @(if ($env:ANDROMEDA_COMMIT) {
+            @{ environment = 'andromeda-docs'; commit = $env:ANDROMEDA_COMMIT }
+          })
+          "website-environments=$(ConvertTo-Json -InputObject $websiteEnvironments -Compress)" >> $env:GITHUB_OUTPUT
+          "blog-environments=$(ConvertTo-Json -InputObject $blogEnvironments -Compress)" >> $env:GITHUB_OUTPUT
+          "documentation-environments=$(ConvertTo-Json -InputObject $documentationEnvironments -Compress)" >> $env:GITHUB_OUTPUT

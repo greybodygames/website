@@ -1,0 +1,113 @@
+name: Prepare Documentation
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected GitHub Environments and documentation commits
+        required: true
+        type: string
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to read the Andromeda repository
+        required: true
+
+permissions: {}
+
+jobs:
+  publish-images:
+    name: Publish ${{ matrix.environment }} image
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: ${{ matrix.environment }}
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: publish-${{ matrix.environment }}
+      queue: max
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.environments) }}
+    env:
+      IMAGE_TAG: build-${{ github.sha }}-${{ matrix.commit }}
+      DOCKER_BUILD_SUMMARY: 'false'
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+
+    steps:
+      - id: andromeda-token
+        name: Create Andromeda checkout token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: greybodygames
+          repositories: andromeda
+          permission-contents: read
+
+      - name: Checkout project documentation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: greybodygames/andromeda
+          ref: ${{ matrix.commit }}
+          path: project-docs
+          token: ${{ steps.andromeda-token.outputs.token }}
+          persist-credentials: false
+          sparse-checkout: |
+            /.nvmrc
+            /Andromeda.uproject
+            /package.json
+            /package-lock.json
+            /Programs/Tools/
+            /Source/Andromeda/
+            /Source/AndromedaEditor/
+            /docs/Doxyfile
+            /docs/package.json
+            /docs/content/docs/
+            /docs/public/
+          sparse-checkout-cone-mode: false
+
+      - name: Generate Andromeda documentation
+        uses: $/.github/actions/generate-andromeda-documentation
+
+      - name: Prepare documentation build context
+        shell: bash
+        working-directory: project-docs
+        run: |
+          mkdir -p "$RUNNER_TEMP/project-docs/content"
+          cp -R docs/content/docs "$RUNNER_TEMP/project-docs/content/"
+          cp -R docs/public "$RUNNER_TEMP/project-docs/"
+
+      - id: acr-token
+        name: Create short-lived ACR access token
+        uses: SayakMukhopadhyay/github-actions/azure-acr-token@v1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          login-server: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+
+      - name: Build and publish the site image
+        uses: SayakMukhopadhyay/github-actions/image-build-push@v1
+        with:
+          tag: ${{ env.IMAGE_TAG }}
+          version: ${{ env.IMAGE_TAG }}
+          registry: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+          image-repository: website
+          component: ${{ matrix.environment }}
+          username: ${{ steps.acr-token.outputs.username }}
+          password: ${{ steps.acr-token.outputs.access-token }}
+          build-contexts: |
+            project-docs=${{ runner.temp }}/project-docs
+          build-args: |
+            SITE_BUILD=docs-builder
+            SITE_TARGET=${{ matrix.environment }}
+            SITE_BASE_PATH=/docs
+            SITE_IMAGE_TITLE=${{ vars.SITE_TITLE }}
+            SITE_IMAGE_DESCRIPTION=${{ vars.SITE_DESCRIPTION }}
+            SITE_IMAGE_URL=${{ vars.SITE_URL }}
+            SITE_IMAGE_LICENSE=LicenseRef-Proprietary
+          push: 'true'

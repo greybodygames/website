@@ -1,0 +1,55 @@
+name: Deploy Static Site
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected GitHub Environments
+        required: true
+        type: string
+      image-tag:
+        description: Published static-site image tag
+        required: true
+        type: string
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to update the GitOps repository
+        required: true
+
+permissions: {}
+
+jobs:
+  deploy:
+    name: Update GitOps deployment for ${{ matrix.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ matrix.environment }}
+      url: ${{ vars.SITE_URL }}
+    permissions: {}
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments) }}
+    concurrency:
+      group: landscape-promotion
+      queue: max
+
+    steps:
+      - id: gitops-token
+        name: Create GitOps installation token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: SayakMukhopadhyay
+          repositories: k8s-landscape-charts
+          permission-contents: write
+
+      - name: Update Landscape image tag
+        uses: SayakMukhopadhyay/github-actions/static-site-update-deploy@v1
+        with:
+          token: ${{ steps.gitops-token.outputs.token }}
+          environment: ${{ vars.GITOPS_ENVIRONMENT_PREFIX }}/${{ vars.GITOPS_ENVIRONMENT_SUFFIX }}
+          chart-name: ${{ vars.GITOPS_CHART_NAME }}
+          image-version: ${{ inputs.image-tag }}

@@ -1,0 +1,17 @@
+**
+
+!package.json
+!package-lock.json
+!tsconfig.json
+!source.config.ts
+!source.andromeda-docs.config.ts
+!source.andromeda-docs.shared.ts
+!next.config.js
+!postcss.config.js
+!nginx.conf
+!app/
+!components/
+!lib/
+!content/blog/
+!public/
+!styles/

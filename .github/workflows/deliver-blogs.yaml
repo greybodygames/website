@@ -1,0 +1,76 @@
+name: Deliver Blogs
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected GitHub Environments
+        required: true
+        type: string
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to update the GitOps repository
+        required: true
+
+permissions: {}
+
+jobs:
+  build-blogs:
+    name: Build ${{ matrix.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments) }}
+    env:
+      SITE_TARGET: ${{ matrix.environment }}
+
+    steps:
+      - name: Checkout and install Node dependencies
+        uses: SayakMukhopadhyay/github-actions/checkout-dependencies@v1
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint source
+        run: npm run lint
+
+      - name: Check TypeScript
+        run: npm run types:check
+
+      - name: Build site
+        run: npm run build
+
+      - name: Validate generated site
+        uses: SayakMukhopadhyay/github-actions/validate-static-site@v1
+        with:
+          path: out
+
+  prepare-blogs:
+    name: Prepare Blogs
+    needs:
+      - build-blogs
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/prepare-blogs.yaml
+    with:
+      environments: ${{ inputs.environments }}
+
+  deploy-blogs:
+    name: Deploy Blogs
+    if: needs.prepare-blogs.outputs.image-tag != ''
+    needs:
+      - prepare-blogs
+    permissions: {}
+    uses: $/.github/workflows/deploy.yaml
+    with:
+      environments: ${{ inputs.environments }}
+      image-tag: ${{ needs.prepare-blogs.outputs.image-tag }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}

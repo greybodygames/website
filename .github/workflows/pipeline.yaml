@@ -1,0 +1,82 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Site environment to deliver
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - greybodygames-website
+          - greybodygames-blog
+          - andromeda-website
+          - andromeda-docs
+  repository_dispatch:
+    types:
+      - docs-source-push
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect-delivery-changes:
+    name: Detect Delivery Changes
+    permissions:
+      contents: read
+    uses: $/.github/workflows/detect-delivery-changes.yaml
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+
+  deliver-website:
+    name: Deliver Website
+    if: needs.detect-delivery-changes.outputs.website-environments != '[]'
+    needs:
+      - detect-delivery-changes
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/deliver-website.yaml
+    with:
+      environments: ${{ needs.detect-delivery-changes.outputs.website-environments }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+
+  deliver-blogs:
+    name: Deliver Blogs
+    if: needs.detect-delivery-changes.outputs.blog-environments != '[]'
+    needs:
+      - detect-delivery-changes
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/deliver-blogs.yaml
+    with:
+      environments: ${{ needs.detect-delivery-changes.outputs.blog-environments }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+
+  deliver-documentation:
+    name: Deliver Documentation
+    if: needs.detect-delivery-changes.outputs.documentation-environments != '[]'
+    needs:
+      - detect-delivery-changes
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/deliver-documentation.yaml
+    with:
+      environments: ${{ needs.detect-delivery-changes.outputs.documentation-environments }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}

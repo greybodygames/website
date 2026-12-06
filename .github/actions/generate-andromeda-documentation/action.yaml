@@ -1,0 +1,47 @@
+name: Generate Andromeda Documentation
+description: Generate the API, graph, and tools references in the Andromeda checkout
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      with:
+        node-version-file: project-docs/.nvmrc
+        package-manager-cache: false
+
+    - name: Set up .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.300
+
+    - name: Install Doxygen and Graphviz
+      shell: pwsh
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        sudo apt-get update
+        sudo apt-get install --yes doxygen graphviz
+
+    - name: Build generated documentation
+      shell: pwsh
+      working-directory: ${{ github.workspace }}/project-docs
+      run: |
+        $PSNativeCommandUseErrorActionPreference = $true
+        $repoRoot = (Get-Location).Path
+        $toolsDll = Join-Path $repoRoot 'Programs/Tools/bin/Release/net10.0/tools.dll'
+        $logPath = Join-Path $env:RUNNER_TEMP 'andromeda-docs-generation.log'
+        # This workflow's logs are public. The generator diagnostics can include private source.
+        try {
+          & {
+            npm ci --ignore-scripts --workspace '@greybodygames/andromeda-tools' --include-workspace-root=false
+            dotnet restore Programs/Tools/Tools.csproj
+            dotnet build Programs/Tools/Tools.csproj --configuration Release --no-restore
+            dotnet $toolsDll docs build doxygen --repo-root $repoRoot
+            dotnet $toolsDll docs build api-ref --repo-root $repoRoot
+            dotnet $toolsDll docs build api-graph --repo-root $repoRoot
+            dotnet $toolsDll docs build tools-reference --repo-root $repoRoot
+          } *> $logPath
+        } catch {
+          Write-Output '::error::Andromeda Docs reference generation failed.'
+          exit 1
+        }

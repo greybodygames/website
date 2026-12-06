@@ -1,0 +1,69 @@
+name: Prepare Blogs
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected GitHub Environments
+        required: true
+        type: string
+    outputs:
+      image-tag:
+        description: Published image tag shared by the selected blogs
+        value: ${{ jobs.publish-images.outputs.image-tag }}
+
+permissions: {}
+
+jobs:
+  publish-images:
+    name: Publish ${{ matrix.environment }} image
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: ${{ matrix.environment }}
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: publish-${{ matrix.environment }}
+      queue: max
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ fromJSON(inputs.environments) }}
+    env:
+      IMAGE_TAG: build-${{ github.sha }}
+    outputs:
+      image-tag: ${{ steps.image.outputs.image-reference != '' && env.IMAGE_TAG || '' }}
+    steps:
+      - id: acr-token
+        name: Create short-lived ACR access token
+        uses: SayakMukhopadhyay/github-actions/azure-acr-token@v1
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          login-server: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+
+      - id: image
+        name: Build and publish the site image
+        uses: SayakMukhopadhyay/github-actions/image-build-push@v1
+        with:
+          tag: ${{ env.IMAGE_TAG }}
+          version: ${{ env.IMAGE_TAG }}
+          registry: ${{ vars.AZURE_ACR_LOGIN_SERVER }}
+          image-repository: website
+          component: ${{ matrix.environment }}
+          username: ${{ steps.acr-token.outputs.username }}
+          password: ${{ steps.acr-token.outputs.access-token }}
+          build-args: |
+            SITE_TARGET=${{ matrix.environment }}
+            SITE_BASE_PATH=/blog
+            SITE_IMAGE_TITLE=${{ vars.SITE_TITLE }}
+            SITE_IMAGE_DESCRIPTION=${{ vars.SITE_DESCRIPTION }}
+            SITE_IMAGE_URL=${{ vars.SITE_URL }}
+          push: 'true'

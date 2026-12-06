@@ -1,0 +1,138 @@
+name: Deliver Documentation
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected GitHub Environments and documentation commits
+        required: true
+        type: string
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to read the Andromeda repository and update the GitOps repository
+        required: true
+
+permissions: {}
+
+jobs:
+  build-documentation:
+    name: Build ${{ matrix.environment }}
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.environments) }}
+    env:
+      SITE_TARGET: ${{ matrix.environment }}
+    defaults:
+      run:
+        working-directory: website
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: website
+          persist-credentials: false
+
+      - id: andromeda-token
+        name: Create Andromeda checkout token
+        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        with:
+          client-id: ${{ vars.GITOPS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+          owner: greybodygames
+          repositories: andromeda
+          permission-contents: read
+
+      - name: Checkout project documentation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: greybodygames/andromeda
+          ref: ${{ matrix.commit }}
+          path: project-docs
+          token: ${{ steps.andromeda-token.outputs.token }}
+          persist-credentials: false
+          sparse-checkout: |
+            /.nvmrc
+            /Andromeda.uproject
+            /package.json
+            /package-lock.json
+            /Programs/Tools/
+            /Source/Andromeda/
+            /Source/AndromedaEditor/
+            /docs/Doxyfile
+            /docs/package.json
+            /docs/content/docs/
+            /docs/public/
+          sparse-checkout-cone-mode: false
+
+      - name: Generate Andromeda documentation
+        uses: $/.github/actions/generate-andromeda-documentation
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: website/.nvmrc
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint source
+        run: npm run lint
+
+      - name: Configure documentation source
+        run: |
+          printf '%s\n' '{"andromeda-docs":"../project-docs/docs"}' > docs.local.json
+
+      - name: Check TypeScript
+        run: npm run types:check > "$RUNNER_TEMP/andromeda-docs-typecheck.log" 2>&1
+
+      - name: Build site
+        run: npm run build > "$RUNNER_TEMP/andromeda-docs-build.log" 2>&1
+
+      - name: Validate generated site
+        run: >-
+          test -s out/index.html &&
+          test -s out/404.html &&
+          test -s out/index.txt &&
+          test -s out/api/search
+
+  prepare-documentation:
+    name: Prepare Documentation
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
+    needs:
+      - build-documentation
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/prepare-documentation.yaml
+    with:
+      environments: ${{ inputs.environments }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
+
+  deploy-documentation:
+    name: Deploy Documentation
+    needs:
+      - prepare-documentation
+    permissions: {}
+    uses: $/.github/workflows/deploy.yaml
+    with:
+      environments: ${{ toJSON(fromJSON(inputs.environments).*.environment) }}
+      image-tag: build-${{ github.sha }}-${{ fromJSON(inputs.environments)[0].commit }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}

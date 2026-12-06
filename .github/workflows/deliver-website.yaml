@@ -1,0 +1,76 @@
+name: Deliver Website
+
+on:
+  workflow_call:
+    inputs:
+      environments:
+        description: JSON list of selected website environments and site targets
+        required: true
+        type: string
+    secrets:
+      GITOPS_APP_PRIVATE_KEY:
+        description: GitHub App private key used to update the GitOps repository
+        required: true
+
+permissions: {}
+
+jobs:
+  build-website:
+    name: Build ${{ matrix.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.environments) }}
+    env:
+      SITE_TARGET: ${{ matrix.target }}
+
+    steps:
+      - name: Checkout and install Node dependencies
+        uses: SayakMukhopadhyay/github-actions/checkout-dependencies@v1
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint source
+        run: npm run lint
+
+      - name: Check TypeScript
+        run: npm run types:check
+
+      - name: Build site
+        run: npm run build
+
+      - name: Validate generated site
+        uses: SayakMukhopadhyay/github-actions/validate-static-site@v1
+        with:
+          path: out
+
+  prepare-website:
+    name: Prepare Website
+    needs:
+      - build-website
+    permissions:
+      contents: read
+      id-token: write
+    uses: $/.github/workflows/prepare-website.yaml
+    with:
+      environments: ${{ inputs.environments }}
+
+  deploy-website:
+    name: Deploy Website
+    if: needs.prepare-website.outputs.image-tag != ''
+    needs:
+      - prepare-website
+    permissions: {}
+    uses: $/.github/workflows/deploy.yaml
+    with:
+      environments: ${{ toJSON(fromJSON(inputs.environments).*.environment) }}
+      image-tag: ${{ needs.prepare-website.outputs.image-tag }}
+    secrets:
+      GITOPS_APP_PRIVATE_KEY: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
