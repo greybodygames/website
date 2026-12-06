@@ -1,13 +1,13 @@
 # GreyBody Games website
 
-One Next.js and Fumadocs app serves four targets. Each target has its own dev preview and static export.
+One Next.js and Fumadocs app serves four targets. Each target can run its own dev preview. Static builds export the selected target to `out/`.
 
-| Target               | Path    | Export directory         | Static preview command        |
-| -------------------- | ------- | ------------------------ | ----------------------------- |
-| `greybodygames`      | `/`     | `out/greybodygames`      | `npm run start:greybodygames` |
-| `greybodygames-blog` | `/blog` | `out/greybodygames-blog` | `npm run start:blog`          |
-| `andromeda`          | `/`     | `out/andromeda`          | `npm run start:andromeda`     |
-| `andromeda-docs`     | `/docs` | `out/andromeda-docs`     | `npm run start:docs`          |
+| Target               | Path    |
+| -------------------- | ------- |
+| `greybodygames`      | `/`     |
+| `greybodygames-blog` | `/blog` |
+| `andromeda`          | `/`     |
+| `andromeda-docs`     | `/docs` |
 
 ## Develop
 
@@ -33,7 +33,7 @@ Links between surfaces use their published destinations in dev. The Andromeda ex
 
 ## Export
 
-Set `SITE_TARGET` before running `npm run types:check` or `npm run build`. Run type checks and static builds one target at a time.
+Set `SITE_TARGET` before running `npm run types:check` or `npm run build`. Run type checks and static builds one target at a time. Each build replaces `out/`.
 
 For `andromeda-docs`, both commands use `docs.local.json` if it exists and use the tracked `docs.prod.json` otherwise. They copy the source pages and assets into `.source/build-andromeda-docs/`.
 
@@ -41,16 +41,12 @@ For `andromeda-docs`, both commands use `docs.local.json` if it exists and use t
 $env:SITE_TARGET = 'andromeda-docs'
 npm run types:check
 npm run build
-npm run start:docs
 ```
 
 ```sh
 SITE_TARGET=andromeda-docs npm run build
-npm run start:docs
 ```
 
-Use the URL printed by `serve` with the path from the table. To restrict the static docs preview to this machine, run `npm run start:docs -- --listen tcp://127.0.0.1:3000`.
-
-Static builds use the same route files as development. The blog and docs export under `blog/` and `docs/` inside their respective output directories. `serve.json` handles the `/blog.txt` and `/docs.txt` navigation payloads for local previews.
+`npm start` serves `out/` directly.
 
 The docs export includes the checkout’s `docs/public/` assets and any API documentation produced by the Andromeda docs tooling. It is a separate deployment artifact. In production, Traefik and OAuth2 Proxy protect `/docs`, its descendants, and `/docs.txt`.

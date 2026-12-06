@@ -12,10 +12,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "start:greybodygames": "serve out/greybodygames",
-    "start:blog": "serve out/greybodygames-blog --config ../../serve.json",
-    "start:andromeda": "serve out/andromeda",
-    "start:docs": "serve out/andromeda-docs --config ../../serve.json",
+    "start": "serve out",
     "types:check": "next typegen && tsc6 --noEmit",
     "lint": "eslint",
     "lint:fix": "eslint . --cache --fix",

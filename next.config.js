@@ -20,7 +20,6 @@ import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js';
 import { andromedaDocsDirectory, getSiteProfile, siteId } from './lib/profiles.ts';
 
 const websiteRoot = fileURLToPath(new URL('./', import.meta.url));
-const blogTarget = 'greybodygames-blog';
 const docsTarget = 'andromeda-docs';
 const copyMarker = '.greybody-docs-copy';
 let devDocsCopied = false;
@@ -212,9 +211,7 @@ export default function config(phase) {
   return withMDX({
     ...common,
     output: 'export',
-    ...(docs || target === blogTarget ? { adapterPath: fileURLToPath(import.meta.url) } : {}),
-    // Keep the mount in the export's filesystem so plain serve can host it.
-    distDir: `out/${target}${basePath}`,
+    ...(docs ? { adapterPath: fileURLToPath(import.meta.url) } : {}),
     experimental: { ...common.experimental, turbopackFileSystemCacheForBuild: false },
   });
 }
@@ -222,21 +219,6 @@ export default function config(phase) {
 // Next loads this module through adapterPath to run the hook after export.
 /** @type {import('next').NextAdapter['onBuildComplete']} */
 config.onBuildComplete = async ({ outputs }) => {
-  const target = siteId();
-  const notFound = outputs.staticFiles.find(({ id }) => {
-    return id.replace(/^[\\/]/, '') === '404.html';
-  });
-  if (!notFound) {
-    throw new Error(`Could not locate the ${getSiteProfile(target).name} 404 export.`);
-  }
-
-  // serve looks for 404.html at the serving root, one level above the mounted export.
-  await copyFile(notFound.filePath, resolve(dirname(notFound.filePath), '..', '404.html'));
-
-  if (target !== docsTarget) {
-    return;
-  }
-
   const andromedaPublicDir = resolve(websiteRoot, andromedaDocsDirectory('build'), 'public');
   if (!existsSync(andromedaPublicDir)) {
     return;

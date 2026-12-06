@@ -1,8 +1,0 @@
-{
-  "directoryListing": false,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/blog.txt", "destination": "/blog/index.txt" },
-    { "source": "/docs.txt", "destination": "/docs/index.txt" }
-  ]
-}
