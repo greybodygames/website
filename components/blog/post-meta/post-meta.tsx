@@ -17,12 +17,8 @@ export function BrowseTags({ tags }: { tags: readonly string[] }) {
       {tags.map((tag) => {
         return (
           <li className="flex min-w-0 gap-1.5 wrap-anywhere" key={tag}>
-            <Link
-              href={blogTagHref(tag)}
-              className={`${motionStyles.obliqueLabel} relative z-1 min-w-0 uppercase`}
-              data-blog-tag
-            >
-              {formatBlogTag(tag)}
+            <Link href={blogTagHref(tag)} className="relative z-1 min-w-0 uppercase" data-blog-tag>
+              <span className={motionStyles.obliqueLabel}>{formatBlogTag(tag)}</span>
             </Link>
           </li>
         );

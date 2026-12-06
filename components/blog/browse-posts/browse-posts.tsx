@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { BlogCover } from '@/components/blog/blog-cover/blog-cover';
 import { PostMeta } from '@/components/blog/post-meta/post-meta';
+import { ObliqueText } from '@/components/oblique-text';
 import type { BlogPost } from '@/lib/blog';
-import motionStyles from '@/styles/link-motion.module.css';
 import styles from './browse-posts.module.css';
 
 export type BlogListPost = Pick<BlogPost['data'], 'title' | 'description' | 'date' | 'tags' | 'cover'> & {
@@ -40,11 +40,8 @@ export function BrowsePostList({
               <div className={`${styles.copy} min-w-0 flex-1 wrap-anywhere`}>
                 <div>
                   <PostMeta date={date} tags={tags} className="mb-1.5" />
-                  <Link
-                    href={url}
-                    className={`${styles.title} ${motionStyles.obliqueLabel} block font-bold uppercase no-underline`}
-                  >
-                    {title}
+                  <Link href={url} className={`${styles.title} block font-bold uppercase no-underline`}>
+                    <ObliqueText>{title}</ObliqueText>
                   </Link>
                 </div>
                 {description && <p className={`${styles.description} mt-1 text-fd-muted-foreground`}>{description}</p>}

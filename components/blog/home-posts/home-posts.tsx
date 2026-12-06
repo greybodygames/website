@@ -5,6 +5,7 @@ import layoutStyles from '@/components/blog/blog-layout/blog-layout.module.css';
 import type { BlogListPost } from '@/components/blog/browse-posts/browse-posts';
 import { PostMeta } from '@/components/blog/post-meta/post-meta';
 import { HomeHero } from '@/components/home-hero/home-hero';
+import { ObliqueText } from '@/components/oblique-text';
 import { blogBasePath } from '@/lib/blog.shared';
 import motionStyles from '@/styles/link-motion.module.css';
 import typographyStyles from '@/styles/typography.module.css';
@@ -21,8 +22,8 @@ export function FeaturedPost({ post }: { post: BlogListPost }) {
         </p>
         <PostMeta date={date} tags={tags} className={styles.meta} />
         <h2 id="blog-featured-title" className={`${styles.title} font-bold wrap-anywhere text-balance uppercase`}>
-          <Link href={url} className={motionStyles.obliqueLabel}>
-            {title}
+          <Link href={url}>
+            <ObliqueText>{title}</ObliqueText>
           </Link>
         </h2>
         {description && (

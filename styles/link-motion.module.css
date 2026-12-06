@@ -15,14 +15,15 @@
 }
 
 .obliqueLabel {
-  font-style: oblique;
+  display: inline-block;
+  transform: skewX(-14deg);
+  transform-origin: left center;
 
-  &:is(:hover, :focus-visible),
   :where(a:is(:hover, :focus-visible)) & {
-    font-style: normal;
+    transform: skewX(0deg);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    transition: font-style var(--site-link-motion-duration) ease;
+    transition: transform var(--site-link-motion-duration) ease;
   }
 }
