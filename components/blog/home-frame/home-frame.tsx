@@ -24,7 +24,8 @@ export function BlogHomeFrame({
       return;
     }
 
-    const motion = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)');
+    const desktopWidth = getComputedStyle(document.documentElement).getPropertyValue('--site-desktop-width').trim();
+    const motion = window.matchMedia(`(min-width: ${desktopWidth}) and (prefers-reduced-motion: no-preference)`);
     const nav = document.getElementById('nd-nav');
     let frame = 0;
 
@@ -94,12 +95,12 @@ export function BlogHomeFrame({
   }, [hasFeatured]);
 
   return (
-    <div ref={pageRef} className={styles.page}>
-      <div ref={openingRef} className={styles.opening}>
+    <div ref={pageRef} className={`${styles.page} relative isolate`}>
+      <div ref={openingRef} className={`${styles.opening} relative`}>
         {opening}
       </div>
-      <div ref={feedRef} className={styles.feed}>
-        <div className={styles.feedContent}>{children}</div>
+      <div ref={feedRef} className="relative z-1">
+        <div className={`${styles.feedContent} mx-auto border-t border-fd-border pt-5`}>{children}</div>
       </div>
     </div>
   );

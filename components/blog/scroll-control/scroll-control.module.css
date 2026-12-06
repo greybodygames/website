@@ -1,42 +1,43 @@
+@reference '#styles/global.css';
+
 .control {
   --blog-scroll-control-inset: 1.5625rem;
   --blog-scroll-control-size: 3.0625rem;
   --blog-scroll-control-icon-slot: 2.25rem;
-  position: fixed;
-  z-index: 35;
-  inset-inline-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-right, 0px));
-  inset-block-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-bottom, 0px));
-  display: grid;
-  inline-size: var(--blog-scroll-control-size);
-  block-size: var(--blog-scroll-control-size);
-  grid-template: var(--blog-scroll-control-icon-slot) / var(--blog-scroll-control-icon-slot);
-  place-content: center;
-  place-items: center;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  cursor: pointer;
+  --blog-scroll-control-stack-level: 35;
+  --blog-scroll-turn-duration: 250ms;
 
   & > svg {
-    --site-arrow-reference: var(--blog-scroll-control-icon-slot);
   }
+  --blog-scroll-arrow-size: max(
+    var(--site-arrow-min-size),
+    calc(var(--site-arrow-ratio) * var(--blog-scroll-control-icon-slot))
+  );
 
-  &[data-mode='up'] > svg {
-    transform: rotate(180deg);
-  }
-
-  @media (width < 40rem) {
+  @variant max-sm {
     --blog-scroll-control-inset: 1.0625rem;
     --blog-scroll-control-size: 2.875rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    & > svg {
-      transition: transform 250ms ease-in-out;
-    }
+  z-index: var(--blog-scroll-control-stack-level);
+  inset-inline-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-right, 0px));
+  inset-block-end: max(var(--blog-scroll-control-inset), env(safe-area-inset-bottom, 0px));
+  inline-size: var(--blog-scroll-control-size);
+  block-size: var(--blog-scroll-control-size);
+  grid-template: var(--blog-scroll-control-icon-slot) / var(--blog-scroll-control-icon-slot);
+
+  & > svg {
+    inline-size: var(--blog-scroll-arrow-size);
+    block-size: var(--blog-scroll-arrow-size);
   }
 
-  @media print {
-    display: none;
+  &[data-mode='up'] > svg {
+    transform: rotate(var(--site-half-turn));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > svg {
+      transition: transform var(--blog-scroll-turn-duration) ease-in-out;
+    }
   }
 }

@@ -45,6 +45,7 @@ function MonthFilters({
   return (
     <div className={styles.months}>
       <button
+        className="uppercase"
         type="button"
         aria-controls={resultId}
         aria-pressed={selected === null}
@@ -104,39 +105,48 @@ export function PostArchive({ posts }: { posts: BlogListPost[] }) {
   }
 
   return (
-    <section id="posts" className={styles.archive} aria-labelledby="blog-posts-title">
-      <div className={styles.title} data-blog-archive-title>
-        <h2 id="blog-posts-title" className={layoutStyles.browseTitle}>
+    <section id="posts" className={`${styles.archive} relative`} aria-labelledby="blog-posts-title">
+      <div
+        className={`${styles.title} flex flex-wrap items-baseline gap-x-3.5 gap-y-1 max-md:content-center`}
+        data-blog-archive-title
+      >
+        <h2 id="blog-posts-title" className={`${layoutStyles.browseTitle} font-bold wrap-anywhere uppercase`}>
           All posts
         </h2>
-        <p className={layoutStyles.browseCount} role="status">
+        <p className={`${layoutStyles.browseCount} text-fd-muted-foreground`} role="status">
           {selectedMonth && `${monthLabel(selectedMonth)} · `}
           <span className="uppercase">{postCountLabel(visiblePosts.length)}</span>
         </p>
       </div>
       {years.length > 0 && (
-        <details className={styles.mobile} ref={mobileFilters}>
-          <summary ref={mobileTrigger}>
+        <details className={`${styles.mobile} md:hidden`} ref={mobileFilters}>
+          <summary className="absolute top-0 right-0" ref={mobileTrigger}>
             Archive
             <ChevronDown aria-hidden="true" />
           </summary>
           <MonthFilters selected={selectedMonth} onSelect={selectMobileMonth} years={years} resultId={resultId} />
         </details>
       )}
-      <div className={years.length > 0 ? styles.withFilter : undefined}>
+      <div className={years.length > 0 ? `${styles.withFilter} md:grid md:items-start md:gap-x-8` : undefined}>
         {years.length > 0 && (
-          <aside className={styles.sidebar} aria-labelledby="blog-archive-title">
-            <h3 id="blog-archive-title" className={styles.label}>
+          <aside
+            className="col-start-2 row-start-1 hidden border-l border-fd-border pl-5 md:block"
+            aria-labelledby="blog-archive-title"
+          >
+            <h3
+              id="blog-archive-title"
+              className={`${styles.label} mb-2.5 font-bold text-fd-muted-foreground uppercase`}
+            >
               Archive
             </h3>
             <MonthFilters selected={selectedMonth} onSelect={setSelectedMonth} years={years} resultId={resultId} />
           </aside>
         )}
-        <div id={resultId} className={styles.results}>
+        <div id={resultId} className="col-start-1 row-start-1 @container/blog-archive-results min-w-0">
           {visiblePosts.length > 0 ? (
             <BrowsePostList posts={visiblePosts} appearance="archive" />
           ) : (
-            <p className={layoutStyles.browseEmpty}>
+            <p className={`${layoutStyles.browseEmpty} text-fd-muted-foreground`}>
               {selectedMonth ? 'No posts were published this month.' : 'Posts will appear here as they are published.'}
             </p>
           )}

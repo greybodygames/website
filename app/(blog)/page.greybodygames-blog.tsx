@@ -34,7 +34,7 @@ export default function BlogPage() {
   const opening = featured ? (
     <FeaturedPost post={toBlogListPost(featured)} />
   ) : (
-    <div className={styles.masthead}>
+    <div className={`${styles.masthead} mx-auto pb-8`}>
       <ProjectSiteLinks basePath={blogBasePath} />
     </div>
   );

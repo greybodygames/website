@@ -14,23 +14,32 @@ export function FeaturedPost({ post }: { post: BlogListPost }) {
   const { url, title, description, date, tags, cover } = post;
 
   return (
-    <section aria-labelledby="blog-featured-title">
+    <section aria-labelledby="blog-featured-title" className={styles.featured}>
       <HomeHero basePath={blogBasePath} className={styles.lead}>
-        <p className={`${typographyStyles.eyebrow} ${styles.label}`}>Featured post</p>
+        <p className={`${typographyStyles.eyebrow} text-fd-muted-foreground`} data-featured-label>
+          Featured post
+        </p>
         <PostMeta date={date} tags={tags} className={styles.meta} />
-        <h2 id="blog-featured-title" className={styles.title}>
+        <h2 id="blog-featured-title" className={`${styles.title} font-bold wrap-anywhere text-balance uppercase`}>
           <Link href={url} className={motionStyles.obliqueLabel}>
             {title}
           </Link>
         </h2>
-        {description && <p className={`${typographyStyles.intro} ${styles.description}`}>{description}</p>}
-        <a href="#posts" className={`${layoutStyles.browseAction} ${layoutStyles.browseActionMuted} ${styles.browse}`}>
+        {description && (
+          <p className={`${typographyStyles.intro} ${styles.description} text-xl/normal wrap-anywhere`}>
+            {description}
+          </p>
+        )}
+        <a
+          href="#posts"
+          className={`${layoutStyles.browseAction} ${styles.browse} w-fit min-h-11 items-center gap-2 font-normal text-fd-muted-foreground`}
+        >
           All posts <ArrowDown className={motionStyles.arrow} aria-hidden="true" />
         </a>
       </HomeHero>
       {cover && (
-        <div className={styles.coverFrame}>
-          <BlogCover cover={cover} className={styles.cover} />
+        <div className={`${styles.coverFrame} mx-auto`}>
+          <BlogCover cover={cover} className={`${styles.cover} mb-6`} />
         </div>
       )}
     </section>

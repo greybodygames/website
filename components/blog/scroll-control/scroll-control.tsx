@@ -64,7 +64,7 @@ export function BlogScrollControl({ target, label }: { target: string; label: st
 
   return (
     <FramedButton
-      className={styles.control}
+      className={`${styles.control} fixed grid cursor-pointer place-content-center place-items-center rounded-none bg-transparent p-0 print:hidden`}
       data-mode={mode}
       type="button"
       hidden={mode === 'hidden'}

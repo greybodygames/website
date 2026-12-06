@@ -9,11 +9,19 @@ export function BrowseTags({ tags }: { tags: readonly string[] }) {
   }
 
   return (
-    <ul className={styles.tags} aria-label="Tags" data-blog-tags>
+    <ul
+      className={`${styles.tags} flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-1`}
+      aria-label="Tags"
+      data-blog-tags
+    >
       {tags.map((tag) => {
         return (
-          <li key={tag}>
-            <Link href={blogTagHref(tag)} className={`${styles.tag} ${motionStyles.obliqueLabel}`} data-blog-tag>
+          <li className="flex min-w-0 gap-1.5 wrap-anywhere" key={tag}>
+            <Link
+              href={blogTagHref(tag)}
+              className={`${motionStyles.obliqueLabel} relative z-1 min-w-0 uppercase`}
+              data-blog-tag
+            >
               {formatBlogTag(tag)}
             </Link>
           </li>
@@ -25,7 +33,7 @@ export function BrowseTags({ tags }: { tags: readonly string[] }) {
 
 export function PostDate({ date }: { date?: string }) {
   return date ? (
-    <time dateTime={date} className={styles.date} data-blog-post-date>
+    <time dateTime={date} className="uppercase" data-blog-post-date>
       {formatBlogDate(date)}
     </time>
   ) : null;
@@ -37,7 +45,10 @@ export function PostMeta({ date, tags, className }: { date?: string; tags: reado
   }
 
   return (
-    <div className={className ? `${styles.meta} ${className}` : styles.meta} data-blog-post-meta>
+    <div
+      className={`${styles.meta} flex flex-wrap items-baseline text-fd-muted-foreground ${className ?? ''}`}
+      data-blog-post-meta
+    >
       <PostDate date={date} />
       <BrowseTags tags={tags} />
     </div>

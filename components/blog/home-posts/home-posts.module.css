@@ -1,16 +1,48 @@
-.lead {
-  @media (width >= 64rem) {
-    min-height: max(calc(var(--home-orbit-size) + 1.875rem), 70svh);
+@reference '#styles/global.css';
+
+.featured {
+  --blog-featured-meta-gap: 1.375rem;
+  --blog-featured-measure: 46.375rem;
+  --blog-featured-title-size: clamp(3.75rem, 7vw, 5.625rem);
+  --blog-featured-title-tracking: -0.03em;
+  --blog-featured-title-leading: 0.99;
+  --blog-featured-description-measure: 51ch;
+  --blog-featured-cover-width: min(42rem, 56%);
+  --blog-featured-browse-arrow-offset: 3px;
+
+  @variant lg {
+    --blog-featured-orbit-clearance: 1.875rem;
+    --blog-featured-min-viewport-height: 70svh;
+    --blog-featured-title-size: clamp(3.5rem, 10cqw, 10rem);
   }
 
-  :global(.dark) & :is(.label, .meta, .description) {
+  @variant max-md {
+    --blog-featured-title-size: clamp(--spacing(10), 13.5vw, 3.3125rem);
+    --blog-featured-title-tracking: -0.032em;
+    --blog-featured-compact-measure: 12em;
+    --blog-featured-compact-title-margin: 0.4375rem 0.6875rem;
+    --blog-featured-compact-description-size: 1.0625rem;
+    --blog-featured-compact-description-leading: 1.43;
+    --blog-featured-compact-browse-gap: 0.3125rem;
+  }
+}
+
+.lead {
+  @variant lg {
+    min-height: max(
+      calc(var(--home-orbit-size) + var(--blog-featured-orbit-clearance)),
+      var(--blog-featured-min-viewport-height)
+    );
+  }
+
+  :global(.dark) & :is([data-featured-label], .meta, .description) {
     color: var(--greybodygames-dark-secondary-foreground);
   }
 
   & .browse {
     display: none;
 
-    @media (width < 64rem) {
+    @variant max-lg {
       display: inline-flex;
     }
 
@@ -21,80 +53,65 @@
 }
 
 .meta {
-  margin-top: 1.375rem;
+  margin-top: var(--blog-featured-meta-gap);
 
-  @media (max-width: 48rem) {
-    margin-top: 0.625rem;
+  @variant max-md {
+    margin-top: --spacing(2.5);
   }
-}
-
-.label {
-  color: var(--color-fd-muted-foreground);
 }
 
 .title {
-  max-width: 46.375rem;
-  margin-block: 0.625rem 1rem;
-  font-size: clamp(3.75rem, 7vw, 5.625rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.99;
-  overflow-wrap: anywhere;
-  text-transform: uppercase;
-  text-wrap: balance;
+  margin-block: --spacing(2.5) --spacing(4);
+  font-size: var(--blog-featured-title-size);
+  letter-spacing: var(--blog-featured-title-tracking);
+  line-height: var(--blog-featured-title-leading);
 
-  @media (width >= 64rem) {
-    max-width: none;
-    font-size: clamp(3.5rem, 10cqw, 10rem);
+  @variant max-lg {
+    max-width: var(--blog-featured-measure);
   }
 
-  @media (max-width: 48rem) {
-    max-width: 12em;
-    margin-block: 0.4375rem 0.6875rem;
-    font-size: clamp(2.5rem, 13.5vw, 3.3125rem);
-    letter-spacing: -0.032em;
+  @variant max-md {
+    max-width: var(--blog-featured-compact-measure);
+    margin-block: var(--blog-featured-compact-title-margin);
   }
 }
 
 .description {
-  max-width: calc(51ch + 1.15rem + 1px);
-  font-size: 1.25rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  max-width: calc(
+    var(--blog-featured-description-measure) + var(--site-intro-inline-padding) + var(--site-border-width)
+  );
 
   & + .browse {
-    margin-top: 0.75rem;
+    margin-top: --spacing(3);
 
-    @media (max-width: 48rem) {
-      margin-top: 0.3125rem;
+    @variant max-md {
+      margin-top: var(--blog-featured-compact-browse-gap);
     }
   }
 
-  @media (max-width: 48rem) {
-    font-size: 1.0625rem;
-    line-height: 1.43;
+  @variant max-md {
+    font-size: var(--blog-featured-compact-description-size);
+    line-height: var(--blog-featured-compact-description-leading);
   }
 }
 
 .browse {
   @media (prefers-reduced-motion: no-preference) {
     &:hover svg {
-      transform: translateY(3px);
+      transform: translateY(var(--blog-featured-browse-arrow-offset));
     }
   }
 }
 
 .coverFrame {
-  width: calc(100% - 2 * var(--home-gutter));
-  margin-inline: auto;
+  width: calc(var(--site-full-size) - 2 * var(--home-gutter));
 }
 
 .cover {
-  max-width: min(42rem, 56%);
-  margin-bottom: 1.5rem;
-  aspect-ratio: 16 / 9;
+  max-width: var(--blog-featured-cover-width);
+  aspect-ratio: var(--blog-cover-aspect);
 
-  @media (width < 64rem) {
-    max-width: 46.375rem;
+  @variant max-lg {
+    max-width: var(--blog-featured-measure);
   }
 }

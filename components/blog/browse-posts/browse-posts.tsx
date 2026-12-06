@@ -27,20 +27,27 @@ export function BrowsePostList({
   appearance?: 'archive';
 }) {
   return (
-    <ol className={appearance === 'archive' ? `${styles.list} ${styles.archive}` : styles.list}>
+    <ol className={`${styles.list} border-t border-fd-border ${appearance === 'archive' ? styles.archive : ''}`}>
       {posts.map(({ url, title, description, date, tags, cover }) => {
         return (
-          <li className={styles.row} key={url} data-blog-post-row>
-            <div className={styles.content}>
-              {showCovers && cover && <BlogCover cover={cover} className={styles.cover} />}
-              <div className={styles.copy}>
+          <li
+            className={`${styles.row} relative grid items-center border-b border-fd-border hover:bg-fd-card`}
+            key={url}
+            data-blog-post-row
+          >
+            <div className="flex min-w-0 items-start gap-3.5">
+              {showCovers && cover && <BlogCover cover={cover} className={`${styles.cover} flex-none`} />}
+              <div className={`${styles.copy} min-w-0 flex-1 wrap-anywhere`}>
                 <div>
-                  <PostMeta date={date} tags={tags} className={styles.meta} />
-                  <Link href={url} className={`${styles.title} ${motionStyles.obliqueLabel}`}>
+                  <PostMeta date={date} tags={tags} className="mb-1.5" />
+                  <Link
+                    href={url}
+                    className={`${styles.title} ${motionStyles.obliqueLabel} block font-bold uppercase no-underline`}
+                  >
                     {title}
                   </Link>
                 </div>
-                {description && <p className={styles.description}>{description}</p>}
+                {description && <p className={`${styles.description} mt-1 text-fd-muted-foreground`}>{description}</p>}
               </div>
             </div>
           </li>

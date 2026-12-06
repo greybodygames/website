@@ -1,5 +1,6 @@
 .masthead {
-  width: calc(100% - 2 * var(--home-gutter));
-  margin-inline: auto;
-  padding-block: clamp(2rem, 2.5vw, 4rem) 2rem;
+  --blog-masthead-padding: clamp(2rem, 2.5vw, 4rem);
+
+  width: calc(var(--site-full-size) - 2 * var(--home-gutter));
+  padding-block-start: var(--blog-masthead-padding);
 }

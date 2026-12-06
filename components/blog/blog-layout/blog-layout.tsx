@@ -9,7 +9,11 @@ import '@/styles/fumadocs-overrides.css';
 export function BlogLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <FramedLink native href="#blog-content" className={styles.skipLink}>
+      <FramedLink
+        native
+        href="#blog-content"
+        className={`${styles.skipLink} fixed rounded-sm bg-fd-popover px-3 py-2 text-fd-foreground`}
+      >
         Skip to content
       </FramedLink>
       <BlogPageFrame
@@ -18,7 +22,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
         footer={<SiteFooter className={styles.footer} />}
         links={[{ text: 'Tags', url: '/tags', active: 'nested-url' }]}
       >
-        <div id="blog-content" tabIndex={-1} className={styles.content}>
+        <div id="blog-content" tabIndex={-1} className={`${styles.content} min-w-0 flex-1`}>
           {children}
         </div>
       </BlogPageFrame>

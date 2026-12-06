@@ -1,16 +1,15 @@
+@reference '#styles/global.css';
+
 .layout {
+  --blog-home-layout-width: 1240px;
+  --blog-navbar-search-width: 216px;
+  --blog-navbar-underline-offset: 0.35em;
+
   &:global(#nd-home-layout) {
-    --fd-layout-width: 1240px;
+    --fd-layout-width: var(--blog-home-layout-width);
   }
 
   :global(.dark) & {
-    & .content :where(a, button, summary):is(:hover, :focus-visible),
-    &
-      :global(#nd-nav)
-      button[aria-expanded]:not([data-search], [data-search-full], [data-theme-toggle], [data-theme-toggle] *) {
-      --color-fd-accent-foreground: var(--color-fd-foreground);
-    }
-
     & :global(#nd-nav) a[href$='/tags']:is(:hover, :focus-visible) {
       color: var(--color-fd-foreground);
     }
@@ -19,15 +18,15 @@
   /* Match the HomeLayout header's list inset to the body columns. */
   & :global(#nd-nav) {
     & > nav > div:first-child {
-      padding-inline: var(--site-navbar-inline-padding, 20px);
+      padding-inline: var(--site-navbar-inline-padding);
 
       & > a:first-child {
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
       }
 
       & > ul {
         margin-inline-start: auto;
-        padding-inline: 0 1rem;
+        padding-inline: 0 --spacing(4);
       }
 
       & > div:has(> [data-theme-toggle]) {
@@ -36,7 +35,7 @@
     }
 
     & [data-search-full] {
-      width: 216px;
+      width: var(--blog-navbar-search-width);
     }
 
     & [data-theme-toggle] {
@@ -46,13 +45,13 @@
     & a[data-active='true'] {
       color: var(--color-fd-foreground);
       text-decoration: underline;
-      text-underline-offset: 0.35em;
+      text-underline-offset: var(--blog-navbar-underline-offset);
     }
   }
 
   & :where(a, button, summary):focus-visible:not(:where([data-framed-control])) {
-    outline: 2px solid var(--color-fd-ring);
-    outline-offset: 3px;
+    outline: var(--site-focus-ring-width) solid var(--color-fd-ring);
+    outline-offset: var(--site-focus-ring-offset);
   }
 
   &:has(:global([data-blog-post])) {
@@ -88,25 +87,19 @@
 }
 
 .container {
-  width: min(var(--blog-container-max-width, 1200px), calc(100% - 40px));
-  margin-inline: auto;
+  width: min(var(--site-readable-max-width), var(--site-readable-width));
 }
 
 .content {
-  flex: 1;
-  min-width: 0;
-  scroll-margin-top: 3.5rem;
+  scroll-margin-top: var(--blog-nav-height);
 }
 
 .skipLink {
-  position: fixed;
-  z-index: 50;
-  inset: 0.5rem auto auto 20px;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.25rem;
-  background: var(--color-fd-popover);
-  color: var(--color-fd-foreground);
-  translate: 0 calc(-100% - 1rem);
+  --blog-skip-link-stack-level: 50;
+
+  z-index: var(--blog-skip-link-stack-level);
+  inset: --spacing(2) auto auto var(--site-readable-gutter);
+  translate: 0 calc(-1 * (var(--site-full-size) + --spacing(4)));
 
   &:focus {
     translate: none;
@@ -114,11 +107,9 @@
 }
 
 .footer {
-  margin-top: clamp(2rem, 4vw, 3.625rem);
+  --blog-footer-gap: clamp(2rem, 4vw, 3.625rem);
 
-  :global(.dark) .layout:has(:global([data-blog-post])) + & {
-    --site-footer-index-color: var(--greybodygames-dark-muted-foreground);
-  }
+  margin-top: var(--blog-footer-gap);
 
   :global([data-site-home]) > & {
     margin-top: 0;
@@ -126,52 +117,44 @@
 }
 
 .browseAction {
-  display: inline-flex;
-  width: fit-content;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-fd-foreground);
-  font-size: 1.0625rem;
-  font-weight: 700;
+  --blog-browse-action-text-size: 1.0625rem;
+  --blog-browse-action-underline-offset: 0.24em;
+
+  font-size: var(--blog-browse-action-text-size);
 
   &:hover {
     color: var(--color-fd-foreground);
     text-decoration: underline;
-    text-underline-offset: 0.24em;
+    text-underline-offset: var(--blog-browse-action-underline-offset);
   }
 
   & svg {
-    stroke-width: 1.6;
-    transition: transform 160ms ease;
+    stroke-width: var(--site-icon-stroke-width);
+    transition: transform var(--site-link-transition-duration) ease;
   }
 
-  @media (max-width: 48rem) {
-    font-size: 1rem;
+  @variant max-md {
+    font-size: var(--text-base);
   }
-}
-
-.browseActionMuted {
-  color: var(--color-fd-muted-foreground);
-  font-weight: 400;
 }
 
 .browseTitle {
-  font-size: 2.625rem;
-  font-weight: 700;
-  letter-spacing: -0.034em;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
+  --blog-browse-title-size: 2.625rem;
+  --blog-browse-title-tracking: -0.034em;
+  --blog-browse-title-leading: 1.1;
+
+  font-size: var(--blog-browse-title-size);
+  letter-spacing: var(--blog-browse-title-tracking);
+  line-height: var(--blog-browse-title-leading);
 }
 
 .browseCount,
 .browseEmpty {
-  color: var(--color-fd-muted-foreground);
-  font-size: 1rem;
+  font-size: var(--text-base);
 }
 
 .browseCount {
-  @media (max-width: 48rem) {
-    font-size: 0.875rem;
+  @variant max-md {
+    font-size: var(--text-sm);
   }
 }
