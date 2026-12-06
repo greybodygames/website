@@ -1,96 +1,36 @@
+@reference '#styles/global.css';
+
 .page {
-  display: flex;
-  width: min(1200px, calc(100% - 40px));
-  flex: 1;
-  align-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
-  margin-inline: auto;
-  padding-block: clamp(1.5rem, 5vh, 4rem);
+  --not-found-page-gap: clamp(--spacing(8), 7vw, 7rem);
+  --not-found-page-block-padding: clamp(--spacing(6), 5vh, --spacing(16));
+  --not-found-hover-underline-offset: 0.2em;
+  --not-found-title-size: clamp(--spacing(10), 5.25vw, 5rem);
+  --not-found-title-line-height: 1.05;
+  --not-found-title-tracking: -0.03em;
+
+  width: min(var(--site-readable-max-width), var(--site-readable-width));
 
   & :is(a, button):hover {
     text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-underline-offset: var(--not-found-hover-underline-offset);
   }
 
-  @media (max-width: 48rem) {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: 1.25rem;
-    padding-block: 0.875rem;
-  }
-}
+  @variant md {
+    --not-found-recovery-width: 38%;
 
-.action {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 1.25rem;
-  padding: 0.625rem 1rem;
-  cursor: pointer;
-  background: var(--color-fd-primary);
-  color: var(--color-fd-primary-foreground);
-  font-weight: 700;
-
-  @media (max-width: 48rem) {
-    margin-top: 1rem;
+    gap: var(--not-found-page-gap);
+    padding-block: var(--not-found-page-block-padding);
   }
 }
 
-.homeIcon {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-
-.message {
-  min-width: 0;
-  flex: 1;
-
-  & p {
-    color: var(--color-fd-muted-foreground);
-  }
-
-  & h1 {
-    margin-block: 0.5rem 0.75rem;
-    font-size: clamp(2.5rem, 5.25vw, 5rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-
-  @media (max-width: 48rem) {
-    flex: none;
-  }
+.title {
+  font-size: var(--not-found-title-size);
+  line-height: var(--not-found-title-line-height);
+  letter-spacing: var(--not-found-title-tracking);
 }
 
 .recovery {
-  min-width: 0;
-  flex: 0 1 38%;
-
-  & h2 {
-    margin-bottom: 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-
-  & ul {
-    border-top: 1px solid var(--color-fd-border);
-  }
-
-  & a {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.5rem;
-    border-bottom: 1px solid var(--color-fd-border);
-    overflow-wrap: anywhere;
-  }
-
-  @media (max-width: 48rem) {
-    flex: none;
+  @variant md {
+    flex: 0 1 var(--not-found-recovery-width);
   }
 }

@@ -52,33 +52,49 @@ export function NotFoundPage({ site, siteName, links }: NotFoundPageProps) {
   }
 
   const exploreLinks = backKey ? [{ href: '/', label: 'Home' }, ...links] : links;
+  const actionClassName =
+    'mt-4 inline-flex min-h-(--site-control-min-height) cursor-pointer items-center gap-2.5 bg-fd-primary px-4 py-2.5 font-bold text-fd-primary-foreground md:mt-5';
 
   return (
-    <section className={styles.page} aria-labelledby="not-found-title" data-not-found>
-      <div className={styles.message}>
-        <p className={typography.eyebrow}>404</p>
-        <h1 id="not-found-title">Page not found</h1>
-        <p>The page may have moved, or the link is out of date.</p>
+    <section
+      className={
+        styles.page +
+        ' mx-auto flex flex-1 flex-col items-stretch gap-5 py-3.5 max-md:justify-center md:flex-row md:items-center'
+      }
+      aria-labelledby="not-found-title"
+      data-not-found
+    >
+      <div className="min-w-0 flex-none md:flex-1">
+        <p className={typography.eyebrow + ' text-fd-muted-foreground'}>404</p>
+        <h1 id="not-found-title" className={styles.title + ' mt-2 mb-3 font-bold'}>
+          Page not found
+        </h1>
+        <p className="text-fd-muted-foreground">The page may have moved, or the link is out of date.</p>
         {backKey ? (
-          <button type="button" className={styles.action} onClick={goBack}>
+          <button type="button" className={actionClassName} onClick={goBack}>
             <ArrowLeft className={motion.arrow} aria-hidden="true" />
             Go back
           </button>
         ) : (
-          <Link href="/" className={styles.action}>
-            <House className={styles.homeIcon} aria-hidden="true" />
+          <Link href="/" className={actionClassName}>
+            <House className="size-4 flex-none" aria-hidden="true" />
             Go to {siteName} home
           </Link>
         )}
       </div>
       {exploreLinks.length > 0 && (
-        <section className={styles.recovery} aria-labelledby="not-found-recovery-title">
-          <h2 id="not-found-recovery-title">Explore</h2>
-          <ul>
+        <section className={styles.recovery + ' min-w-0 flex-none'} aria-labelledby="not-found-recovery-title">
+          <h2 id="not-found-recovery-title" className="mb-2 text-lg/normal font-bold">
+            Explore
+          </h2>
+          <ul className="border-t border-fd-border">
             {exploreLinks.map(({ href, label }) => {
               return (
                 <li key={href}>
-                  <Link href={href}>
+                  <Link
+                    href={href}
+                    className="flex min-h-(--site-control-min-height) items-center justify-between gap-4 border-b border-fd-border py-2 wrap-anywhere"
+                  >
                     {label}
                     <ArrowRight className={motion.arrow} aria-hidden="true" />
                   </Link>

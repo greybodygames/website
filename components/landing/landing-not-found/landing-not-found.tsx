@@ -16,19 +16,19 @@ export function LandingNotFound({
   const { name: siteName } = getSiteProfile(site);
 
   return (
-    <div className={styles.page} data-landing-poster>
-      <header className={styles.header}>
+    <div className={`${styles.page} relative flex flex-1 flex-col`} data-landing-poster>
+      <header className={`${styles.header} mx-auto`}>
         <nav aria-label="Main navigation">
-          <Link href="/">
+          <Link className="inline-flex min-h-14 items-center gap-2.5 py-2 font-bold" href="/">
             <Image src="/greybody_games_logo.svg" width={32} height={32} alt="" />
             {siteName}
           </Link>
         </nav>
       </header>
-      <main className="flex flex-1 flex-col">
+      <main className="flex flex-1 flex-col lg:px-(--landing-gutter)">
         <NotFoundPage site={site} siteName={siteName} links={links} />
       </main>
-      <div className={styles.footer}>
+      <div className="px-(--landing-gutter) max-lg:pb-4">
         <LandingFooter />
       </div>
     </div>
