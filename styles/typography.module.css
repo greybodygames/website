@@ -1,13 +1,15 @@
 .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  line-height: 1.5;
+  --eyebrow-tracking: 0.22em;
+
+  font-size: var(--site-font-size-caption);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--eyebrow-tracking);
+  line-height: var(--leading-normal);
   text-transform: uppercase;
 }
 
 .intro {
-  padding-inline-start: 1.15rem;
-  border-inline-start: 1px solid var(--color-fd-foreground);
+  padding-inline-start: var(--site-intro-inline-padding);
+  border-inline-start: var(--site-border-width) solid var(--color-fd-foreground);
   color: var(--color-fd-muted-foreground);
 }

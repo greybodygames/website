@@ -2,6 +2,182 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* Variables */
+:root {
+  /* Keep Tailwind's lg value available to the sticky hero and wordmark parallax. */
+  --site-desktop-width: var(--breakpoint-lg);
+
+  /* Typography */
+  --greybodygames-font-family: 'Chakra Petch';
+  --greybodygames-display-font: 'GreyBody Games Display', Impact, sans-serif;
+  --greybodygames-display-line-height: 0.82;
+  --font-sans: var(--greybodygames-font-family), ui-sans-serif, system-ui, sans-serif;
+  --site-font-size-caption: 0.72rem;
+  --site-line-height-single: 1;
+  --site-line-height-tight: 1.2;
+  --site-whole-em: 1em;
+  --andromeda-wordmark-tracking: 0.14em;
+  --andromeda-wordmark-line-height: 0.9;
+  --andromeda-wordmark-max-size: 8.8rem;
+  --andromeda-wordmark-compact-max-size: 5.2rem;
+  --andromeda-wordmark-narrow-max-size: 2.45rem;
+  --site-wordmark-subtitle-tracking: 0.5em;
+  --site-letter-spacing: 0.01em;
+
+  /* Palette and shared translucent colors */
+  --site-white-rgb: 255 255 255;
+  --site-black-rgb: 0 0 0;
+  --site-color-white: rgb(var(--site-white-rgb));
+  --greybodygames-dark-background: #050505;
+  --greybodygames-dark-foreground: #f2f2f2;
+  --greybodygames-dark-secondary-foreground: #cfcfcf;
+  --greybodygames-dark-muted-foreground: #aaa;
+  --site-light-background: #f7f7f6;
+  --site-light-foreground: #161616;
+  --site-light-muted-foreground: #575757;
+  --site-light-muted-surface: #eeeeec;
+  --site-light-card-surface: #f2f2f0;
+  --site-light-secondary-surface: #e9e9e6;
+  --site-light-accent-surface: #e3e3df;
+  --site-light-accent-foreground: #111;
+  --site-dark-muted-surface: #121212;
+  --site-dark-popover-surface: #111;
+  --site-dark-card-surface: #0d0d0d;
+  --site-dark-secondary-surface: #171717;
+  --site-dark-accent-surface: #202020;
+  --color-fd-ring: var(--site-light-muted-foreground);
+  --site-divider-opacity: 0.16;
+  --site-dark-divider-color: rgb(var(--site-white-rgb) / var(--site-divider-opacity));
+  --site-light-divider-color: rgb(var(--site-black-rgb) / var(--site-divider-opacity));
+  --landing-footer-rule-opacity: 0.18;
+  --landing-footer-rule-color: rgb(var(--site-white-rgb) / var(--landing-footer-rule-opacity));
+  --landing-marker-outline-opacity: 0.46;
+  --landing-marker-outline-color: rgb(var(--site-white-rgb) / var(--landing-marker-outline-opacity));
+  --landing-404-muted-opacity: 0.7;
+  --landing-404-muted-color: rgb(var(--site-white-rgb) / var(--landing-404-muted-opacity));
+  --landing-404-arrow-opacity: 0.74;
+  --landing-404-arrow-color: rgb(var(--site-white-rgb) / var(--landing-404-arrow-opacity));
+  --site-heading-glow-radius: 18px;
+  --site-heading-glow-opacity: 0.12;
+  --site-heading-glow: 0 0 var(--site-heading-glow-radius) rgb(var(--site-white-rgb) / var(--site-heading-glow-opacity));
+
+  /* Spacing and common control geometry */
+  --site-full-size: 100%;
+  --site-half-size: 50%;
+  --site-small-viewport-height: 100svh;
+  --site-dynamic-viewport-height: 100dvh;
+  --site-center-translate: translate(-50%, -50%);
+  --site-border-width: 1px;
+  --site-focus-ring-width: 2px;
+  --site-focus-ring-offset: 3px;
+  --site-control-min-height: --spacing(11);
+  --site-framed-link-padding-start: 0.82rem;
+  --site-framed-link-padding-end: 0.72rem;
+  --site-framed-link-padding: var(--site-framed-link-padding-start) --spacing(4) var(--site-framed-link-padding-end);
+  --site-intro-inline-padding: 1.15rem;
+  --site-icon-stroke-width: 1.6;
+  --site-arrow-min-size: 16px;
+  --site-arrow-ratio: 0.65;
+  --site-half-turn: 180deg;
+  --site-link-transition-duration: 160ms;
+  --site-link-motion-duration: 180ms;
+
+  /* Layout measurements shared across components */
+  --site-readable-gutter: 20px;
+  --site-readable-max-width: 1200px;
+  --site-readable-width: calc(var(--site-full-size) - 2 * var(--site-readable-gutter));
+  --site-navbar-inline-padding: var(--site-readable-gutter);
+  --site-backdrop-bleed: 8%;
+  --site-footer-gutter: clamp(--spacing(5), 4vw, --spacing(16));
+  --site-footer-label-size: clamp(1.7rem, 3.2vw, 3.55rem);
+  --docs-project-label-size: clamp(var(--text-lg), 2.25vw, 2.75rem);
+  --blog-adjacent-label-size: clamp(var(--text-lg), 1.5vw, 1.3125rem);
+  --home-gutter: clamp(--spacing(8), 4vw, --spacing(16));
+  --home-orbit-size: min(44vw, 36rem);
+  --home-hero-space: --spacing(8);
+  --blog-nav-height: 3.5rem;
+  --blog-cover-aspect: 16 / 9;
+  --blog-article-title-size: clamp(2.75rem, 5vw, 3.875rem);
+  --blog-post-sticky-inset: 5rem;
+  --landing-gutter: clamp(1.4rem, 4vw, --spacing(16));
+  --landing-caption-tracking: 0.08em;
+  --landing-annotation-layer: 5;
+
+  @variant max-lg {
+    --home-orbit-size: min(70vw, 34rem);
+    --site-footer-label-size: clamp(1.7rem, 8vw, 3.2rem);
+    --docs-project-label-size: clamp(var(--text-lg), 4.6vw, 1.7rem);
+  }
+
+  @variant max-sm {
+    --home-gutter: --spacing(5);
+    --home-orbit-size: 70vw;
+  }
+
+  @variant max-lg {
+    --landing-gutter: 1.35rem;
+  }
+
+  @variant max-sm {
+    --landing-gutter: --spacing(4);
+  }
+
+  @variant max-lg {
+    @media (height <= 760px) {
+      --home-hero-space: --spacing(6);
+    }
+  }
+
+  @variant lg {
+    --home-hero-space: clamp(0.4rem, calc(12svh - 4.25rem), --spacing(16));
+  }
+}
+
+.dark,
+[data-landing-poster] {
+  --color-fd-ring: var(--greybodygames-dark-muted-foreground);
+}
+
+[data-site-home] {
+  --site-navbar-inline-padding: var(--home-gutter);
+}
+
+[data-landing-poster] [data-site-footer] {
+  --site-footer-top-border: var(--landing-footer-rule-color);
+  --site-footer-border: var(--site-dark-divider-color);
+  --site-footer-link-color: var(--greybodygames-dark-foreground);
+  --site-footer-active-color: var(--site-footer-link-color);
+  --site-footer-index-color: var(--greybodygames-dark-muted-foreground);
+}
+
+[data-landing-poster]:has([data-not-found]) [data-site-footer] {
+  --site-footer-arrow-color: var(--landing-404-arrow-color);
+}
+
+[data-landing-poster]:has([data-not-found]) {
+  --color-fd-muted-foreground: var(--landing-404-muted-color);
+  --color-fd-border: var(--landing-footer-rule-color);
+  --color-fd-primary: var(--greybodygames-dark-foreground);
+  --color-fd-primary-foreground: var(--greybodygames-dark-background);
+}
+
+html.dark:has([data-blog-post]) {
+  --site-footer-index-color: var(--greybodygames-dark-muted-foreground);
+}
+
+html {
+  & > body[data-scroll-locked] {
+    --removed-body-scroll-bar-size: 0px !important;
+  }
+}
+
+/* Styles */
+@layer base {
+  :focus-visible {
+    outline-color: var(--color-fd-ring);
+  }
+}
+
 @font-face {
   font-family: 'Chakra Petch';
   src: url('../public/assets/chakra-petch-latin-400-normal-SafcrIr2.woff2') format('woff2');
@@ -26,27 +202,6 @@
   font-weight: 400;
 }
 
-:root {
-  --greybodygames-font-family: 'Chakra Petch';
-  --font-sans: var(--greybodygames-font-family), ui-sans-serif, system-ui, sans-serif;
-  --greybodygames-dark-background: #050505;
-  --greybodygames-dark-foreground: #f2f2f2;
-  --greybodygames-dark-secondary-foreground: #cfcfcf;
-  --greybodygames-dark-muted-foreground: #aaa;
-  --site-arrow-min-size: 16px;
-  --home-gutter: clamp(2rem, 4vw, 4rem);
-  --home-orbit-size: min(44vw, 36rem);
-
-  @media (max-width: 980px) {
-    --home-orbit-size: min(70vw, 34rem);
-  }
-
-  @media (max-width: 620px) {
-    --home-gutter: 1.25rem;
-    --home-orbit-size: 70vw;
-  }
-}
-
 html,
 body {
   font-family: var(--font-sans);
@@ -61,7 +216,7 @@ html {
   }
 
   &:has([data-landing-poster]) {
-    min-height: 100%;
+    min-height: var(--site-full-size);
     overflow-x: clip;
     color-scheme: dark !important;
     background: var(--greybodygames-dark-background);
@@ -73,11 +228,10 @@ html {
   }
 
   & body:has([data-not-found]) {
-    min-height: 100dvh;
+    min-height: var(--site-dynamic-viewport-height);
   }
 
   & > body[data-scroll-locked] {
-    margin-right: 0px !important;
-    --removed-body-scroll-bar-size: 0px !important;
+    margin-right: 0 !important;
   }
 }
