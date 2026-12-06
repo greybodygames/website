@@ -14,7 +14,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <HomeShell>
-      <div className={styles.visual} aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 -z-1" aria-hidden="true">
         <Starfield />
       </div>
       <AndromedaDocsHomeLayout
@@ -26,6 +26,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <SiteFooter
         beforeLinks={
           <SiteNavigation
+            appearance="project"
             label="Explore the project"
             links={docsEntryPoints}
             className={styles.projectLinks}

@@ -1,56 +1,53 @@
 /* Copyright (c) 2026 Sayak Mukhopadhyay. All rights reserved. */
 
+@reference '#styles/global.css';
+
 .home {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  flex: 1 0 auto;
-  flex-direction: column;
-  color: var(--color-fd-foreground);
+  --docs-title-size: min(13cqw, clamp(4rem, min(8vw, calc(26svh - 5.4rem)), var(--andromeda-wordmark-max-size)));
+  --docs-index-margin-limit: 1.4rem;
+  --docs-subtitle-margin-limit: 0.8rem;
+  --docs-subtitle-size: clamp(0.8rem, 1.3vw, 1.1rem);
+  --docs-intro-max-width: 35rem;
+  --docs-intro-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  --docs-intro-line-height: 1.65;
+
+  @variant max-lg {
+    --docs-title-size: clamp(2.8rem, 7vw, var(--andromeda-wordmark-compact-max-size));
+    --docs-orbit-top: min(var(--site-half-size), 26svh);
+    --docs-orbit-right: -6%;
+    --docs-orbit-opacity: 0.7;
+  }
+
+  @variant max-sm {
+    --docs-title-size: clamp(1.8rem, 10vw, var(--andromeda-wordmark-narrow-max-size));
+    --docs-subtitle-size: var(--site-font-size-caption);
+    --docs-orbit-top: min(45%, 19svh);
+    --docs-orbit-right: -15%;
+    --docs-orbit-opacity: 0.55;
+  }
 
   & > [data-home-hero] {
-    flex: 1 0 auto;
-
-    @media (width < 64rem) {
+    @variant max-lg {
       grid-template-areas:
         'links'
         'copy';
 
       & > [data-home-orbit] {
         position: absolute;
-        top: min(50%, 26svh);
-        right: -6%;
+        top: var(--docs-orbit-top);
+        right: var(--docs-orbit-right);
         grid-area: auto;
-        transform: translateY(-50%);
-        opacity: 0.7;
-
-        @media (max-width: 620px) {
-          top: min(45%, 19svh);
-          right: -15%;
-          opacity: 0.55;
-        }
+        transform: translateY(calc(-1 * var(--site-half-size)));
+        opacity: var(--docs-orbit-opacity);
       }
     }
   }
 
-  & h1 {
-    width: fit-content;
-    margin: 0;
-    font-size: min(13cqw, clamp(4rem, min(8vw, calc(26svh - 5.4rem)), 8.8rem));
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 0.9;
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-shadow: 0 0 18px rgb(255 255 255 / 0.12);
-
-    @media (width < 64rem) {
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-    }
-
-    @media (max-width: 620px) {
-      font-size: clamp(1.8rem, 10vw, 2.45rem);
-    }
+  & .title {
+    font-size: var(--docs-title-size);
+    letter-spacing: var(--andromeda-wordmark-tracking);
+    line-height: var(--andromeda-wordmark-line-height);
+    text-shadow: var(--site-heading-glow);
   }
 
   :global(.dark) & {
@@ -61,27 +58,18 @@
 }
 
 .index {
-  margin-bottom: min(1.4rem, var(--home-hero-space));
-  color: var(--color-fd-muted-foreground);
+  margin-bottom: min(var(--docs-index-margin-limit), var(--home-hero-space));
 }
 
 .subtitle {
-  width: fit-content;
-  margin: min(0.8rem, var(--home-hero-space)) 0 0;
-  font-size: clamp(0.8rem, 1.3vw, 1.1rem);
-  font-weight: 700;
-  letter-spacing: 0.5em;
-  line-height: 1;
-  text-transform: uppercase;
-
-  @media (max-width: 620px) {
-    font-size: 0.72rem;
-  }
+  margin: min(var(--docs-subtitle-margin-limit), var(--home-hero-space)) 0 0;
+  font-size: var(--docs-subtitle-size);
+  letter-spacing: var(--site-wordmark-subtitle-tracking);
 }
 
 .intro {
-  max-width: 35rem;
+  max-width: var(--docs-intro-max-width);
   margin-top: var(--home-hero-space);
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-  line-height: 1.65;
+  font-size: var(--docs-intro-size);
+  line-height: var(--docs-intro-line-height);
 }

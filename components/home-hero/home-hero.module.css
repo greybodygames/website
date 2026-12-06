@@ -1,24 +1,20 @@
+@reference '#styles/global.css';
+
 .hero {
-  --home-hero-space: 2rem;
-  position: relative;
-  isolation: isolate;
-  display: grid;
+  /* Keep the row tracks separate from the responsive grid areas during CSS optimization. */
+  --home-hero-grid-rows: auto 1fr;
+
   grid-template-areas:
     'links'
     'copy'
     'orbit';
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  gap: clamp(0.5rem, var(--home-hero-space), 2rem) var(--home-gutter);
-  padding-block: clamp(0.75rem, var(--home-hero-space), var(--home-gutter));
+  grid-template-rows: var(--home-hero-grid-rows);
+  gap: clamp(--spacing(2), var(--home-hero-space), --spacing(8)) var(--home-gutter);
+  padding-block: clamp(--spacing(3), var(--home-hero-space), var(--home-gutter));
   padding-inline: var(--home-gutter);
 
-  @media (width < 64rem) and (height <= 760px) {
-    --home-hero-space: 1.5rem;
-  }
-
-  @media (width >= 64rem) {
-    --home-hero-space: clamp(0.4rem, calc(12svh - 4.25rem), 4rem);
+  @variant lg {
     grid-template-areas:
       'links orbit'
       'copy orbit';
@@ -34,12 +30,12 @@
     justify-self: center;
     pointer-events: none;
 
-    @media (width >= 64rem) {
+    @variant lg {
       /* The art spans both rows without setting their minimum height. */
       position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+      top: var(--site-half-size);
+      left: var(--site-half-size);
+      transform: var(--site-center-translate);
     }
   }
 }
@@ -47,11 +43,9 @@
 .links {
   grid-area: links;
   align-self: start;
-  gap: min(0.5rem, calc(var(--home-hero-space) / 2));
+  gap: min(--spacing(2), calc(var(--home-hero-space) / 2));
 }
 
 .copy {
   grid-area: copy;
-  align-self: start;
-  container-type: inline-size;
 }

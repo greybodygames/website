@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { HomeShell } from '@/components/home-shell/home-shell';
 import { Starfield } from '@/components/starfield/starfield';
-import styles from './page-frame.module.css';
 
 export function BlogPageFrame({ children, footer, nav, ...props }: HomeLayoutProps & { footer: ReactNode }) {
   const isHome = usePathname() === '/';
@@ -13,8 +12,8 @@ export function BlogPageFrame({ children, footer, nav, ...props }: HomeLayoutPro
   return (
     <HomeShell active={isHome}>
       {isHome && (
-        <div className={styles.backdropTrack} aria-hidden="true">
-          <div className={styles.backdrop}>
+        <div className="pointer-events-none absolute inset-0 -z-1 overflow-clip" aria-hidden="true">
+          <div className="sticky top-0 h-dvh overflow-clip">
             <Starfield />
           </div>
         </div>

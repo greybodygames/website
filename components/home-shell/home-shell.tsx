@@ -12,7 +12,18 @@ export function HomeShell({
 }) {
   return (
     <div
-      className={active ? [styles.shell, styles.backdrop, className].filter(Boolean).join(' ') : 'contents'}
+      className={
+        active
+          ? [
+              'relative isolate flex min-w-0 grow shrink-0 basis-auto flex-col overflow-clip',
+              styles.shell,
+              styles.backdrop,
+              className,
+            ]
+              .filter(Boolean)
+              .join(' ')
+          : 'contents'
+      }
       data-site-home={active ? '' : undefined}
     >
       {children}

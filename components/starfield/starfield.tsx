@@ -4,7 +4,6 @@
 
 import { useEffect, useRef } from 'react';
 import { paintStarfield } from '@/lib/starfield';
-import styles from './starfield.module.css';
 
 export function Starfield() {
   const fieldRef = useRef<HTMLCanvasElement>(null);
@@ -46,5 +45,12 @@ export function Starfield() {
     };
   }, []);
 
-  return <canvas ref={fieldRef} className={styles.canvas} data-starfield-canvas aria-hidden="true" />;
+  return (
+    <canvas
+      ref={fieldRef}
+      className="pointer-events-none absolute inset-0 block size-full text-fd-foreground opacity-65"
+      data-starfield-canvas
+      aria-hidden="true"
+    />
+  );
 }

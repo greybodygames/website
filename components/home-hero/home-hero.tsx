@@ -13,9 +13,9 @@ export function HomeHero({
   children: ReactNode;
 }) {
   return (
-    <div className={className ? styles.hero + ' ' + className : styles.hero} data-home-hero>
+    <div className={['relative isolate grid', styles.hero, className].filter(Boolean).join(' ')} data-home-hero>
       <ProjectSiteLinks basePath={basePath} className={styles.links} />
-      <div className={styles.copy}>{children}</div>
+      <div className={styles.copy + ' @container self-start'}>{children}</div>
       <PlanetarySystem basePath={basePath} className={styles.orbit} />
     </div>
   );
